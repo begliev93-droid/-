@@ -4,7 +4,7 @@
 import re,os,sys,collections
 ep=sys.argv[1]
 SLUG={'НАРРАТОР':'narrator','ТӨСТІК':'tostik','ЕРНАЗАР':'ernazar','АНА':'ana','ӨРМЕКШІ КЕМПІР':'ormekshi','ҮЛКЕН АҒА':'ulken_aga','ОРТАНШЫ АҒА':'ortanshy_aga','ТАБАҚШЫ':'tabakshy','БӘЙБІШЕ':'baibishe',
-      'КЕНЖЕКЕЙ':'kenzhekey','КЕНЖЕКЕЙДІҢ ӘКЕСІ':'kenzhe_ake','ЖАЛМАУЫЗ':'zhalmauyz','ШАЛҚҰЙРЫҚ':'shalkuyryk','БЕКТОРЫ':'bektory'}
+      'КЕНЖЕКЕЙ':'kenzhekey','КЕНЖЕКЕЙДІҢ ӘКЕСІ':'kenzhe_ake','ЖАЛМАУЫЗ':'zhalmauyz','ШАЛҚҰЙРЫҚ':'shalkuyryk','БЕКТОРЫ':'bektory','БАПЫ ХАН':'bapy_khan','ЕПТІ':'epti','ЖЕЛАЯҚ':'zhelayaq','САҚҚҰЛАҚ':'saqqulaq','ТАУСОҒАР':'tausogar','КӨЛТАУЫСАР':'koltauysar','ҚЫРАҒЫ':'qyragy','ТЕМІР ХАН':'temir_khan','КЕЩЕ ХАН':'keshe_khan','МЫСТАН КЕМПІР':'mystan'}
 L=[]
 for ln in open(f'{ep}/script.md'):
     m=re.match(r'^(\d{3}) \| (.+?) \| (.+)$',ln.strip())
