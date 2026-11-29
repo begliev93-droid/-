@@ -8,3 +8,4 @@
 - "Тұман" (tension.mp3) — оригинальный трек канала
 - SFX: Wind Blowing — soundreality (#457954); Whoosh of a speeding arrows — youssefmizani (#430817); Horse neigh — kave_msri (#373051)
 Удалены из видео (Content ID): "Mysterious and Mystic" (ashot_danielyan), "Emotional" (alexgrohl), Crowd Noise (мешал голосу).
+- SFX (ep03): Snake Hiss — freesound_community (#95241); Big Splash Sound — u_moo3yn7s9y (#202450); Water Bubbles — Liecio (#257594); Earthquake Rumble & Cracking — TheMediaGuy (#379298); Horse Galloping — DRAGON-STUDIO (#339737). Все без Content ID.

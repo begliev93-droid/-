@@ -16,22 +16,22 @@ export const makeSpeech = (E: number[]) => {
   let s = 0; for (let i = 0; i < out.length; i++) { const k = out[i] > s ? 0.35 : 0.03; s = s + (out[i] - s) * k; out[i] = s; }
   return out;
 };
-const MusicSeg: React.FC<{seg: Seg; speech: Float32Array; fps: number}> = ({seg, speech, fps}) => {
+const MusicSeg: React.FC<{seg: Seg; speech: Float32Array; fps: number; bed: number; duck: number}> = ({seg, speech, fps, bed, duck}) => {
   const dur = seg.to - seg.from; const g = (TRACK_GAIN[seg.track] ?? 1) * (seg.vol ?? 1);
   return <Sequence from={Math.max(0, seg.from - FADE / 2)} durationInFrames={dur + FADE} name={'♪ ' + seg.track}>
     <Audio src={staticFile(`ep01/music/${seg.track}.mp3`)} loop startFrom={Math.round((seg.start ?? 0) * fps)} volume={(f) => {
       const D = dur + FADE;
       const fade = interpolate(f, [0, FADE, Math.max(FADE + 1, D - FADE), Math.max(FADE + 2, D)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-      const sp = speech[Math.max(0, seg.from - FADE / 2) + f] ?? 0; return g * fade * (BED - (BED - DUCK) * sp);
+      const sp = speech[Math.max(0, seg.from - FADE / 2) + f] ?? 0; return g * fade * (bed - (bed - duck) * sp);
     }} />
   </Sequence>;
 };
-export const Soundtrack: React.FC<{music: Seg[]; sfx: Fx[]; env: number[]; fps: number}> = ({music, sfx, env, fps}) => {
+export const Soundtrack: React.FC<{music: Seg[]; sfx: Fx[]; env: number[]; fps: number; bed?: number; duck?: number}> = ({music, sfx, env, fps, bed = BED, duck = DUCK}) => {
   const speech = React.useMemo(() => makeSpeech(env), [env]);
   return <>
-    {music.map((m, i) => <MusicSeg key={i} seg={m} speech={speech} fps={fps} />)}
+    {music.map((m, i) => <MusicSeg key={i} seg={m} speech={speech} fps={fps} bed={bed} duck={duck} />)}
     {sfx.map((x, i) => <Sequence key={'fx' + i} from={x.from} durationInFrames={Math.max(1, x.dur)} name={'fx ' + x.src}>
-      <Audio src={staticFile(`ep01/sfx/${x.src}.mp3`)} startFrom={Math.round((x.start ?? 0) * fps)} loop={x.src === 'wind'}
+      <Audio src={staticFile(`ep01/sfx/${x.src}.mp3`)} startFrom={Math.round((x.start ?? 0) * fps)} loop={x.src === 'wind' || x.src === 'gallop' || x.src === 'bubbles'}
         volume={(f) => (x.vol ?? 1) * interpolate(f, [0, 4, Math.max(5, x.dur - (x.fadeOut ?? 6)), Math.max(6, x.dur)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
     </Sequence>)}
   </>;
