@@ -7,11 +7,11 @@ import {useMouth} from './ctx';
 export type Age = 'baby' | 'child' | 'youth' | 'adult' | 'old';
 export type Pose = 'stand' | 'walk' | 'run' | 'shoot' | 'armsUp' | 'point' | 'hug' | 'sit' | 'lie' | 'cry' | 'punch' | 'shrug' | 'handsHips' | 'wave' | 'hold' | 'fall' | 'jump' | 'think' | 'cane';
 export type Expr = 'neutral' | 'happy' | 'angry' | 'sad' | 'shock' | 'sleepy' | 'smug' | 'determined' | 'tired';
-export type Hat = 'none' | 'kalpak' | 'borik' | 'kimeshek' | 'scarf' | 'takiya' | 'hair' | 'saukele' | 'wild' | 'girl';
+export type Hat = 'none' | 'kalpak' | 'borik' | 'kimeshek' | 'scarf' | 'takiya' | 'hair' | 'saukele' | 'wild' | 'girl' | 'helmet';
 export type Look = {
   skin?: string; coat: string; coat2?: string; belt?: string; pants?: string; boots?: string;
   hat: Hat; hatColor?: string; hatColor2?: string; beard?: 'none' | 'white' | 'black' | 'mustache' | 'grey'; nose?: 'small' | 'hook';
-  hunch?: number; wide?: number; tall?: number; dress?: string; claws?: boolean; eyeColor?: string;
+  hunch?: number; wide?: number; tall?: number; dress?: string; claws?: boolean; eyeColor?: string; bigEars?: boolean; puff?: number; scales?: boolean;
 };
 export type PersonProps = {
   name: string; look: Look; age: Age; x: number; y: number; scale?: number; facing?: 1 | -1;
@@ -117,6 +117,7 @@ export const Person: React.FC<PersonProps> = (p) => {
           <path d={`M ${-bw * 0.36} ${shY} Q 0 ${shY - 14} ${bw * 0.36} ${shY} L ${bw * 0.5} ${hipY + 18} Q 0 ${hipY + 30} ${-bw * 0.5} ${hipY + 18} Z`} fill={L.coat} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
           {/* борт шапана с узором */}
           <path d={`M ${bw * 0.06} ${shY - 4} L ${bw * 0.12} ${hipY + 24}`} stroke={L.coat2 ?? C.gold} strokeWidth={8} />
+          {L.scales && Array.from({length: 6}).map((_, r2) => Array.from({length: 5}).map((__, c) => <path key={'sc' + r2 + c} d={`M ${-bw * 0.34 + c * bw * 0.17 + (r2 % 2) * bw * 0.085} ${shY + 20 + r2 * 22} q 10 12 20 0`} stroke="rgba(0,0,0,0.25)" strokeWidth={3} fill="none" />))}
           {p.armor && <g><path d={`M ${-bw * 0.4} ${shY + 2} Q 0 ${shY - 10} ${bw * 0.4} ${shY + 2} L ${bw * 0.52} ${hipY + 26} Q 0 ${hipY + 38} ${-bw * 0.52} ${hipY + 26} Z`} fill="#9AA3B2" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
             {Array.from({length: 7}).map((_, r) => Array.from({length: 6}).map((__, c) => <circle key={r + '-' + c} cx={-bw * 0.38 + c * bw * 0.15 + (r % 2) * bw * 0.075} cy={shY + 16 + r * ((hipY + 20 - shY - 16) / 7)} r={5} fill="none" stroke="#6B7383" strokeWidth={2.5} />))}
             <path d={`M ${-bw * 0.52} ${hipY + 26} Q 0 ${hipY + 38} ${bw * 0.52} ${hipY + 26}`} stroke={C.white} strokeWidth={9} fill="none" /><path d={`M ${-bw * 0.36} ${shY + 4} Q 0 ${shY - 8} ${bw * 0.36} ${shY + 4}`} stroke={C.white} strokeWidth={9} fill="none" /></g>}
@@ -180,7 +181,9 @@ const Head: React.FC<{d: typeof DIM['adult']; L: Look; skin: string; blink: bool
       {L.hat === 'scarf' && <path d={`M ${-r * 1.15} ${r * 0.4} Q ${-r * 1.25} ${-r * 1.3} 0 ${-r * 1.3} Q ${r * 1.25} ${-r * 1.3} ${r * 1.15} ${r * 0.4} L ${r * 0.9} ${r * 1.2} L ${-r * 1.3} ${r * 1.3} Z`} fill={hatC} stroke={OUT} strokeWidth={SW} />}
       {L.hat === 'saukele' && <path d={`M ${-r * 1.25} ${-r * 0.2} Q ${-r * 1.6} ${r * 1.4} ${-r * 1.1} ${r * 2.4} L ${r * 1.1} ${r * 2.4} Q ${r * 1.6} ${r * 1.4} ${r * 1.25} ${-r * 0.2} Z`} fill={C.white} opacity={0.95} stroke={OUT} strokeWidth={4} />}
       {L.hat === 'hair' && <path d={`M ${-r} ${-r * 0.2} Q ${-r * 1.1} ${-r * 1.2} 0 ${-r * 1.15} Q ${r * 1.1} ${-r * 1.2} ${r} ${-r * 0.2} Z`} fill={OUT} />}
+      {L.bigEars && [-1, 1].map((sd) => <g key={sd}><ellipse cx={sd * r * 1.05} cy={-r * 0.05} rx={r * 0.42} ry={r * 0.62} fill={skin} stroke={OUT} strokeWidth={SW} /><ellipse cx={sd * r * 1.05} cy={-r * 0.05} rx={r * 0.2} ry={r * 0.36} fill={C.blush} opacity={0.6} /></g>)}
       <circle cx={0} cy={0} r={r} fill={skin} stroke={OUT} strokeWidth={SW} />
+      {L.puff ? [-1, 1].map((sd) => <circle key={'pf' + sd} cx={sd * r * 0.62 + 6} cy={r * 0.38} r={r * 0.32 * L.puff!} fill={skin} stroke={OUT} strokeWidth={4} />) : null}
       {L.hat === 'kimeshek' && <path d={`M ${-r * 0.95} ${-r * 0.35} Q 0 ${-r * 0.75} ${r * 0.95} ${-r * 0.35}`} fill="none" stroke={OUT} strokeWidth={4} />}
       {L.hat === 'scarf' && <path d={`M ${-r * 1.0} ${-r * 0.2} Q 0 ${-r * 0.8} ${r * 1.0} ${-r * 0.2} L ${r * 1.05} ${-r * 0.9} Q 0 ${-r * 1.35} ${-r * 1.05} ${-r * 0.9} Z`} fill={hatC} stroke={OUT} strokeWidth={4} />}
       {(L.beard === 'white' || L.beard === 'black' || L.beard === 'grey') && <path d={`M ${-r * 0.7} ${r * 0.3} Q ${-r * 0.6} ${r * (age === 'old' ? 1.6 : 1.2)} ${r * 0.1} ${r * (age === 'old' ? 1.8 : 1.3)} Q ${r * 0.8} ${r * 1.4} ${r * 0.8} ${r * 0.3} Q 0 ${r * 0.75} ${-r * 0.7} ${r * 0.3} Z`} fill={L.beard === 'white' ? '#F4F4F4' : L.beard === 'grey' ? '#B9B9B9' : '#2A2220'} stroke={OUT} strokeWidth={4} />}
@@ -203,6 +206,10 @@ const Head: React.FC<{d: typeof DIM['adult']; L: Look; skin: string; blink: bool
       {L.hat === 'wild' && <g>{Array.from({length: 11}).map((_, k) => { const a = -170 + k * 16; const rr = (a * Math.PI) / 180; return <path key={k} d={`M ${Math.cos(rr) * r * 0.7} ${Math.sin(rr) * r * 0.7} L ${Math.cos(rr - 0.12) * r * 1.75} ${Math.sin(rr - 0.12) * r * 1.75 + 10} L ${Math.cos(rr + 0.12) * r * 0.9} ${Math.sin(rr + 0.12) * r * 0.9} Z`} fill="#E8E6E0" stroke={OUT} strokeWidth={3} />; })}</g>}
       {L.hat === 'girl' && <g><path d={`M ${-r} ${-r * 0.1} Q ${-r * 1.1} ${-r * 1.25} 0 ${-r * 1.15} Q ${r * 1.1} ${-r * 1.25} ${r} ${-r * 0.1} Q 0 ${-r * 0.75} ${-r} ${-r * 0.1} Z`} fill="#2A1C16" stroke={OUT} strokeWidth={4} /><path d={`M ${r * 0.85} 0 Q ${r * 1.1} ${r * 1.2} ${r * 0.7} ${r * 2.2}`} stroke="#2A1C16" strokeWidth={16} fill="none" strokeLinecap="round" /><path d={`M ${-r * 0.85} 0 Q ${-r * 1.1} ${r * 1.2} ${-r * 0.7} ${r * 2.2}`} stroke="#2A1C16" strokeWidth={16} fill="none" strokeLinecap="round" />
         <path d={`M ${-r * 0.85} ${-r * 0.55} Q 0 ${-r * 1.6} ${r * 0.85} ${-r * 0.55} Z`} fill={hatC} stroke={OUT} strokeWidth={4} /><path d={`M ${r * 0.2} ${-r * 1.25} q ${r * 0.1} ${-r * 0.7} ${r * 0.5} ${-r * 0.8} q ${-r * 0.15} ${r * 0.4} ${-r * 0.5} ${r * 0.8}`} fill={C.white} stroke={OUT} strokeWidth={2.5} /></g>}
+      {L.hat === 'helmet' && <g><path d={`M ${-r * 1.08} ${-r * 0.35} Q ${-r * 1.0} ${-r * 1.5} 0 ${-r * 2.0} Q ${r * 1.0} ${-r * 1.5} ${r * 1.08} ${-r * 0.35} Z`} fill="#8A93A3" stroke={OUT} strokeWidth={SW} />
+        <path d={`M 0 ${-r * 2.0} L 0 ${-r * 2.35}`} stroke={OUT} strokeWidth={8} /><circle cx={0} cy={-r * 2.4} r={r * 0.12} fill={C.red} stroke={OUT} strokeWidth={3} />
+        <rect x={-r * 1.12} y={-r * 0.5} width={r * 2.24} height={r * 0.26} rx={r * 0.1} fill="#6B7383" stroke={OUT} strokeWidth={4} />
+        {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * r * 1.05} ${-r * 0.3} Q ${sd * r * 1.25} ${r * 0.5} ${sd * r * 0.85} ${r * 1.0}`} stroke="#6B7383" strokeWidth={10} fill="none" strokeLinecap="round" />)}</g>}
       {L.hat === 'takiya' && <path d={`M ${-r * 0.85} ${-r * 0.5} Q 0 ${-r * 1.5} ${r * 0.85} ${-r * 0.5} Z`} fill={hatC} stroke={OUT} strokeWidth={SW} />}
     </g>
   );
