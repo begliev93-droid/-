@@ -20,9 +20,9 @@ export const Shoiyn: React.FC<P> = ({scale = 1, ...p}) => {
   const s = scale * 1.6; const f = useCurrentFrame();
   return <g><Person name="shoiyn" look={LOOKS4.shoiyn} age="adult" scale={s} {...p} />
     {/* уши-котлы поверх головы: голова взрослого на высоте ≈ (118+142+10+54)·s */}
-    {[-1, 1].map((sd) => <g key={sd} transform={`translate(${p.x + sd * 78 * s * (p.facing ?? 1)},${p.y - 310 * s}) scale(${s})`}>
+    <g transform={`rotate(${(p.rot ?? 0) * (p.facing ?? 1)},${p.x},${p.y})`}>{[-1, 1].map((sd) => <g key={sd} transform={`translate(${p.x + sd * 78 * s * (p.facing ?? 1)},${p.y - 310 * s}) scale(${s})`}>
       <ellipse cx={0} cy={0} rx={34} ry={46} fill="#2E2E34" stroke={OUT} strokeWidth={SW} /><ellipse cx={0} cy={-10} rx={22} ry={30} fill="#4A4A52" stroke={OUT} strokeWidth={3} />
-      <path d={`M -20 -40 q 20 -14 40 0`} stroke="#6E6E7A" strokeWidth={5} fill="none" />{f % 90 < 3 && <circle cx={10} cy={-30} r={6} fill="#FFF" opacity={0.7} />}</g>)}</g>;
+      <path d={`M -20 -40 q 20 -14 40 0`} stroke="#6E6E7A" strokeWidth={5} fill="none" />{f % 90 < 3 && <circle cx={10} cy={-30} r={6} fill="#FFF" opacity={0.7} />}</g>)}</g></g>;
 };
 // окаменевшая Жалмауыз: серый силуэт старухи из камня с трещинами
 export const StoneWitch: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
