@@ -7,7 +7,9 @@ by=collections.OrderedDict()
 for r in rows: by.setdefault(r['file'].split('_',1)[1][:-4],[]).append(r)
 out={}
 for v,rs in by.items():
-    p=f'{ep}/audio/lin/{v}.wav'; pauses,s0,s1,T=analyze(p)
+    p=f'{ep}/audio/lin/{v}.wav'
+    if not os.path.exists(p): print(f'{v}: нет файла — пропуск'); continue
+    pauses,s0,s1,T=analyze(p)
     inner=[q for q in pauses if q[0]>s0 and q[1]<s1]
     import re as _re
     ch=[len(r['text']) for r in rs]; br=[len(_re.findall(r'[.!?…]+\s+\S',r['text'])) for r in rs]
