@@ -29,7 +29,6 @@ const SFX: Fx[] = [
   {src: 'bubbles', from: at('056', 0), dur: endOf('057', 0) - at('056', 0), vol: 0.15, fadeOut: 20},
   {src: 'rumble', from: word('067', 'құлады') - 2, dur: 60, vol: 0.5},
   {src: 'rumble', from: word('080', 'күлді'), dur: 90, vol: 0.45},
-  {src: 'crowd', from: at('009', 0), dur: endOf('010', 0) - at('009', 0), vol: 0.12, fadeOut: 30},
   {src: 'wind', from: at('122', 0), dur: endOf('124', 0) - at('122', 0), vol: 0.25, fadeOut: 30},
   {src: 'rumble', from: at('129', 0.8), dur: 80, vol: 0.4},
 ];
