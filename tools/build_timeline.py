@@ -25,6 +25,24 @@ vgain={}
 for v in set(s['voice'] for s in seg.values()):
     parts=[W(v)[int(s['src']*SR):int(s['end']*SR)] for s in seg.values() if s['voice']==v]
     vgain[v]=0.1/rms(np.concatenate(parts))
+
+def squeeze(c,mx=0.6,keep=0.45):
+    """Сжимает паузы ВНУТРИ реплики длиннее mx с до keep с (без «задержек»). Слова не трогает: режем только середину тишины."""
+    fr=int(0.01*SR); n=len(c)//fr
+    if n<10: return c
+    e=20*np.log10(np.sqrt((c[:n*fr].reshape(n,fr)**2).mean(1))+1e-7); fl=np.percentile(e,10); q=e<max(fl+8,-50)
+    out=[];last=0;i=0
+    while i<n:
+        if q[i]:
+            j=i
+            while j<n and q[j]: j+=1
+            if (j-i)*0.01>mx and i>0 and j<n:
+                cut0=(i+int(keep*50))*fr; cut1=(j-int(keep*50))*fr
+                out.append(c[last:cut0]); m=min(int(0.01*SR),cut0-last); 
+                last=cut1
+            i=j
+        else: i+=1
+    out.append(c[last:]); return np.concatenate(out) if len(out)>1 else c
 out=[];t=0.6;prev=None;rows=[]
 out.append(np.zeros(int(t*SR),np.float32))
 for k in sorted(seg):
@@ -34,6 +52,7 @@ for k in sorted(seg):
         out.append(np.zeros(int(gap*SR),np.float32)); t+=gap
     pad=0.04; a=max(0,s['src']-pad); b=s['end']+pad
     clip=W(s['voice'])[int(a*SR):int(b*SR)]*vgain[s['voice']]
+    clip=squeeze(clip)
     n=len(clip); f=int(0.01*SR); env=np.ones(n); env[:f]=np.linspace(0,1,f); env[-f:]=np.linspace(1,0,f); clip=clip*env
     st=t; out.append(clip.astype(np.float32)); t+=n/SR
     rows.append(dict(id=k,voice=s['voice'],start=round(st,3),end=round(t,3),chapter=chap.get(k),text=s['text']))
