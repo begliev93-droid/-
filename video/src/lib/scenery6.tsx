@@ -108,3 +108,38 @@ export const Fireflies: React.FC<{n?: number; area?: [number, number, number, nu
 // дождь из тыквы / дождь
 export const Drops: React.FC<{x: number; y: number; w?: number; h?: number; n?: number}> = ({x, y, w = 300, h = 300, n = 30}) => { const f = useCurrentFrame(); return <g>{Array.from({length: n}).map((_, i) => { const yy = ((f * 14 + rnd(i) * h) % h); return <line key={i} x1={x - w / 2 + rnd(i + 5) * w} y1={y + yy} x2={x - w / 2 + rnd(i + 5) * w - 4} y2={y + yy + 22} stroke="#8FD3F0" strokeWidth={4} strokeLinecap="round" />; })}</g>; };
 export const Lightning: React.FC<{x: number; at?: number; every?: number}> = ({x, at = 0, every = 70}) => { const f = useCurrentFrame(); const d = (f - at) % every; if (f < at || d > 6) return null; return <g><rect x={-800} y={-800} width={3520} height={2700} fill="#FFFFFF" opacity={0.25 * (1 - d / 6)} /><path d={`M ${x} -100 L ${x - 60} 200 L ${x + 20} 220 L ${x - 50} 560`} stroke="#FFF8B0" strokeWidth={14} fill="none" strokeLinejoin="round" /></g>; };
+
+// ═════════ ep07 ═════════
+export const TermiteMound: React.FC<{x: number; y: number; s?: number; glow?: number; broken?: number}> = ({x, y, s = 1, glow = 0, broken = 0}) => { const f = useCurrentFrame();
+  const holes = [[-20, -560], [30, -430], [-50, -320], [40, -220], [-10, -120], [60, -480]];
+  return <g transform={`translate(${x},${y}) scale(${s})`}>
+    {glow > 0 && holes.map(([hx, hy], i) => <path key={'r' + i} d={`M ${hx} ${hy} L ${hx + (hx > 0 ? 260 : -260)} ${hy - 160 - i * 20} L ${hx + (hx > 0 ? 200 : -200)} ${hy - 60}`} fill="#FFE08A" opacity={glow * (0.35 + Math.sin(f * 0.1 + i) * 0.08)} />)}
+    <path d={`M -200 0 Q -170 -200 -120 -330 Q -90 -480 -40 -620 Q 0 -680 30 -610 Q 70 -500 110 -360 Q 160 -200 200 0 Z`} fill="#B5532E" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+    <path d="M 60 -640 Q 90 -700 110 -620 Q 130 -520 150 -440 L 110 -400 Z" fill="#A04628" stroke={OUT} strokeWidth={5} />
+    {[[-120, -100, 60], [-80, -260, 40], [90, -150, 50]].map(([cx, cy, w], i) => <path key={i} d={`M ${cx - w} ${cy} q ${w} -20 ${w * 2} 0`} stroke="#8A3A1E" strokeWidth={5} fill="none" />)}
+    {holes.map(([hx, hy], i) => <ellipse key={i} cx={hx} cy={hy} rx={16} ry={11} fill={glow > 0 ? '#FFE08A' : '#3A1A0E'} stroke={OUT} strokeWidth={3} />)}
+    {broken > 0 && <path d={`M -160 0 L -100 -140 L -150 -200 L -60 -260 L -120 -40 Z`} fill="#3A1A0E" stroke={OUT} strokeWidth={4} opacity={broken} />}
+  </g>; };
+// жыра: обрыв слева (x0) и справа (x1), глубокий провал; bridge 0..1 — нить
+export const Ravine: React.FC<{sky?: ASky; bridge?: number; children?: React.ReactNode}> = ({sky = 'day', bridge = 0, children}) => { const n = sky === 'night';
+  return <g><SkyBg sky={sky} /><path d="M -800 700 Q 960 640 2720 700 L 2720 1900 L -800 1900 Z" fill={n ? '#4A3A2A' : '#E9A93B'} />
+    <path d="M -800 900 L 640 880 L 700 1900 L -800 1900 Z" fill={n ? '#5A3E2A' : '#C98A3A'} stroke={OUT} strokeWidth={SW} />
+    <path d="M 1280 880 L 2720 900 L 2720 1900 L 1220 1900 Z" fill={n ? '#5A3E2A' : '#C98A3A'} stroke={OUT} strokeWidth={SW} />
+    <path d="M 640 880 L 700 1900 L 1220 1900 L 1280 880 Z" fill="#1E140E" />
+    {[[660, 1000], [1250, 1050], [680, 1200], [1230, 1250]].map(([a, b], i) => <path key={i} d={`M ${a} ${b} l ${i % 2 ? -30 : 30} 20`} stroke="#3A2A1E" strokeWidth={6} />)}
+    <Acacia x={1500} y={890} s={0.7} dark={n} /><Acacia x={300} y={890} s={0.6} dark={n} />
+    {bridge > 0 && <path d={`M 640 880 Q 960 ${900 + 40} ${640 + 640 * bridge} 880`} stroke="#F4F4F4" strokeWidth={4} fill="none" />}
+    {children}</g>; };
+export const Cave6: React.FC<{glow?: number; children?: React.ReactNode}> = ({glow = 0, children}) => <g>
+  <rect x={-800} y={-800} width={3520} height={2700} fill="#2A2420" />
+  <ellipse cx={960} cy={560} rx={900} ry={520} fill="#3E342C" />
+  {glow > 0 && <ellipse cx={960} cy={760} rx={700} ry={400} fill="#F2C14E" opacity={0.25 * glow} />}
+  {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${200 + i * 190} 0 L ${230 + i * 190} ${120 + (i % 3) * 50} L ${260 + i * 190} 0 Z`} fill="#4E4238" stroke={OUT} strokeWidth={4} />)}
+  <rect x={-800} y={1000} width={3520} height={900} fill="#4E4238" stroke={OUT} strokeWidth={SW} />
+  {children}</g>;
+export const CaveMouth: React.FC<{x: number; y: number; s?: number; glow?: number}> = ({x, y, s = 1, glow = 0}) => <g transform={`translate(${x},${y}) scale(${s})`}>
+  <path d="M -500 0 Q -520 -420 -200 -560 Q 100 -640 380 -500 Q 560 -360 520 0 Z" fill="#7A6A5A" stroke={OUT} strokeWidth={SW} />
+  <path d="M -260 0 Q -280 -300 0 -340 Q 260 -300 260 0 Z" fill={glow > 0 ? '#5A4A2A' : '#1E1814'} stroke={OUT} strokeWidth={SW} />
+  {glow > 0 && <ellipse cx={0} cy={-100} rx={200} ry={140} fill="#FFE08A" opacity={0.3 * glow} />}
+</g>;
+export const Reeds: React.FC<{x0: number; x1: number; y: number; n?: number}> = ({x0, x1, y, n = 14}) => { const f = useCurrentFrame(); return <g>{Array.from({length: n}).map((_, i) => { const xx = x0 + (i / n) * (x1 - x0); const sw = Math.sin(f * 0.04 + i) * 8; return <g key={i}><path d={`M ${xx} ${y} Q ${xx + sw} ${y - 120} ${xx + sw * 2} ${y - 220 - (i % 3) * 30}`} stroke="#4E7A28" strokeWidth={7} fill="none" strokeLinecap="round" /><ellipse cx={xx + sw * 2} cy={y - 230 - (i % 3) * 30} rx={9} ry={26} fill="#7A4A2A" stroke={OUT} strokeWidth={3} /></g>; })}</g>; };

@@ -275,3 +275,41 @@ export const VLOOKS: Record<string, Look> = {
 };
 type VP = Omit<PersonProps, 'name' | 'look' | 'age'> & {who: keyof typeof VLOOKS; age?: PersonProps['age']};
 export const Villager: React.FC<VP> = ({who, age, ...p}) => <Person name={who} look={VLOOKS[who]} age={age ?? (who === 'elder' || who === 'griot' ? 'old' : 'adult')} {...p} />;
+
+// ═════════ ep07 ═════════
+// қолтырауын (вид сбоку): sub — насколько погружён (1 = видны только глаза/ноздри); open — пасть; pot — горшок в пасти
+export const Croc: React.FC<{x: number; y: number; s?: number; facing?: 1 | -1; sub?: number; open?: number; pot?: boolean; talk?: boolean; walk?: boolean; smile?: boolean}> = ({x, y, s = 1, facing = 1, sub = 0, open = 0, pot, talk, walk, smile}) => {
+  const f = useCurrentFrame(); const m = useMouth(); const o = Math.max(open, talk ? Math.min(1, m * 1.4) * 0.5 : 0); const ja = o * 32;
+  const body = '#5E7A3A'; const dark = '#3E5426'; const sw = walk ? Math.sin(f * 0.3) * 18 : 0;
+  const tail = `M -260 -40 Q -420 ${-30 + Math.sin(f * 0.08) * 20} -560 ${-10 + Math.sin(f * 0.08 + 1) * 30}`;
+  return <g transform={`translate(${x},${y + sub * 70}) scale(${s * facing},${s})`}>
+    <path d={tail} stroke={OUT} strokeWidth={70} fill="none" strokeLinecap="round" /><path d={tail} stroke={body} strokeWidth={56} fill="none" strokeLinecap="round" />
+    {[-180, 120].map((lx, i) => <path key={lx} d={`M ${lx} -20 l ${sw * (i ? 1 : -1)} 50 l 30 6`} stroke={OUT} strokeWidth={30} fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
+    <path d="M -280 -60 Q -100 -120 160 -80 L 230 -60 Q 240 0 180 10 L -260 0 Q -300 -30 -280 -60 Z" fill={body} stroke={OUT} strokeWidth={SW} />
+    {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${-240 + i * 46} -92 l 14 -18 l 14 16`} fill={dark} stroke={OUT} strokeWidth={3} />)}
+    <path d="M -240 -10 Q 0 6 200 -6" stroke="#B9C07A" strokeWidth={10} fill="none" />
+    {/* голова: нижняя челюсть + верхняя (поворачивается) */}
+    <g transform="translate(200,-40)">
+      <path d="M 0 20 L 260 30 Q 280 40 260 50 L 0 50 Z" fill={body} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+      {Array.from({length: 7}).map((_, i) => <path key={'l' + i} d={`M ${40 + i * 32} 30 l 8 -14 l 8 14`} fill={C.white} stroke={OUT} strokeWidth={2} />)}
+      <g transform={`rotate(${-ja},0,10)`}>
+        {pot && <Pot x={150} y={64} s={0.32} glow={1} />}
+        <path d="M -10 -50 Q 40 -70 80 -50 L 270 -6 Q 290 10 270 24 L 0 24 Z" fill={body} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+        {Array.from({length: 7}).map((_, i) => <path key={'u' + i} d={`M ${50 + i * 32} 24 l 8 ${14 + (smile ? 4 : 0)} l 8 -14`} fill={C.white} stroke={OUT} strokeWidth={2} />)}
+        <ellipse cx={248} cy={-6} rx={12} ry={9} fill={dark} stroke={OUT} strokeWidth={3} />
+        <ellipse cx={40} cy={-58} rx={26} ry={22} fill={body} stroke={OUT} strokeWidth={4} />
+        <ellipse cx={42} cy={-62} rx={15} ry={12} fill="#F2D33D" stroke={OUT} strokeWidth={3} /><ellipse cx={44} cy={-62} rx={3} ry={10} fill={OUT} />
+        <path d="M 16 -76 L 64 -72" stroke={OUT} strokeWidth={5} strokeLinecap="round" />
+      </g>
+    </g>
+  </g>;
+};
+export const Bats: React.FC<{n?: number; x?: number; y?: number; w?: number; fly?: number}> = ({n = 8, x = 960, y = 120, w = 900, fly = 0}) => { const f = useCurrentFrame(); return <g>{Array.from({length: n}).map((_, i) => { const bx = x - w / 2 + rnd(i) * w + (fly ? Math.sin(f * 0.07 + i) * 120 : 0); const by = y + rnd(i + 9) * 60 + (fly ? Math.cos(f * 0.09 + i) * 60 : 0); const wv = fly ? Math.sin(f * 0.9 + i) * 14 : 0;
+  return fly ? <path key={i} d={`M ${bx - 40} ${by + wv} Q ${bx - 20} ${by - 18} ${bx} ${by} Q ${bx + 20} ${by - 18} ${bx + 40} ${by + wv} Q ${bx} ${by + 14} ${bx - 40} ${by + wv} Z`} fill="#2A2230" stroke={OUT} strokeWidth={3} /> : <g key={i}><line x1={bx} y1={by - 30} x2={bx} y2={by - 10} stroke={OUT} strokeWidth={3} /><ellipse cx={bx} cy={by + 10} rx={14} ry={24} fill="#2A2230" stroke={OUT} strokeWidth={3} /></g>; })}</g>; };
+// термиты: рой мелких рыжих точек вокруг (x,y)
+export const Termites: React.FC<{x: number; y: number; r?: number; n?: number}> = ({x, y, r = 160, n = 60}) => { const f = useCurrentFrame(); return <g>{Array.from({length: n}).map((_, i) => { const a = rnd(i) * 6.28 + f * 0.05 * (i % 2 ? 1 : -1); const rr = r * Math.sqrt(rnd(i + 5)); return <ellipse key={i} cx={x + Math.cos(a) * rr} cy={y + Math.sin(a) * rr * 0.7} rx={6} ry={3.5} fill="#C8743A" stroke={OUT} strokeWidth={1.5} transform={`rotate(${a * 57},${x + Math.cos(a) * rr},${y + Math.sin(a) * rr * 0.7})`} />; })}</g>; };
+export const Basket: React.FC<{x: number; y: number; s?: number; full?: boolean}> = ({x, y, s = 1, full}) => <g transform={`translate(${x},${y}) scale(${s})`}>
+  {full && [-40, 0, 40].map((cx) => <circle key={cx} cx={cx} cy={-80} r={30} fill="#F2A33D" stroke={OUT} strokeWidth={3} />)}
+  <path d="M -90 -80 L 90 -80 L 70 0 L -70 0 Z" fill="#C99A5A" stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
+  {[-60, -20, 20, 60].map((xx) => <line key={xx} x1={xx} y1={-78} x2={xx * 0.8} y2={-2} stroke="#8A6A2A" strokeWidth={4} />)}<path d="M -84 -50 L 84 -50 M -78 -24 L 78 -24" stroke="#8A6A2A" strokeWidth={4} />
+</g>;
