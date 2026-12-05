@@ -3,7 +3,8 @@ import {Audio, Sequence, staticFile, interpolate} from 'remotion';
 // Общая звуковая дорожка: музыка по сегментам + SFX, приглушение под речью.
 // Атака быстрая (музыка уходит до начала фразы), возврат медленный (без «качания» в коротких паузах).
 export type Seg = {track: string; from: number; to: number; vol?: number; start?: number};
-export type Fx = {src: string; from: number; dur: number; start?: number; vol?: number; fadeOut?: number};
+// src: имя из ep01/sfx или путь без .mp3 (напр. 'ep08/sfx/rain')
+export type Fx = {src: string; from: number; dur: number; start?: number; vol?: number; fadeOut?: number; loop?: boolean};
 // выравнивание громкости треков (по среднему RMS, цель ≈ −17 дБ)
 export const TRACK_GAIN: Record<string, number> = {kazakhstan: 0.8, desert: 0.9, tajikistan: 0.85, strings: 1.1, fairy: 1.1, enchanted: 1.25, tension: 1.1};
 export const BED = 0.24;   // громкость музыки, когда никто не говорит
@@ -31,7 +32,7 @@ export const Soundtrack: React.FC<{music: Seg[]; sfx: Fx[]; env: number[]; fps: 
   return <>
     {music.map((m, i) => <MusicSeg key={i} seg={m} speech={speech} fps={fps} bed={bed} duck={duck} />)}
     {sfx.map((x, i) => <Sequence key={'fx' + i} from={x.from} durationInFrames={Math.max(1, x.dur)} name={'fx ' + x.src}>
-      <Audio src={staticFile(`ep01/sfx/${x.src}.mp3`)} startFrom={Math.round((x.start ?? 0) * fps)} loop={x.src === 'wind' || x.src === 'gallop' || x.src === 'bubbles'}
+      <Audio src={staticFile(x.src.includes('/') ? `${x.src}.mp3` : `ep01/sfx/${x.src}.mp3`)} startFrom={Math.round((x.start ?? 0) * fps)} loop={x.loop ?? (x.src === 'wind' || x.src === 'gallop' || x.src === 'bubbles')}
         volume={(f) => (x.vol ?? 1) * interpolate(f, [0, 4, Math.max(5, x.dur - (x.fadeOut ?? 6)), Math.max(6, x.dur)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
     </Sequence>)}
   </>;

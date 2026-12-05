@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Ep01} from './ep01/Ep01';
 import {Thumb} from './Thumb';
+import {Lab8} from './Lab8';
 import {Ep02} from './ep02/Ep02';
 import {Ep03} from './ep03/Ep03';
 import {TOTAL_FRAMES as T3} from './ep03/sentences';
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Ep05" component={Ep05} durationInFrames={T5} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep06" component={Ep06} durationInFrames={T6} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep07" component={Ep07} durationInFrames={T7} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
+  <Composition id="Lab8" component={Lab8} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{up: 0}} />
   <Composition id="Thumb" component={Thumb} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{img: 'thumb/ep01.jpg', lines: ['8 АҒАМ', 'ҚАЙДА?'], accent: 1}} />
   <Composition id="ShortOverlay" component={ShortOverlay} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{hook: ['ЖЫЛАННАН', 'ҚОРЫҚПАЙСЫҢ БА?'], ep: 3, name: 'Жеті жолдас'}} />
   <Composition id="Lab" component={Lab} durationInFrames={30} fps={30} width={1920} height={1080} />
