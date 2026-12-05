@@ -3,7 +3,11 @@
 Цена = отклонение длительности от ожидаемой (по символам) + громкость в точке разреза. Перезаписывает реплики голоса в segments.json."""
 import json,sys,wave,numpy as np,csv
 E,V=sys.argv[1],sys.argv[2]
-rows=[r for r in csv.DictReader(open(f'{E}/voice/lines.tsv'),delimiter='\t') if r['file'].split('_',1)[1][:-4]==V]
+# необязательно: 3-й арг — список id через запятую (для файла-исправления), 4-й — 'skip' = исключить эти id из голоса V
+ALL=list(csv.DictReader(open(f'{E}/voice/lines.tsv'),delimiter='\t'))
+IDS=sys.argv[3].split(',') if len(sys.argv)>3 else None; SKIP=len(sys.argv)>4 and sys.argv[4]=='skip'
+if IDS and not SKIP: rows=[r for r in ALL if r['id'] in IDS]
+else: rows=[r for r in ALL if r['file'].split('_',1)[1][:-4]==V and not (IDS and r['id'] in IDS)]
 w=wave.open(f'{E}/audio/lin/{V}.wav');sr=w.getframerate();a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768
 FR=0.01;h=int(FR*sr);n=len(a)//h;r=20*np.log10(np.sqrt((a[:n*h].reshape(n,h)**2).mean(1))+1e-9);sm=np.convolve(r,np.ones(6)/6,'same')
 sp=np.where(r>-40)[0];s0,s1=sp[0]*FR,sp[-1]*FR
@@ -33,7 +37,7 @@ for k in range(K,0,-1): p=P[k][m];bounds.append((T[p],T[m]));m=p
 bounds=bounds[::-1]
 seg=json.load(open(f'{E}/audio/segments.json'))
 for x,(st,en) in zip(rows,bounds):
-    seg[x['id']].update(src=round(st,3),end=round(en,3))
+    seg[x['id']].update(src=round(st,3),end=round(en,3),voice=V)
     cps=len(x['text'])/(en-st)
     if not 9<cps<21: print(f"⚠ {x['id']} {cps:.1f} {x['text'][:50]}")
 json.dump(seg,open(f'{E}/audio/segments.json','w'),ensure_ascii=False,indent=1)
