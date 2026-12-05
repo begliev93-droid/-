@@ -27,10 +27,10 @@ for v,ks in by.items():
     for i in range(len(ks)):
         lim_hi=S[i+1]-0.02 if i+1<len(ks) else n*FR; lim_lo=Ee[i-1]+0.02 if i>0 else 0
         e=Ee[i]; j=int(e/FR)
-        while j<n-1 and r[j]>-45 and (j*FR-Ee[i])<0.45 and j*FR<lim_hi: j+=1
+        while j<n-1 and r[j]>-45 and (j*FR-Ee[i])<0.8 and j*FR<lim_hi: j+=1
         Ee[i]=min(lim_hi,j*FR+0.03)
         j=int(S[i]/FR)
-        while j>0 and r[j]>-45 and (S[i]-j*FR)<0.3 and j*FR>lim_lo: j-=1
+        while j>0 and r[j]>-45 and (S[i]-j*FR)<0.5 and j*FR>lim_lo: j-=1
         S[i]=max(lim_lo,j*FR-0.02)
     for i,k in enumerate(ks):
         ov[k]=[round(S[i],3),round(Ee[i],3)]
