@@ -18,6 +18,9 @@ with open(f'{ep}/voice/lines.tsv','w') as f:
 by=collections.OrderedDict()
 for i,v,t in L: by.setdefault(SLUG[v],[]).append(t)
 for k,ts in by.items(): open(f'{ep}/voice/clean/{k}.txt','w').write('\n\n'.join(ts)+'\n')
+# по-репличные файлы (с ep09): voice/lines/NNN_голос.txt → запись NNN_голос.mp3, резать не нужно
+os.makedirs(f'{ep}/voice/lines',exist_ok=True)
+for i,v,t in L: open(f'{ep}/voice/lines/{i}_{SLUG[v]}.txt','w').write(t+'\n')
 w=sum(len(t.split()) for _,_,t in L)
 print(f'реплик {len(L)}, слов {w}, оценка ≈{(w/122*60+len(L)*0.45+12)/60:.1f} мин')
 for k,ts in by.items(): print(f'  {k}: {len(ts)} реплик, {sum(len(t.split()) for t in ts)} слов')
