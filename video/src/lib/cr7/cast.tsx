@@ -5,7 +5,7 @@ import {OUT} from '../theme';
 import {hash} from '../util';
 
 export type FAge = 'kid' | 'teen' | 'adult';
-export type FPose = 'stand' | 'run' | 'walk' | 'dribble' | 'kick' | 'stance' | 'siu' | 'fall' | 'lie' | 'cry' | 'sit' | 'kneel' | 'wave' | 'clap' | 'armsUp' | 'point' | 'hug' | 'lift' | 'think' | 'hands' | 'hold' | 'limp' | 'shout' | 'header';
+export type FPose = 'stand' | 'run' | 'walk' | 'dribble' | 'kick' | 'stance' | 'siu' | 'fall' | 'lie' | 'cry' | 'sit' | 'kneel' | 'wave' | 'clap' | 'armsUp' | 'point' | 'hug' | 'lift' | 'think' | 'hands' | 'hold' | 'limp' | 'shout' | 'header' | 'shrug';
 export type FExpr = 'neutral' | 'happy' | 'sad' | 'angry' | 'shock' | 'determined' | 'smile' | 'tired' | 'focus';
 export type Hair = 'curly' | 'gel' | 'buzz' | 'white' | 'long' | 'bun' | 'bald' | 'side' | 'cap';
 export type Outfit = {top: string; top2?: string; bottom: string; socks?: string; shoes?: string; num?: string | number; stripes?: 'none' | 'v' | 'h' | 'sash'; kit?: boolean; coat?: string; apron?: string; skirt?: boolean; sleeves?: 'short' | 'long'; numColor?: string};
@@ -49,6 +49,7 @@ function angles(pose: FPose, t: number, k: number, h: number): Ang {
     case 'hold': Object.assign(a, {uaF: 60, elF: 50, uaB: 55, elB: 50}); break;
     case 'limp': { const s = cyc(0.18, 1); Object.assign(a, {thF: s * 16, thB: -s * 10, knB: 5, uaF: 30, elF: 30, tilt: 10 + s * 5, bob: -Math.max(0, s) * 8}); break; }
     case 'shout': Object.assign(a, {uaF: 120 + cyc(0.4, 25), elF: 30, uaB: -30, tilt: 6}); break;
+    case 'shrug': Object.assign(a, {uaF: 40, elF: 90, uaB: -40, elB: -90}); break;
     case 'header': Object.assign(a, {thF: 30, thB: -40, knB: 60, uaF: 80, uaB: -70, tilt: -16, bob: -120}); break;
   }
   return a;
@@ -131,6 +132,9 @@ export const Footballer: React.FC<FProps> = (p) => {
     {item}
     <circle cx={A.hx} cy={A.hy} r={d.limb * 0.62} fill={skin} stroke={OUT} strokeWidth={SW} /></g>;
   // тело
+  const fac = p.facing ?? 1;
+  const spin = p.spin ?? (pose === 'siu' && k < 0.6 ? Math.cos((k / 0.6) * Math.PI * 2) : 1);
+  const flip = fac * spin < 0 ? -1 : 1;
   const body = (() => { const top = O.coat ?? O.top; const tw = w * 0.5, bw2 = w * 0.46; const path = `M ${-tw} ${shY + 6} Q 0 ${shY - 10} ${tw} ${shY + 6} L ${bw2} ${hipY + 4} Q 0 ${hipY + 12} ${-bw2} ${hipY + 4} Z`;
     return <g>
       {O.skirt && <path d={`M ${-w * 0.46} ${hipY - 6} L ${w * 0.46} ${hipY - 6} L ${w * 0.62} ${hipY + d.leg * 0.55} Q 0 ${hipY + d.leg * 0.62} ${-w * 0.62} ${hipY + d.leg * 0.55} Z`} fill={O.bottom} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />}
@@ -145,11 +149,10 @@ export const Footballer: React.FC<FProps> = (p) => {
       {O.kit && <path d={`M ${-w * 0.16} ${shY - 2} L 0 ${shY + 18} L ${w * 0.16} ${shY - 2}`} stroke={O.top2 ?? '#FFFFFF'} strokeWidth={7} fill="none" />}
       {O.coat && <path d={`M 0 ${shY + 4} L ${w * 0.08} ${hipY + 4}`} stroke={OUT} strokeWidth={4} />}
       {O.apron && <path d={`M ${-w * 0.32} ${shY + d.torso * 0.35} L ${w * 0.32} ${shY + d.torso * 0.35} L ${w * 0.38} ${hipY + d.leg * 0.4} L ${-w * 0.38} ${hipY + d.leg * 0.4} Z`} fill={O.apron} stroke={OUT} strokeWidth={5} />}
-      {O.num !== undefined && pose !== 'lie' && <text x={0} y={shY + d.torso * 0.62} textAnchor="middle" fontFamily="Rubik" fontWeight={900} fontSize={d.torso * 0.42} fill={O.numColor ?? '#FFFFFF'} stroke={OUT} strokeWidth={4} paintOrder="stroke">{O.num}</text>}
+      {O.num !== undefined && pose !== 'lie' && <g transform={`scale(${flip},1)`}><text x={0} y={shY + d.torso * 0.62} textAnchor="middle" fontFamily="Rubik" fontWeight={900} fontSize={d.torso * 0.42} fill={O.numColor ?? '#FFFFFF'} stroke={OUT} strokeWidth={4} paintOrder="stroke">{O.num}</text></g>}
       {p.armband && <rect x={-w * 0.62} y={shY + 30} width={18} height={26} rx={4} fill="#FFD23F" stroke={OUT} strokeWidth={4} />}
     </g>; })();
-  const r = d.hr; const sc = p.s ?? 1; const fac = p.facing ?? 1;
-  const spin = p.spin ?? (pose === 'siu' && k < 0.6 ? Math.cos((k / 0.6) * Math.PI * 2) : 1);
+  const r = d.hr; const sc = p.s ?? 1;
   const ballPos = pose === 'dribble' ? [60 + Math.abs(Math.sin(f * 0.32 + h * 6)) * 30, -22] : pose === 'stance' ? [-(d.w * 0.1) + 150, -22] : pose === 'kick' ? (k < 0.62 ? [70, -22] : [70 + (k - 0.62) * 2000, -22 - (k - 0.62) * 700]) : pose === 'hold' ? [ (AF.hx + AB.hx) / 2, (AF.hy + AB.hy) / 2 + 10] : null;
   const rootRot = (p.rot ?? 0) + a.lieRot;
   return (
@@ -208,7 +211,7 @@ export const KIT = {
   spain: {top: '#C8102E', top2: '#FFD23F', bottom: '#1E3A8A', socks: '#1E1E1E', kit: true, num: 6, numColor: '#FFD23F'} as Outfit,
   eng: {top: '#3A6FB8', top2: '#FFFFFF', bottom: '#FFFFFF', socks: '#3A6FB8', kit: true, num: 5} as Outfit,
 };
-type CP = Omit<FProps, 'outfit' | 'age' | 'hair'> & {outfit?: Outfit};
+type CP = Omit<FProps, 'outfit' | 'age'> & {outfit?: Outfit};
 // Криштиану: 4 возраста
 export const CrisKid: React.FC<CP> = (p) => <Footballer name="ck" age="kid" hair="curly" hairColor="#2A1A14" outfit={KIT.street} {...p} />;
 export const CrisTeen: React.FC<CP> = (p) => <Footballer name="ct" age="teen" hair="curly" hairColor="#2A1A14" braces outfit={KIT.sporting} {...p} />;
