@@ -9,6 +9,7 @@ import env from './env.json';
 import {shotsA} from './shotsA';
 import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
+import {Soundtrack10} from './Soundtrack10';
 const shots: ShotDef[] = [...shotsA, ...shotsB, ...shotsC];
 export const CHAPTERS10: Record<string, string> = {'006': 'БОС БҰРЫШ', '016': 'АТАНЫҢ ЕРЕЖЕСІ', '027': 'БІРІНШІ КҮДІКТІ', '041': 'ЕКІНШІ КҮДІКТІ', '059': 'ІЗБЕН ТАУҒА', '071': 'ОРМАНШЫ', '084': 'КӘРІ ШЫРША', '096': 'ШАРТ', '105': 'ЖАҢА ЖЫЛ ТҮНІ'};
 // сабақ тақталары: ≥ 8.6 с
@@ -25,6 +26,7 @@ export const Ep10: React.FC<{lang: string}> = ({lang}) => (
   <>
     <Episode shots={shots} sentences={sentences} fps={FPS} total={TOTAL_FRAMES} audio="ep10/voice.mp3" chapters={CHAPTERS10} lang={lang} env={env as number[]} />
     {LESSONS.map(([id, text], i) => { const se = sentences.find((x) => x.id === id)!; return <Sequence key={id} from={Math.round((se.start + 0.3) * FPS)} durationInFrames={LDUR} name={`сабақ ${i + 1}`}><Plate n={i + 1} text={text} /></Sequence>; })}
+    <Soundtrack10 />
     <Sequence from={titleFrom} durationInFrames={Math.round(3 * FPS)} name="Заставка"><TitleCard title={tr('КІШКЕНТАЙ ДЕТЕКТИВ')} sub={tr('1-іс: Жаңа жылдың жоғалған шыршасы')} /></Sequence>
   </>
 );

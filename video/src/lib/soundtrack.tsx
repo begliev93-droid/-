@@ -20,7 +20,7 @@ export const makeSpeech = (E: number[]) => {
 const MusicSeg: React.FC<{seg: Seg; speech: Float32Array; fps: number; bed: number; duck: number}> = ({seg, speech, fps, bed, duck}) => {
   const dur = seg.to - seg.from; const g = (TRACK_GAIN[seg.track] ?? 1) * (seg.vol ?? 1);
   return <Sequence from={Math.max(0, seg.from - FADE / 2)} durationInFrames={dur + FADE} name={'♪ ' + seg.track}>
-    <Audio src={staticFile(`ep01/music/${seg.track}.mp3`)} loop startFrom={Math.round((seg.start ?? 0) * fps)} volume={(f) => {
+    <Audio src={staticFile(seg.track.includes('/') ? `${seg.track}.mp3` : `ep01/music/${seg.track}.mp3`)} loop startFrom={Math.round((seg.start ?? 0) * fps)} volume={(f) => {
       const D = dur + FADE;
       const fade = interpolate(f, [0, FADE, Math.max(FADE + 1, D - FADE), Math.max(FADE + 2, D)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
       const sp = speech[Math.max(0, seg.from - FADE / 2) + f] ?? 0; return g * fade * (bed - (bed - duck) * sp);
