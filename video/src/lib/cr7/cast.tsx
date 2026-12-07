@@ -136,6 +136,9 @@ export const Footballer: React.FC<FProps> = (p) => {
   const age = p.age ?? 'adult'; const d = DIM[age]; const O = p.outfit;
   const pose = p.pose ?? 'stand'; const ex = p.expr ?? 'neutral'; const k = p.k ?? 0;
   const a = angles(pose, f, k, h);
+  // сөйлегенде — ым-ишара (қол, бас), дауыс қаттылығына қарай
+  const tk = p.talk ? mouthV : 0;
+  if (p.talk && (pose === 'stand' || pose === 'walk' || pose === 'sit')) { const g = Math.sin(f * 0.13 + h * 5); a.uaF += 14 + tk * 22 + g * 10; a.elF += 30 + tk * 35 + g * 12; if (pose === 'stand') { a.uaB -= tk * 10; a.tilt += g * 2; } }
   const skin = p.skin ?? '#D9A27C'; const skinD = '#A8704E'; const hc = p.hairColor ?? '#2A1A14';
   const sleeve = O.sleeves ?? (O.kit ? 'short' : 'long');
   const hipY = -d.leg - 6 + a.drop * d.leg * 0.8; const shY = hipY - d.torso; const headY = shY - d.hr * 0.95;
@@ -194,7 +197,7 @@ export const Footballer: React.FC<FProps> = (p) => {
         <g transform={`rotate(${a.tilt},0,${hipY})`}>
           {body}
           {p.scarf && <g><rect x={-w * 0.34} y={shY - 14} width={w * 0.68} height={26} rx={12} fill={p.scarf} stroke={OUT} strokeWidth={5} /><path d={`M ${w * 0.12} ${shY + 6} l 8 ${d.torso * 0.45} l 26 -4 l -10 ${-d.torso * 0.45} Z`} fill={p.scarf} stroke={OUT} strokeWidth={5} strokeLinejoin="round" /></g>}
-          <g transform={`translate(0,${headY}) rotate(${Math.sin(f * 0.05 + h * 20) * 2 + (ex === 'sad' ? 6 : 0)})`}>
+          <g transform={`translate(0,${headY}) rotate(${Math.sin(f * 0.05 + h * 20) * 2 + (ex === 'sad' ? 6 : 0) + tk * Math.sin(f * 0.5) * 3})`}>
             <rect x={-r * 0.22} y={r * 0.6} width={r * 0.44} height={r * 0.5} fill={skin} stroke={OUT} strokeWidth={5} />
             {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * r * 0.98} cy={r * 0.05} rx={r * 0.18} ry={r * 0.24} fill={skin} stroke={OUT} strokeWidth={5} />)}
             {p.hair === 'long' && <Hairdo hair="long" c={hc} r={r} />}

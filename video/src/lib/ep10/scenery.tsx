@@ -49,8 +49,8 @@ export const KariShyrsha: React.FC<{x: number; y: number; s?: number; talk?: boo
     {tiers.map(([dy, w, h], i) => <g key={i}><path d={`M 0 ${dy - 220 - h} L ${w} ${dy - 220} Q 0 ${dy - 170} ${-w} ${dy - 220} Z`} fill={['#174A33', '#1B5A3C', '#1F6B45', '#25804F', '#2E9459'][i]} stroke={OUT} strokeWidth={9} strokeLinejoin="round" />
       <path d={`M ${-w * 0.6} ${dy - 220 - h * 0.4} Q 0 ${dy - 220 - h * 0.15} ${w * 0.6} ${dy - 220 - h * 0.4} L ${w * 0.35} ${dy - 220 - h * 0.72} Q 0 ${dy - 220 - h * 0.6} ${-w * 0.35} ${dy - 220 - h * 0.72} Z`} fill="#FFFFFF" opacity={0.9} /></g>)}
     {/* бет — діңнің жоғарғы жағында, бұтақтардың астынан шығып тұр */}
-    <g transform="translate(0,-200) scale(1.5)">
-      <rect x={-110} y={-80} width={220} height={150} rx={40} fill="#7A5232" stroke={OUT} strokeWidth={7} />
+    <g transform="translate(0,-640) scale(1.9)">
+      <ellipse cx={0} cy={0} rx={130} ry={105} fill="#7A5232" stroke={OUT} strokeWidth={7} />
       {[-1, 1].map((sd) => <g key={sd}>{blink || eyes < 0.2 ? <path d={`M ${sd * 48 - 22} -10 q 22 12 44 0`} stroke={OUT} strokeWidth={6} fill="none" /> : <g><ellipse cx={sd * 48} cy={-10} rx={24} ry={24 * eyes} fill="#FFF8E0" stroke={OUT} strokeWidth={5} /><circle cx={sd * 48} cy={-6} r={11 * eyes} fill={OUT} /><circle cx={sd * 48 + 4} cy={-11} r={4} fill="#FFFFFF" /></g>}
         <path d={`M ${sd * 48 - 30} -46 Q ${sd * 48} -58 ${sd * 48 + 30} -46`} stroke="#3A2414" strokeWidth={8} fill="none" strokeLinecap="round" /></g>)}
       {o > 0.06 ? <ellipse cx={0} cy={38} rx={34} ry={8 + o * 24} fill="#2A140A" stroke={OUT} strokeWidth={5} /> : <path d="M -30 36 Q 0 50 30 36" stroke={OUT} strokeWidth={6} fill="none" strokeLinecap="round" />}

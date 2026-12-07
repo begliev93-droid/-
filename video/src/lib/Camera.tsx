@@ -9,7 +9,9 @@ export const Camera: React.FC<{children: React.ReactNode; z?: [number, number]; 
   const zoom = z[0] + (z[1] - z[0]) * k;
   const fx = focus2 ? focus[0] + (focus2[0] - focus[0]) * k : focus[0];
   const fy = focus2 ? focus[1] + (focus2[1] - focus[1]) * k : focus[1];
+  // кадр не выходит за края сцены (иначе по краю виден пустой фон)
+  const hx = 960 / zoom, hy = 540 / zoom; const cx = zoom >= 1 ? Math.min(1920 - hx, Math.max(hx, fx)) : fx; const cy = zoom >= 1 ? Math.min(1080 - hy, Math.max(hy, fy)) : fy;
   let sx = 0, sy = 0;
   for (const s of shake) { const d = f - s; if (d >= 0 && d < 12) { const a = shakeAmp * (1 - d / 12); sx += Math.sin(d * 2.7) * a; sy += Math.cos(d * 3.3) * a; } }
-  return <g transform={`translate(${960 + sx},${540 + sy}) scale(${zoom}) translate(${-fx},${-fy})`}>{children}</g>;
+  return <g transform={`translate(${960 + sx},${540 + sy}) scale(${zoom}) translate(${-cx},${-cy})`}>{children}</g>;
 };

@@ -24,7 +24,7 @@ export const TitleCard: React.FC<{title: string; sub: string}> = ({title, sub}) 
   return <AbsoluteFill><svg width={1920} height={1080} viewBox="0 0 1920 1080">
     <rect width={1920} height={1080} fill={C.indigo} />
     <g transform="translate(960,540)">{Array.from({length: 16}).map((_, i) => <path key={i} transform={`rotate(${i * 22.5 + f * 0.2}) scale(${ouK})`} d="M 0 -120 Q 60 -260 0 -420 Q -60 -260 0 -120" fill="none" stroke={i % 2 ? C.gold : C.red} strokeWidth={10} opacity={0.6} />)}</g>
-    <g transform={`translate(960,520) scale(${s1})`}><text x={0} y={0} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={190} fill={C.cream} stroke={OUT} strokeWidth={22} paintOrder="stroke">{title}</text></g>
+    <g transform={`translate(960,520) scale(${s1})`}><text x={0} y={0} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fitSize(title, 1250, 190)} fill={C.cream} stroke={OUT} strokeWidth={22} paintOrder="stroke">{title}</text></g>
     <g transform={`translate(960,680) scale(${s2})`}><text x={0} y={0} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={fitSize(sub, 1500, 80)} fill={C.gold} stroke={OUT} strokeWidth={12} paintOrder="stroke">{sub}</text></g>
   </svg></AbsoluteFill>;
 };
