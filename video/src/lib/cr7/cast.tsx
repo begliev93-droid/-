@@ -3,13 +3,15 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {OUT} from '../theme';
 import {hash} from '../util';
+import {useMouth} from '../ctx';
 
 export type FAge = 'kid' | 'teen' | 'adult';
 export type FPose = 'stand' | 'run' | 'walk' | 'dribble' | 'kick' | 'stance' | 'siu' | 'fall' | 'lie' | 'cry' | 'sit' | 'kneel' | 'wave' | 'clap' | 'armsUp' | 'point' | 'hug' | 'lift' | 'think' | 'hands' | 'hold' | 'limp' | 'shout' | 'header' | 'shrug';
 export type FExpr = 'neutral' | 'happy' | 'sad' | 'angry' | 'shock' | 'determined' | 'smile' | 'tired' | 'focus';
 export type Hair = 'curly' | 'gel' | 'buzz' | 'white' | 'long' | 'bun' | 'bald' | 'side' | 'cap';
 export type Outfit = {top: string; top2?: string; bottom: string; socks?: string; shoes?: string; num?: string | number; stripes?: 'none' | 'v' | 'h' | 'sash'; kit?: boolean; coat?: string; apron?: string; skirt?: boolean; sleeves?: 'short' | 'long'; numColor?: string};
-export type FProps = {x: number; y: number; s?: number; facing?: 1 | -1; age?: FAge; skin?: string; hair?: Hair; hairColor?: string; beard?: 'none' | 'stubble' | 'full' | 'mustache'; braces?: boolean; outfit: Outfit; pose?: FPose; expr?: FExpr; k?: number; ball?: boolean; armband?: boolean; tears?: boolean; sweat?: boolean; name?: string; rot?: number; bandage?: boolean; look?: number; chew?: boolean; spin?: number};
+export type HandItem = 'magnifier' | 'notebook' | 'bucket' | 'cookie' | 'cane' | 'megaphone' | 'bag' | 'phone' | 'star' | 'sapling';
+export type FProps = {talk?: boolean; hat?: 'beanie' | 'santa' | 'fedora' | 'ushanka'; hatColor?: string; scarf?: string; item?: HandItem; noBall?: boolean; x: number; y: number; s?: number; facing?: 1 | -1; age?: FAge; skin?: string; hair?: Hair; hairColor?: string; beard?: 'none' | 'stubble' | 'full' | 'mustache' | 'long'; braces?: boolean; outfit: Outfit; pose?: FPose; expr?: FExpr; k?: number; ball?: boolean; armband?: boolean; tears?: boolean; sweat?: boolean; name?: string; rot?: number; bandage?: boolean; look?: number; chew?: boolean; spin?: number};
 
 const DIM: Record<FAge, {hr: number; torso: number; leg: number; arm: number; w: number; limb: number}> = {
   kid: {hr: 64, torso: 92, leg: 84, arm: 76, w: 84, limb: 22},
@@ -70,10 +72,35 @@ const Hairdo: React.FC<{hair: Hair; c: string; r: number}> = ({hair, c, r}) => {
   }
 };
 
-const Face: React.FC<{r: number; expr: FExpr; blink: boolean; braces?: boolean; beard?: string; look: number; chew?: number; skinD: string; hc: string; tears?: boolean; f: number}> = ({r, expr, blink, braces, beard, look, chew = 0, skinD, hc, tears, f}) => {
+const Hat: React.FC<{kind: 'beanie' | 'santa' | 'fedora' | 'ushanka'; c: string; r: number}> = ({kind, c, r}) => {
+  const st = {stroke: OUT, strokeWidth: SW, strokeLinejoin: 'round' as const};
+  switch (kind) {
+    case 'beanie': return <g><path d={`M ${-r * 1.0} ${-r * 0.3} Q ${-r * 1.0} ${-r * 1.25} 0 ${-r * 1.25} Q ${r * 1.0} ${-r * 1.25} ${r * 1.0} ${-r * 0.3} Z`} fill={c} {...st} /><rect x={-r * 1.05} y={-r * 0.5} width={r * 2.1} height={r * 0.3} rx={r * 0.12} fill={c} {...st} /><circle cx={0} cy={-r * 1.3} r={r * 0.24} fill="#FFFFFF" {...st} /></g>;
+    case 'santa': return <g><path d={`M ${-r * 0.95} ${-r * 0.45} Q ${-r * 0.4} ${-r * 1.9} ${r * 0.9} ${-r * 1.3} Q ${r * 0.6} ${-r * 0.9} ${r * 0.95} ${-r * 0.45} Z`} fill={c} {...st} /><rect x={-r * 1.08} y={-r * 0.62} width={r * 2.16} height={r * 0.34} rx={r * 0.17} fill="#FFFFFF" {...st} /><circle cx={r * 0.95} cy={-r * 1.28} r={r * 0.24} fill="#FFFFFF" {...st} /></g>;
+    case 'fedora': return <g><ellipse cx={0} cy={-r * 0.55} rx={r * 1.35} ry={r * 0.2} fill={c} {...st} /><path d={`M ${-r * 0.75} ${-r * 0.6} L ${-r * 0.65} ${-r * 1.3} Q 0 ${-r * 1.05} ${r * 0.65} ${-r * 1.3} L ${r * 0.75} ${-r * 0.6} Z`} fill={c} {...st} /><rect x={-r * 0.74} y={-r * 0.82} width={r * 1.48} height={r * 0.16} fill="#3A2A1A" /></g>;
+    case 'ushanka': return <g>{[-1, 1].map((sd) => <path key={sd} d={`M ${sd * r * 0.75} ${-r * 0.3} L ${sd * r * 1.15} ${-r * 0.2} L ${sd * r * 1.1} ${r * 0.55} L ${sd * r * 0.8} ${r * 0.5} Z`} fill={c} {...st} />)}<path d={`M ${-r * 1.0} ${-r * 0.35} Q ${-r * 1.0} ${-r * 1.3} 0 ${-r * 1.3} Q ${r * 1.0} ${-r * 1.3} ${r * 1.0} ${-r * 0.35} Z`} fill={c} {...st} /><rect x={-r * 1.1} y={-r * 0.62} width={r * 2.2} height={r * 0.36} rx={r * 0.15} fill="#E8DCC8" {...st} /></g>;
+  }
+};
+const HandThing: React.FC<{kind: HandItem; x: number; y: number; f: number}> = ({kind, x, y, f}) => {
+  const st = {stroke: OUT, strokeWidth: 5, strokeLinejoin: 'round' as const};
+  return <g transform={`translate(${x},${y})`}>{(() => { switch (kind) {
+    case 'magnifier': return <g><line x1={0} y1={0} x2={30} y2={-40} stroke="#6A4A2A" strokeWidth={12} strokeLinecap="round" /><circle cx={44} cy={-60} r={28} fill="#CFEFFF" fillOpacity={0.6} stroke={OUT} strokeWidth={7} /><path d="M 30 -70 q 8 -8 18 -6" stroke="#FFFFFF" strokeWidth={5} fill="none" /></g>;
+    case 'notebook': return <g transform="rotate(-10)"><rect x={-10} y={-56} width={64} height={80} rx={6} fill="#F2E6C8" {...st} /><rect x={-10} y={-56} width={12} height={80} fill="#D7262E" {...st} />{[0, 1, 2, 3].map((i) => <line key={i} x1={8} y1={-36 + i * 15} x2={46} y2={-36 + i * 15} stroke="#8AA0C0" strokeWidth={3} />)}</g>;
+    case 'bucket': return <g><path d="M -10 10 Q 20 -40 50 10" stroke={OUT} strokeWidth={5} fill="none" /><path d="M -14 10 L 54 10 L 46 76 L -6 76 Z" fill="#9AA8B8" {...st} /><ellipse cx={20} cy={10} rx={34} ry={8} fill="#7FC8F8" {...st} /></g>;
+    case 'cookie': return <g><circle cx={14} cy={-6} r={20} fill="#D9A25A" {...st} />{[[6, -12], [20, -2], [12, 4]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={3.5} fill="#5A3A1A" />)}</g>;
+    case 'cane': return <g><path d="M 0 0 L 4 150" stroke="#6A4A2A" strokeWidth={12} strokeLinecap="round" /><path d="M 0 0 L 4 150" stroke={OUT} strokeWidth={3} fill="none" opacity={0.3} /></g>;
+    case 'megaphone': return <g transform="rotate(-15)"><path d="M 0 -10 L 70 -40 L 70 30 L 0 10 Z" fill="#F7F3E8" {...st} /><rect x={-14} y={-12} width={20} height={24} rx={4} fill="#D7262E" {...st} /><ellipse cx={70} cy={-5} rx={10} ry={35} fill="#E8E2D0" {...st} /></g>;
+    case 'bag': return <g><path d="M -60 -10 Q -90 120 0 140 Q 90 120 60 -10 Q 0 -30 -60 -10 Z" fill="#B5121B" {...st} /><path d="M -40 -10 Q 0 10 40 -10" stroke="#F2C14E" strokeWidth={8} fill="none" /></g>;
+    case 'phone': return <g><rect x={-4} y={-50} width={36} height={64} rx={7} fill="#1E1B3A" {...st} /><rect x={2} y={-43} width={24} height={48} rx={3} fill={(f % 40) < 20 ? '#7FC8F8' : '#A8E6FF'} /></g>;
+    case 'star': return <path d="M 20 -64 L 30 -40 L 56 -38 L 36 -22 L 42 4 L 20 -10 L -2 4 L 4 -22 L -16 -38 L 10 -40 Z" fill="#FFD23F" {...st} />;
+    case 'sapling': return <g><rect x={-6} y={-6} width={44} height={36} rx={4} fill="#8A5A3A" {...st} /><path d="M 16 -6 L 16 -60" stroke="#6A4A2A" strokeWidth={6} /><path d="M 16 -90 L 36 -50 L 26 -50 L 42 -24 L -10 -24 L 6 -50 L -4 -50 Z" fill="#2E8B57" {...st} /></g>;
+  } })()}</g>;
+};
+
+const Face: React.FC<{r: number; expr: FExpr; blink: boolean; braces?: boolean; beard?: string; look: number; chew?: number; skinD: string; hc: string; tears?: boolean; f: number; talk?: number}> = ({r, expr, blink, braces, beard, look, chew = 0, skinD, hc, tears, f, talk = 0}) => {
   const ey = -r * 0.05, ex = r * 0.36, er = r * 0.2;
   const brow = {neutral: 0, happy: -5, sad: -14, angry: 14, shock: -12, determined: 12, smile: -4, tired: -8, focus: 10}[expr];
-  const mouth = (() => { const y = r * 0.48; switch (expr) {
+  const mouth = (() => { const y = r * 0.48; if (talk > 0.06) return <ellipse cx={0} cy={y + 4} rx={r * 0.2} ry={r * (0.06 + talk * 0.2)} fill="#7A2230" stroke={OUT} strokeWidth={5} />; switch (expr) {
     case 'happy': return <path d={`M ${-r * 0.32} ${y - 6} Q 0 ${y + r * 0.42} ${r * 0.32} ${y - 6} Z`} fill="#7A2230" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />;
     case 'smile': return <path d={`M ${-r * 0.25} ${y} Q 0 ${y + r * 0.2} ${r * 0.25} ${y}`} stroke={OUT} strokeWidth={6} fill="none" strokeLinecap="round" />;
     case 'sad': case 'tired': return <path d={`M ${-r * 0.22} ${y + 10} Q 0 ${y - 8} ${r * 0.22} ${y + 10}`} stroke={OUT} strokeWidth={6} fill="none" strokeLinecap="round" />;
@@ -82,6 +109,7 @@ const Face: React.FC<{r: number; expr: FExpr; blink: boolean; braces?: boolean; 
     default: return <path d={`M ${-r * 0.16} ${y + 2 + chew * 4} Q 0 ${y + 6 + chew * 6} ${r * 0.16} ${y + 2 + chew * 4}`} stroke={OUT} strokeWidth={6} fill="none" strokeLinecap="round" />;
   } })();
   return <g>
+    {beard === 'long' && <path d={`M ${-r * 0.95} ${-r * 0.1} Q ${-r * 1.1} ${r * 1.6} 0 ${r * 2.3} Q ${r * 1.1} ${r * 1.6} ${r * 0.95} ${-r * 0.1} Q ${r * 0.6} ${r * 0.5} 0 ${r * 0.6} Q ${-r * 0.6} ${r * 0.5} ${-r * 0.95} ${-r * 0.1} Z`} fill={hc} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />}
     {beard === 'full' && <path d={`M ${-r * 0.9} ${-r * 0.05} Q ${-r * 0.85} ${r * 1.05} 0 ${r * 1.02} Q ${r * 0.85} ${r * 1.05} ${r * 0.9} ${-r * 0.05} Q ${r * 0.6} ${r * 0.55} 0 ${r * 0.62} Q ${-r * 0.6} ${r * 0.55} ${-r * 0.9} ${-r * 0.05} Z`} fill={hc} stroke={OUT} strokeWidth={5} />}
     {beard === 'stubble' && <path d={`M ${-r * 0.78} ${r * 0.25} Q 0 ${r * 1.1} ${r * 0.78} ${r * 0.25}`} stroke={skinD} strokeWidth={r * 0.22} fill="none" opacity={0.55} strokeLinecap="round" />}
     {beard === 'mustache' && <path d={`M ${-r * 0.3} ${r * 0.38} Q 0 ${r * 0.22} ${r * 0.3} ${r * 0.38} Q 0 ${r * 0.5} ${-r * 0.3} ${r * 0.38} Z`} fill={hc} stroke={OUT} strokeWidth={4} />}
@@ -104,7 +132,7 @@ export const Ball: React.FC<{x: number; y: number; r?: number; rot?: number; rag
 );
 
 export const Footballer: React.FC<FProps> = (p) => {
-  const f = useCurrentFrame(); const h = hash(p.name ?? 'p');
+  const f = useCurrentFrame(); const h = hash(p.name ?? 'p'); const mouthV = useMouth();
   const age = p.age ?? 'adult'; const d = DIM[age]; const O = p.outfit;
   const pose = p.pose ?? 'stand'; const ex = p.expr ?? 'neutral'; const k = p.k ?? 0;
   const a = angles(pose, f, k, h);
@@ -165,6 +193,7 @@ export const Footballer: React.FC<FProps> = (p) => {
         {p.bandage && <rect x={LF.kx - 22} y={LF.ky - 16} width={44} height={30} rx={6} fill="#FFFFFF" stroke={OUT} strokeWidth={4} />}
         <g transform={`rotate(${a.tilt},0,${hipY})`}>
           {body}
+          {p.scarf && <g><rect x={-w * 0.34} y={shY - 14} width={w * 0.68} height={26} rx={12} fill={p.scarf} stroke={OUT} strokeWidth={5} /><path d={`M ${w * 0.12} ${shY + 6} l 8 ${d.torso * 0.45} l 26 -4 l -10 ${-d.torso * 0.45} Z`} fill={p.scarf} stroke={OUT} strokeWidth={5} strokeLinejoin="round" /></g>}
           <g transform={`translate(0,${headY}) rotate(${Math.sin(f * 0.05 + h * 20) * 2 + (ex === 'sad' ? 6 : 0)})`}>
             <rect x={-r * 0.22} y={r * 0.6} width={r * 0.44} height={r * 0.5} fill={skin} stroke={OUT} strokeWidth={5} />
             {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * r * 0.98} cy={r * 0.05} rx={r * 0.18} ry={r * 0.24} fill={skin} stroke={OUT} strokeWidth={5} />)}
@@ -172,13 +201,14 @@ export const Footballer: React.FC<FProps> = (p) => {
             <ellipse cx={0} cy={0} rx={r * 0.96} ry={r} fill={skin} stroke={OUT} strokeWidth={SW} />
             {p.hair !== 'long' && <Hairdo hair={p.hair ?? 'buzz'} c={hc} r={r} />}
             {p.hair === 'long' && <path d={`M ${-r * 0.8} ${-r * 0.4} Q 0 ${-r * 1.1} ${r * 0.8} ${-r * 0.4} Q 0 ${-r * 0.75} ${-r * 0.8} ${-r * 0.4} Z`} fill={hc} stroke={OUT} strokeWidth={5} />}
-            <Face r={r} expr={ex} blink={blink} braces={p.braces} beard={p.beard} look={p.look ?? 0.3} chew={p.chew ? Math.abs(Math.sin(f * 0.4)) : 0} skinD={skinD} hc={hc} tears={p.tears} f={f} />
+            <Face talk={p.talk ? Math.min(1, mouthV * 1.6) : 0} r={r} expr={ex} blink={blink} braces={p.braces} beard={p.beard} look={p.look ?? 0.3} chew={p.chew ? Math.abs(Math.sin(f * 0.4)) : 0} skinD={skinD} hc={hc} tears={p.tears} f={f} />
+            {p.hat && <Hat kind={p.hat} c={p.hatColor ?? '#D7262E'} r={r} />}
             {p.sweat && <path d={`M ${r * 0.9} ${-r * 0.4} q 8 14 0 20 q -8 -6 0 -20 z`} fill="#BDEFF7" stroke={OUT} strokeWidth={3} transform={`translate(0,${(f % 30) * 0.8})`} />}
           </g>
         </g>
-        {drawArm(AF, sh * 0.9, 'af')}
+        {drawArm(AF, sh * 0.9, 'af', p.item ? <HandThing kind={p.item} x={AF.hx} y={AF.hy} f={f} /> : undefined)}
         {pose === 'lift' && <Trophy x={(AF.hx + AB.hx) / 2} y={Math.min(AF.hy, AB.hy) - 70} s={0.8} />}
-        {(p.ball || pose === 'dribble' || pose === 'kick' || pose === 'stance' || pose === 'hold') && ballPos && <Ball x={ballPos[0]} y={ballPos[1]} r={age === 'kid' ? 20 : 22} rot={f * 12} />}
+        {!p.noBall && (p.ball || pose === 'dribble' || pose === 'kick' || pose === 'stance' || pose === 'hold') && ballPos && <Ball x={ballPos[0]} y={ballPos[1]} r={age === 'kid' ? 20 : 22} rot={f * 12} />}
       </g>
     </g>
   );
