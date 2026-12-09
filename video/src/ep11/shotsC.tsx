@@ -2,7 +2,7 @@ import React from 'react';
 import {ShotDef} from '../lib/Episode';
 import {Camera} from '../lib/Camera';
 import {Aigerim, Erasyl, Ata, Ana, Alayaq, Sybailas, Policei, Azhe, Kempir} from '../lib/ep11/cast';
-import {Bazaar, Stall, Handbag, PhoneBig, Dastarkhan, Wrist, Bracelet} from '../lib/ep11/scenery';
+import {Bazaar, Stall, Handbag, PhoneBig, Dastarkhan, Wrist, Bracelet, Hallmark} from '../lib/ep11/scenery';
 import {Table} from '../lib/ep10/scenery';
 import {Sparkle, Vignette, Rays, Hearts} from '../lib/fx';
 import {lerp} from '../lib/util';
@@ -36,7 +36,23 @@ export const shotsC: ShotDef[] = [
     <Alayaq x={f < stop ? lerp(f, 0, stop, 1500, 640) : 640} y={1000} pose={f < stop ? 'run' : 'stand'} facing={-1} expr="shock" sweat />
     <Sybailas x={f < stop + 10 ? lerp(f, 0, stop + 10, 1900, 900) : 900} y={980} pose={f < stop + 10 ? 'run' : 'stand'} facing={-1} expr="shock" /></Bazaar></Camera>; }},
   {s: '089', r: () => <Camera z={[1.8, 1.85]} focus={[540, 680]}><Bazaar back={false}><Policei x={420} y={1000} talk expr="determined" ua={90} el={0} /><Alayaq x={680} y={1000} facing={-1} expr="sad" item="bag" /></Bazaar></Camera>},
-  {s: '090', r: () => { const f = F(); return <Camera z={[1, 1.06]} focus={[960, 560]}><rect width={1920} height={1080} fill="#CDBFA8" /><Handbag x={960} y={900} s={2.2} open={lerp(f, 0, 25, 0, 1)} n={20} />{f > 30 && <Sparkle x={760} y={420} s={1.4} />}{f > 30 && <Sparkle x={1200} y={450} s={1.2} at={30} />}</Camera>; }},
+  {s: '090', r: () => { const f = F(); const op = Math.min(1, Math.max(0, f / 22)); const all = wf('090', 'Бәрінде'); const SL = '#7A4A9A', SK = '#C68E6A';
+    const rows: [number, number, number][] = [[6, 548, 0], [5, 512, 56], [5, 478, 28], [4, 446, 84]];
+    const br: {x: number; y: number; r: number}[] = []; rows.forEach(([n, y, o]) => { for (let i = 0; i < n; i++) br.push({x: 680 + o + i * 112, y, r: ((i * 37 + y) % 21) - 10}); });
+    return <Camera z={[1, 1.05]} focus={[960, 560]}><Bazaar back={false} leaves={false} /><rect width={1920} height={1080} fill="#1A1420" opacity={0.35} />
+      <path d="M 640 560 Q 600 250 790 300" fill="none" stroke="#7A0E1C" strokeWidth={26} strokeLinecap="round" /><path d="M 1280 560 Q 1320 250 1130 300" fill="none" stroke="#7A0E1C" strokeWidth={26} strokeLinecap="round" />
+      <path d="M 560 560 L 1360 560 L 1440 1010 L 480 1010 Z" fill="#9E1222" stroke={OUT} strokeWidth={8} />
+      <ellipse cx={960} cy={560} rx={400} ry={10 + 85 * op} fill="#2A0810" stroke={OUT} strokeWidth={8} />
+      {op > 0.25 && <g transform={`translate(0,${(1 - op) * 90})`}>{br.map((b, i) => <Bracelet key={i} x={b.x} y={b.y} s={0.85} rot={b.r} tilt={0.42} shine={i % 5 === 0} />)}</g>}
+      <path d="M 560 560 A 400 95 0 0 0 1360 560 L 1440 1010 L 480 1010 Z" fill="#C0182A" stroke={OUT} strokeWidth={8} />
+      <path d="M 600 700 Q 960 740 1320 700" stroke="#7A0E1C" strokeWidth={6} fill="none" /><rect x={920} y={640} width={80} height={50} rx={10} fill="#E8B830" stroke={OUT} strokeWidth={5} />
+      <path d={`M 480 0 L 640 0 L 700 ${300 - (1 - op) * 40} L 600 ${330 - (1 - op) * 40} Z`} fill={SL} stroke={OUT} strokeWidth={7} /><circle cx={690} cy={330 - (1 - op) * 40} r={46} fill={SK} stroke={OUT} strokeWidth={7} />
+      <path d={`M 1440 0 L 1280 0 L 1220 ${300 - (1 - op) * 40} L 1320 ${330 - (1 - op) * 40} Z`} fill={SL} stroke={OUT} strokeWidth={7} /><circle cx={1230} cy={330 - (1 - op) * 40} r={46} fill={SK} stroke={OUT} strokeWidth={7} />
+      {f >= all && <g opacity={Math.min(1, (f - all) / 8)}>
+        <path d="M -40 700 L 260 640 L 300 760 L -40 820 Z" fill="#3A4A6A" stroke={OUT} strokeWidth={7} /><circle cx={330} cy={700} r={52} fill="#E2AE88" stroke={OUT} strokeWidth={7} /><Bracelet x={330} y={610} s={1.1} rot={-12} tilt={0.5} />
+        {[0, 1, 2].map((i) => <g key={i} transform={`translate(1640,${190 + i * 300})`}><circle r={150} fill="#F3D9A4" stroke={OUT} strokeWidth={8} /><Hallmark x={0} y={0} s={0.27} /></g>)}
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${[1240, 1130, 900][i]} ${[470, 520, 480][i]} L 1490 ${190 + i * 300}`} stroke="#FFFFFF" strokeWidth={5} strokeDasharray="14 10" opacity={0.8} />)}</g>}
+      {f > 28 && f < all && <Sparkle x={1100} y={430} s={1.2} />}</Camera>; }},
   {s: '091', r: () => <Camera z={[1.8, 1.9]} focus={[960, 720]}><Bazaar back={false}><Aigerim x={800} y={1000} s={1.05} expr="smile" /><Erasyl x={1000} y={1000} talk expr="shock" pose="hands" item="apple" /><Ata x={1200} y={1000} facing={-1} item="cane" expr="smile" /></Bazaar></Camera>},
   {s: '092', r: () => <Camera z={[1.6, 1.65]} focus={[800, 680]}><Bazaar back={false}><Policei x={600} y={1000} talk expr="smile" ua={60} el={40} /><Aigerim x={900} y={1000} s={1.05} facing={-1} item="notebook" ua={75} el={30} expr="happy" /></Bazaar></Camera>},
   {s: '093', r: () => <Camera z={[1.4, 1.45]} focus={[800, 680]}><Bazaar back={false}><Policei x={600} y={1000} talk expr="focus" /><Alayaq x={250} y={1000} expr="sad" /><Sybailas x={120} y={980} expr="sad" /><Aigerim x={900} y={1000} s={1.05} facing={-1} expr="focus" /><Ana x={1100} y={1000} facing={-1} expr="sad" item="bag" /></Bazaar></Camera>},
@@ -55,7 +71,7 @@ export const shotsC: ShotDef[] = [
         <path d={`M 770 860 Q ${lerp(k, 0, 1, 800, 640)} ${lerp(k, 0, 1, 760, 700)} ${lerp(k, 0, 1, 830, 680)} ${lerp(k, 0, 1, 700, 640)} Q ${lerp(k, 0, 1, 880, 740)} ${lerp(k, 0, 1, 690, 640)} 860 800 Z`} fill={SK} stroke={OUT} strokeWidth={7} />
         <path d="M 770 960 Q 740 760 800 680 L 1120 680 Q 1180 760 1150 960 Z" fill={SK} stroke={OUT} strokeWidth={8} />
         <path d="M 840 760 Q 960 800 1080 740" stroke="#C98E6A" strokeWidth={5} fill="none" opacity={k} />
-        {k > 0.5 && <g opacity={Math.min(1, (k - 0.5) * 3)} transform="translate(930,860) rotate(-30) scale(3.4)"><path d="M 0 0 Q 10 -50 50 -60 Q 52 -20 0 0 Z" fill="#F2B632" stroke={OUT} strokeWidth={2} /><path d="M 4 -4 Q 24 -30 46 -54" stroke="#C9851E" strokeWidth={2} fill="none" /></g>}</g>; })()}
+        {k > 0.5 && <g opacity={Math.min(1, (k - 0.5) * 3)} transform="translate(960,800) rotate(-18) scale(2.6)"><path d="M 0 -60 L 10 -38 L 26 -44 L 20 -22 L 44 -26 L 32 -10 L 50 0 L 22 6 L 26 20 L 6 12 L 2 30 L -2 30 L -6 12 L -26 20 L -22 6 L -50 0 L -32 -10 L -44 -26 L -20 -22 L -26 -44 L -10 -38 Z" fill="#F2A62B" stroke="#2A1A10" strokeWidth={2.2} strokeLinejoin="round" /><path d="M 0 30 L 0 -50 M 0 10 L 36 -16 M 0 10 L -36 -16 M 0 -12 L 18 -34 M 0 -12 L -18 -34" stroke="#C26A12" strokeWidth={2.2} fill="none" /><path d="M 0 30 Q 2 42 -4 52" stroke="#7A4A1A" strokeWidth={4} fill="none" strokeLinecap="round" /></g>}</g>; })()}
     {f > 20 && <Sparkle x={1110} y={640} s={1.5} />}</Camera>; }},
   {s: '102', r: () => { const f = F(); return <Camera z={[1.7, 1.8]} focus={[1040, 630]}><Party><Azhe x={960} y={872} s={0.95} pose="sit" expr="happy" ua={80} el={30} item="leaf" /><Erasyl x={1120} y={872} facing={-1} talk expr="happy" /></Party></Camera>; }},
   {s: '103', r: () => <Camera z={[1.7, 1.8]} focus={[1350, 630]}><Party><Azhe x={960} y={872} s={0.95} pose="sit" expr="happy" item="leaf" ua={70} el={40} /><Ata x={1400} y={872} hat={undefined} facing={-1} talk expr="smile" /></Party></Camera>},
