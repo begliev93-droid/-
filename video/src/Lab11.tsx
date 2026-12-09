@@ -1,18 +1,17 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Aigerim, Erasyl, Ata, Ana, Zerger, Mysshy, Alayaq, Sybailas, Policei, Azhe, Kempir} from './lib/ep11/cast';
-export const Lab11: React.FC = () => <AbsoluteFill style={{background: '#EDE3CF'}}><svg width={1920} height={1080} viewBox="0 0 1920 1080">
-  <rect y={900} width={1920} height={180} fill="#B07A4A" />
-  <Aigerim x={120} y={980} item="bracelet" ua={70} el={40} />
-  <Erasyl x={300} y={980} item="apple" />
-  <Ata x={480} y={980} item="cane" />
-  <Ana x={660} y={980} item="wallet" />
-  <Zerger x={860} y={980} item="magnet" talk />
-  <Zerger x={1040} y={980} glasses="up" expr="focus" />
-  <Mysshy x={1220} y={980} item="teacup" />
-  <Alayaq x={1400} y={980} item="bracelet" expr="sad" />
-  <Sybailas x={1560} y={980} item="phone" />
-  <Policei x={1720} y={980} item="whistle" />
-  <Azhe x={1860} y={980} expr="happy" />
-  <Kempir x={240} y={600} s={0.6} item="money" />
-</svg></AbsoluteFill>;
+import {Bazaar, Stall, JewelerBooth, CopperStall, Scale, Cylinder, Bracelet, Hallmark, Wrist, PhoneBig, Handbag, Dastarkhan, Bath, BathFront, Crown, Palace} from './lib/ep11/scenery';
+import {Kitchen, Notebook} from './ep11/common';
+const W: React.FC<{x: number; y: number; children: React.ReactNode}> = ({x, y, children}) => <svg x={x} y={y} width={630} height={354} viewBox="0 0 1920 1080"><rect width={1920} height={1080} fill="#fff" />{children}<rect width={1920} height={1080} fill="none" stroke="#000" strokeWidth={8} /></svg>;
+export const Lab11: React.FC = () => { const f = useCurrentFrame(); return <AbsoluteFill style={{background: '#333'}}><svg width={1920} height={1080} viewBox="0 0 1920 1080">
+  <W x={0} y={0}><Bazaar><Stall x={1300} y={1000} kind="melon" /><Alayaq x={700} y={1000} item="bracelet" ua={80} el={30} expr="sad" talk /><Ana x={1000} y={1000} item="bag" /></Bazaar></W>
+  <W x={640} y={0}><Bazaar back={false}><JewelerBooth x={960} y={1000}><Zerger x={0} y={-170} glasses="up" expr="focus" /></JewelerBooth></Bazaar></W>
+  <W x={1280} y={0}><Bazaar back={false}><CopperStall x={960} y={1000}><Mysshy x={0} y={-160} talk /></CopperStall></Bazaar></W>
+  <W x={0} y={360}><Kitchen water><Ana x={1300} y={1000} ua={70} el={40} /><Erasyl x={600} y={1000} item="magnet" ua={80} el={10} /></Kitchen></W>
+  <W x={640} y={360}><rect width={1920} height={1080} fill="#E8D2A8" /><Scale x={600} y={800} s={1.6} val="34.0 г"><Bracelet x={0} y={-20} s={0.8} /></Scale><Cylinder x={1350} y={950} s={1.3} ml={8} hl={[4, 8]}><Bracelet x={0} y={-90} s={0.7} tilt={0.3} /></Cylinder></W>
+  <W x={1280} y={360}><Hallmark x={960} y={540} /></W>
+  <W x={0} y={720}><Wrist /></W>
+  <W x={640} y={720}><PhoneBig typed="10" /></W>
+  <W x={1280} y={720}><Palace><Bath x={960} y={880} level={1} spill /><BathFront x={960} y={900} /><Crown x={1500} y={600} s={2} /><Handbag x={400} y={1000} open={1} /><Dastarkhan x={960} y={600} s={0.6} /></Palace></W>
+</svg></AbsoluteFill>; };
