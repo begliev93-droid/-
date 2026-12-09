@@ -19,9 +19,9 @@ export const Leaves: React.FC<{n?: number}> = ({n = 18}) => { const f = useCurre
 
 // ── дүңгіршек (сауда орны): шатыр + сөре + тауар
 export type Goods = 'melon' | 'apple' | 'carpet' | 'veg' | 'spice' | 'grape';
-export const Stall: React.FC<{x: number; y: number; s?: number; kind: Goods; c?: number; children?: React.ReactNode}> = ({x, y, s = 1, kind, c = 0, children}) => { const [a, b] = AWN[c % AWN.length];
+export const Stall: React.FC<{x: number; y: number; s?: number; kind: Goods; c?: number; ah?: number; children?: React.ReactNode}> = ({x, y, s = 1, kind, c = 0, ah = 0, children}) => { const [a, b] = AWN[c % AWN.length];
   return <g transform={`translate(${x},${y}) scale(${s})`}>
-    <rect x={-190} y={-420} width={14} height={420} fill="#8A6A4A" {...st} /><rect x={176} y={-420} width={14} height={420} fill="#8A6A4A" {...st} />
+    <rect x={-190} y={-420 - ah} width={14} height={420 + ah} fill="#8A6A4A" {...st} /><rect x={176} y={-420 - ah} width={14} height={420 + ah} fill="#8A6A4A" {...st} />
     {kind === 'carpet' && [0, 1].map((i) => <g key={i}><rect x={-160 + i * 170} y={-380} width={150} height={240} fill={i ? '#8A1E2A' : '#1E3A6A'} {...st} /><rect x={-145 + i * 170} y={-365} width={120} height={210} fill="none" stroke="#F2C14E" strokeWidth={6} /><path d={`M ${-85 + i * 170} -330 l 30 30 l -30 30 l -30 -30 Z M ${-85 + i * 170} -260 l 30 30 l -30 30 l -30 -30 Z`} fill="#F2C14E" stroke={OUT} strokeWidth={3} /></g>)}
     {children}
     <rect x={-200} y={-150} width={400} height={150} fill="#C98A4A" {...st} /><rect x={-200} y={-150} width={400} height={26} fill="#A86A34" {...st} />
@@ -30,8 +30,8 @@ export const Stall: React.FC<{x: number; y: number; s?: number; kind: Goods; c?:
     {kind === 'veg' && [0, 1, 2, 3, 4, 5].map((i) => i % 2 ? <circle key={i} cx={-150 + i * 60} cy={-172} r={24} fill="#EF5A3A" {...st} /> : <path key={i} d={`M ${-150 + i * 60 - 12} -190 L ${-150 + i * 60 + 12} -190 L ${-150 + i * 60} -140 Z`} fill="#F78C2B" {...st} />)}
     {kind === 'spice' && [0, 1, 2, 3, 4].map((i) => <g key={i}><path d={`M ${-170 + i * 80} -150 L ${-110 + i * 80} -150 L ${-120 + i * 80} -185 L ${-160 + i * 80} -185 Z`} fill="#F7F3E8" {...st} /><path d={`M ${-162 + i * 80} -185 Q ${-140 + i * 80} -230 ${-118 + i * 80} -185 Z`} fill={['#D9682A', '#F2C14E', '#8A1E2A', '#83A84A', '#B5651D'][i]} {...st} /></g>)}
     {kind === 'grape' && [0, 1, 2].map((i) => <g key={i}>{Array.from({length: 6}).map((_, j) => <circle key={j} cx={-120 + i * 120 + (j % 3) * 18 - 18} cy={-170 - Math.floor(j / 3) * 18} r={12} fill={i === 1 ? '#83D483' : '#7A3A8A'} stroke={OUT} strokeWidth={3} />)}</g>)}
-    <path d="M -230 -430 L 230 -430 L 250 -360 L -250 -360 Z" fill={a} {...st} />
-    {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${-250 + i * 100} -360 L ${-150 + i * 100} -360 Q ${-200 + i * 100} -320 ${-250 + i * 100} -360 Z`} fill={i % 2 ? a : b} {...st} />)}
+    <g transform={`translate(0,${-ah})`}><path d="M -230 -430 L 230 -430 L 250 -360 L -250 -360 Z" fill={a} {...st} />
+    {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M ${-250 + i * 100} -360 L ${-150 + i * 100} -360 Q ${-200 + i * 100} -320 ${-250 + i * 100} -360 Z`} fill={i % 2 ? a : b} {...st} />)}</g>
   </g>; };
 
 // ── базар: фон (аспан, терек, ғимарат), алдыңғы қатар дүңгіршектер — сахна
@@ -81,7 +81,7 @@ export const Fridge: React.FC<{x: number; y: number; s?: number; magnet?: boolea
   <rect x={-150} y={-700} width={300} height={700} rx={24} fill="#F2F4F8" {...st} /><line x1={-150} y1={-450} x2={150} y2={-450} stroke={OUT} strokeWidth={6} />
   <rect x={110} y={-640} width={16} height={130} rx={8} fill="#B8C0CC" {...st} /><rect x={110} y={-400} width={16} height={130} rx={8} fill="#B8C0CC" {...st} />
   <rect x={-110} y={-620} width={90} height={110} fill="#FFFFFF" {...st} /><path d="M -100 -540 l 20 -40 l 20 30 l 20 -20 l 20 30" stroke="#2E6FD8" strokeWidth={5} fill="none" />
-  {magnet && <g transform="translate(-30,-360)"><rect x={-34} y={-30} width={68} height={60} rx={12} fill="#F78C2B" {...st} /><path d="M -20 -30 l 8 -14 l 8 14 M 4 -30 l 8 -14 l 8 14" fill="#F78C2B" stroke={OUT} strokeWidth={4} /><circle cx={-10} cy={-4} r={4} fill={OUT} /><circle cx={10} cy={-4} r={4} fill={OUT} /></g>}
+  {magnet && <g transform="translate(-30,-290)"><rect x={-34} y={-30} width={68} height={60} rx={12} fill="#F78C2B" {...st} /><path d="M -20 -30 l 8 -14 l 8 14 M 4 -30 l 8 -14 l 8 14" fill="#F78C2B" stroke={OUT} strokeWidth={4} /><circle cx={-10} cy={-4} r={4} fill={OUT} /><circle cx={10} cy={-4} r={4} fill={OUT} /></g>}
 </g>;
 export const Sink: React.FC<{x: number; y: number; s?: number; water?: boolean}> = ({x, y, s = 1, water}) => { const f = useCurrentFrame();
   return <g transform={`translate(${x},${y}) scale(${s})`}>
