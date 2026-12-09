@@ -10,8 +10,8 @@ export type FPose = 'stand' | 'run' | 'walk' | 'dribble' | 'kick' | 'stance' | '
 export type FExpr = 'neutral' | 'happy' | 'sad' | 'angry' | 'shock' | 'determined' | 'smile' | 'tired' | 'focus';
 export type Hair = 'curly' | 'gel' | 'buzz' | 'white' | 'long' | 'bun' | 'bald' | 'side' | 'cap';
 export type Outfit = {top: string; top2?: string; bottom: string; socks?: string; shoes?: string; num?: string | number; stripes?: 'none' | 'v' | 'h' | 'sash'; kit?: boolean; coat?: string; apron?: string; skirt?: boolean; sleeves?: 'short' | 'long'; numColor?: string};
-export type HandItem = 'magnifier' | 'notebook' | 'bucket' | 'cookie' | 'cane' | 'megaphone' | 'bag' | 'phone' | 'star' | 'sapling';
-export type FProps = {talk?: boolean; hat?: 'beanie' | 'santa' | 'fedora' | 'ushanka'; hatColor?: string; scarf?: string; item?: HandItem; noBall?: boolean; x: number; y: number; s?: number; facing?: 1 | -1; age?: FAge; skin?: string; hair?: Hair; hairColor?: string; beard?: 'none' | 'stubble' | 'full' | 'mustache' | 'long'; braces?: boolean; outfit: Outfit; pose?: FPose; expr?: FExpr; k?: number; ball?: boolean; armband?: boolean; tears?: boolean; sweat?: boolean; name?: string; rot?: number; bandage?: boolean; look?: number; chew?: boolean; spin?: number};
+export type HandItem = 'magnifier' | 'notebook' | 'bucket' | 'cookie' | 'cane' | 'megaphone' | 'bag' | 'phone' | 'star' | 'sapling' | 'bracelet' | 'magnet' | 'wallet' | 'money' | 'leaf' | 'apple' | 'whistle' | 'pencil' | 'teacup';
+export type FProps = {ua?: number; el?: number; uaB?: number; elB?: number; talk?: boolean; hat?: 'beanie' | 'santa' | 'fedora' | 'ushanka' | 'takiya' | 'kerchief' | 'police'; glasses?: 'on' | 'up'; handColor?: string; hatColor?: string; scarf?: string; item?: HandItem; noBall?: boolean; x: number; y: number; s?: number; facing?: 1 | -1; age?: FAge; skin?: string; hair?: Hair; hairColor?: string; beard?: 'none' | 'stubble' | 'full' | 'mustache' | 'long'; braces?: boolean; outfit: Outfit; pose?: FPose; expr?: FExpr; k?: number; ball?: boolean; armband?: boolean; tears?: boolean; sweat?: boolean; name?: string; rot?: number; bandage?: boolean; look?: number; chew?: boolean; spin?: number};
 
 const DIM: Record<FAge, {hr: number; torso: number; leg: number; arm: number; w: number; limb: number}> = {
   kid: {hr: 64, torso: 92, leg: 84, arm: 76, w: 84, limb: 22},
@@ -72,13 +72,16 @@ const Hairdo: React.FC<{hair: Hair; c: string; r: number}> = ({hair, c, r}) => {
   }
 };
 
-const Hat: React.FC<{kind: 'beanie' | 'santa' | 'fedora' | 'ushanka'; c: string; r: number}> = ({kind, c, r}) => {
+const Hat: React.FC<{kind: NonNullable<FProps['hat']>; c: string; r: number}> = ({kind, c, r}) => {
   const st = {stroke: OUT, strokeWidth: SW, strokeLinejoin: 'round' as const};
   switch (kind) {
     case 'beanie': return <g><path d={`M ${-r * 1.0} ${-r * 0.3} Q ${-r * 1.0} ${-r * 1.25} 0 ${-r * 1.25} Q ${r * 1.0} ${-r * 1.25} ${r * 1.0} ${-r * 0.3} Z`} fill={c} {...st} /><rect x={-r * 1.05} y={-r * 0.5} width={r * 2.1} height={r * 0.3} rx={r * 0.12} fill={c} {...st} /><circle cx={0} cy={-r * 1.3} r={r * 0.24} fill="#FFFFFF" {...st} /></g>;
     case 'santa': return <g><path d={`M ${-r * 0.95} ${-r * 0.45} Q ${-r * 0.4} ${-r * 1.9} ${r * 0.9} ${-r * 1.3} Q ${r * 0.6} ${-r * 0.9} ${r * 0.95} ${-r * 0.45} Z`} fill={c} {...st} /><rect x={-r * 1.08} y={-r * 0.62} width={r * 2.16} height={r * 0.34} rx={r * 0.17} fill="#FFFFFF" {...st} /><circle cx={r * 0.95} cy={-r * 1.28} r={r * 0.24} fill="#FFFFFF" {...st} /></g>;
     case 'fedora': return <g><ellipse cx={0} cy={-r * 0.55} rx={r * 1.35} ry={r * 0.2} fill={c} {...st} /><path d={`M ${-r * 0.75} ${-r * 0.6} L ${-r * 0.65} ${-r * 1.3} Q 0 ${-r * 1.05} ${r * 0.65} ${-r * 1.3} L ${r * 0.75} ${-r * 0.6} Z`} fill={c} {...st} /><rect x={-r * 0.74} y={-r * 0.82} width={r * 1.48} height={r * 0.16} fill="#3A2A1A" /></g>;
     case 'ushanka': return <g>{[-1, 1].map((sd) => <path key={sd} d={`M ${sd * r * 0.75} ${-r * 0.3} L ${sd * r * 1.15} ${-r * 0.2} L ${sd * r * 1.1} ${r * 0.55} L ${sd * r * 0.8} ${r * 0.5} Z`} fill={c} {...st} />)}<path d={`M ${-r * 1.0} ${-r * 0.35} Q ${-r * 1.0} ${-r * 1.3} 0 ${-r * 1.3} Q ${r * 1.0} ${-r * 1.3} ${r * 1.0} ${-r * 0.35} Z`} fill={c} {...st} /><rect x={-r * 1.1} y={-r * 0.62} width={r * 2.2} height={r * 0.36} rx={r * 0.15} fill="#E8DCC8" {...st} /></g>;
+    case 'takiya': return <g><path d={`M ${-r * 0.85} ${-r * 0.55} Q ${-r * 0.8} ${-r * 1.12} 0 ${-r * 1.12} Q ${r * 0.8} ${-r * 1.12} ${r * 0.85} ${-r * 0.55} Z`} fill={c} {...st} /><path d={`M ${-r * 0.5} ${-r * 0.8} q ${r * 0.25} ${-r * 0.2} ${r * 0.5} 0 t ${r * 0.5} 0`} stroke="#F2C14E" strokeWidth={4} fill="none" /></g>;
+    case 'kerchief': return <g><path d={`M ${-r * 1.08} ${r * 0.1} Q ${-r * 1.15} ${-r * 1.2} 0 ${-r * 1.2} Q ${r * 1.15} ${-r * 1.2} ${r * 1.08} ${r * 0.1} L ${r * 0.9} ${-r * 0.35} Q 0 ${-r * 0.75} ${-r * 0.9} ${-r * 0.35} Z`} fill={c} {...st} /><path d={`M ${-r * 1.05} ${r * 0.05} L ${-r * 0.7} ${r * 1.05} L ${-r * 0.4} ${r * 0.55} Z`} fill={c} {...st} />{[[-0.5, -0.85], [0.1, -0.95], [0.6, -0.7]].map(([a, b], i) => <circle key={i} cx={r * a} cy={r * b} r={r * 0.07} fill="#FFFFFF" opacity={0.8} />)}</g>;
+    case 'police': return <g><path d={`M ${-r * 0.95} ${-r * 0.55} L ${-r * 1.05} ${-r * 1.15} Q 0 ${-r * 1.45} ${r * 1.05} ${-r * 1.15} L ${r * 0.95} ${-r * 0.55} Z`} fill={c} {...st} /><path d={`M ${-r * 0.95} ${-r * 0.55} Q 0 ${-r * 0.35} ${r * 1.2} ${-r * 0.45} L ${r * 0.95} ${-r * 0.62} Z`} fill="#1E1B3A" {...st} /><rect x={-r * 0.96} y={-r * 0.78} width={r * 1.92} height={r * 0.18} fill="#D7262E" /><circle cx={0} cy={-r * 0.98} r={r * 0.13} fill="#F2C14E" stroke={OUT} strokeWidth={3} /></g>;
   }
 };
 const HandThing: React.FC<{kind: HandItem; x: number; y: number; f: number}> = ({kind, x, y, f}) => {
@@ -93,6 +96,15 @@ const HandThing: React.FC<{kind: HandItem; x: number; y: number; f: number}> = (
     case 'bag': return <g><path d="M -60 -10 Q -90 120 0 140 Q 90 120 60 -10 Q 0 -30 -60 -10 Z" fill="#B5121B" {...st} /><path d="M -40 -10 Q 0 10 40 -10" stroke="#F2C14E" strokeWidth={8} fill="none" /></g>;
     case 'phone': return <g><rect x={-4} y={-50} width={36} height={64} rx={7} fill="#1E1B3A" {...st} /><rect x={2} y={-43} width={24} height={48} rx={3} fill={(f % 40) < 20 ? '#7FC8F8' : '#A8E6FF'} /></g>;
     case 'star': return <path d="M 20 -64 L 30 -40 L 56 -38 L 36 -22 L 42 4 L 20 -10 L -2 4 L 4 -22 L -16 -38 L 10 -40 Z" fill="#FFD23F" {...st} />;
+    case 'bracelet': return <g><ellipse cx={18} cy={-14} rx={26} ry={16} fill="none" stroke={OUT} strokeWidth={13} /><ellipse cx={18} cy={-14} rx={26} ry={16} fill="none" stroke="#F2C14E" strokeWidth={7} /><path d="M 2 -24 q 6 -4 12 -2" stroke="#FFF6C8" strokeWidth={4} fill="none" /></g>;
+    case 'magnet': return <g><path d="M -6 -50 L -6 -6 Q -6 14 14 14 Q 34 14 34 -6 L 34 -50 L 22 -50 L 22 -6 Q 22 2 14 2 Q 6 2 6 -6 L 6 -50 Z" fill="#D7262E" {...st} /><rect x={-6} y={-60} width={12} height={12} fill="#DDE3EA" {...st} /><rect x={22} y={-60} width={12} height={12} fill="#DDE3EA" {...st} /><circle cx={14} cy={-30} r={9} fill="#FFFFFF" stroke={OUT} strokeWidth={3} /></g>;
+    case 'wallet': return <g><rect x={-10} y={-34} width={64} height={44} rx={8} fill="#7A4A2A" {...st} /><rect x={-4} y={-44} width={52} height={14} fill="#83D483" {...st} /></g>;
+    case 'money': return <g transform="rotate(-12)">{[0, 1, 2].map((i) => <rect key={i} x={-6 + i * 5} y={-40 + i * 5} width={70} height={36} rx={4} fill="#9BD48A" {...st} />)}<circle cx={36} cy={-12} r={8} fill="#5A9A4A" /></g>;
+    case 'leaf': return <g transform="rotate(-20)"><path d="M 0 0 Q 10 -50 50 -60 Q 52 -20 0 0 Z" fill="#F2B632" {...st} /><path d="M 4 -4 Q 24 -30 46 -54" stroke="#C9851E" strokeWidth={3} fill="none" /></g>;
+    case 'apple': return <g><circle cx={16} cy={-10} r={22} fill="#D7262E" {...st} /><path d="M 16 -32 L 18 -42" stroke="#5A3A1A" strokeWidth={5} /><path d="M 18 -38 q 12 -10 18 0 q -10 6 -18 0 Z" fill="#2E9459" stroke={OUT} strokeWidth={3} /></g>;
+    case 'whistle': return <g><rect x={0} y={-22} width={40} height={22} rx={10} fill="#DDE3EA" {...st} /><rect x={36} y={-18} width={18} height={10} fill="#DDE3EA" {...st} /><circle cx={14} cy={-11} r={5} fill={OUT} /></g>;
+    case 'pencil': return <g transform="rotate(-35)"><rect x={-4} y={-70} width={12} height={74} fill="#FFD23F" {...st} /><path d="M -4 4 L 8 4 L 2 18 Z" fill="#F2D9B0" {...st} /></g>;
+    case 'teacup': return <g><path d="M -6 -30 L 46 -30 L 40 6 L 0 6 Z" fill="#FFFFFF" {...st} /><path d="M 46 -22 q 14 4 0 18" stroke={OUT} strokeWidth={5} fill="none" /><rect x={-2} y={-30} width={44} height={8} fill="#B5651D" /></g>;
     case 'sapling': return <g><rect x={-6} y={-6} width={44} height={36} rx={4} fill="#8A5A3A" {...st} /><path d="M 16 -6 L 16 -60" stroke="#6A4A2A" strokeWidth={6} /><path d="M 16 -90 L 36 -50 L 26 -50 L 42 -24 L -10 -24 L 6 -50 L -4 -50 Z" fill="#2E8B57" {...st} /></g>;
   } })()}</g>;
 };
@@ -138,7 +150,10 @@ export const Footballer: React.FC<FProps> = (p) => {
   const a = angles(pose, f, k, h);
   // сөйлегенде — ым-ишара (қол, бас), дауыс қаттылығына қарай
   const tk = p.talk ? mouthV : 0;
-  if (p.talk && (pose === 'stand' || pose === 'walk' || pose === 'sit')) { const g = Math.sin(f * 0.13 + h * 5); a.uaF += 14 + tk * 22 + g * 10; a.elF += 30 + tk * 35 + g * 12; if (pose === 'stand') { a.uaB -= tk * 10; a.tilt += g * 2; } }
+  const armSet = p.ua !== undefined;
+  if (p.talk && !armSet && (pose === 'stand' || pose === 'walk' || pose === 'sit')) { const g = Math.sin(f * 0.13 + h * 5); a.uaF += 14 + tk * 22 + g * 10; a.elF += 30 + tk * 35 + g * 12; if (pose === 'stand') { a.uaB -= tk * 10; a.tilt += g * 2; } }
+  if (armSet) { a.uaF = p.ua!; a.elF = p.el ?? 20; }
+  if (p.uaB !== undefined) { a.uaB = p.uaB; a.elB = p.elB ?? 20; }
   const skin = p.skin ?? '#D9A27C'; const skinD = '#A8704E'; const hc = p.hairColor ?? '#2A1A14';
   const sleeve = O.sleeves ?? (O.kit ? 'short' : 'long');
   const hipY = -d.leg - 6 + a.drop * d.leg * 0.8; const shY = hipY - d.torso; const headY = shY - d.hr * 0.95;
@@ -161,7 +176,7 @@ export const Footballer: React.FC<FProps> = (p) => {
     {sleeve === 'short' && <Cap p={[sx, shY + 14, sx + (A.ex1 - sx) * 0.45, shY + 14 + (A.ey1 - shY - 14) * 0.45]} w={d.limb + 12} c={O.top} />}
     <Cap p={[A.ex1, A.ey1, A.hx, A.hy]} w={d.limb} c={sleeve === 'long' ? (O.coat ?? O.top) : skin} />
     {item}
-    <circle cx={A.hx} cy={A.hy} r={d.limb * 0.62} fill={skin} stroke={OUT} strokeWidth={SW} /></g>;
+    <circle cx={A.hx} cy={A.hy} r={d.limb * 0.62} fill={p.handColor ?? skin} stroke={OUT} strokeWidth={SW} /></g>;
   // тело
   const fac = p.facing ?? 1;
   const spin = p.spin ?? (pose === 'siu' && k < 0.6 ? Math.cos((k / 0.6) * Math.PI * 2) : 1);
@@ -205,6 +220,7 @@ export const Footballer: React.FC<FProps> = (p) => {
             {p.hair !== 'long' && <Hairdo hair={p.hair ?? 'buzz'} c={hc} r={r} />}
             {p.hair === 'long' && <path d={`M ${-r * 0.8} ${-r * 0.4} Q 0 ${-r * 1.1} ${r * 0.8} ${-r * 0.4} Q 0 ${-r * 0.75} ${-r * 0.8} ${-r * 0.4} Z`} fill={hc} stroke={OUT} strokeWidth={5} />}
             <Face talk={p.talk ? Math.min(1, mouthV * 1.6) : 0} r={r} expr={ex} blink={blink} braces={p.braces} beard={p.beard} look={p.look ?? 0.3} chew={p.chew ? Math.abs(Math.sin(f * 0.4)) : 0} skinD={skinD} hc={hc} tears={p.tears} f={f} />
+            {p.glasses && <g transform={`translate(0,${p.glasses === 'up' ? -r * 0.62 : -r * 0.05})`}>{[-1, 1].map((sd) => <circle key={sd} cx={sd * r * 0.36} cy={0} r={r * 0.25} fill="#CFEFFF" fillOpacity={0.35} stroke={OUT} strokeWidth={5} />)}<line x1={-r * 0.11} y1={0} x2={r * 0.11} y2={0} stroke={OUT} strokeWidth={5} /></g>}
             {p.hat && <Hat kind={p.hat} c={p.hatColor ?? '#D7262E'} r={r} />}
             {p.sweat && <path d={`M ${r * 0.9} ${-r * 0.4} q 8 14 0 20 q -8 -6 0 -20 z`} fill="#BDEFF7" stroke={OUT} strokeWidth={3} transform={`translate(0,${(f % 30) * 0.8})`} />}
           </g>
