@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""make_srt.py <sentences.ts> <out.srt> — построчные субтитры из таймингов build_lines (≤2 строки по ~42 знака)."""
+"""make_srt.py <sentences.ts> <out.srt> [translation.json] — субтитры из таймингов (≤2 строки по ~42 знака).
+С translation.json ({id: текст}) — тайминги те же, текст перевода."""
 import json, re, sys
 src = open(sys.argv[1], encoding='utf-8').read()
 S = json.loads(src[src.index('sentences: Sentence[] = ') + len('sentences: Sentence[] = '):].rstrip().rstrip(';'))
+if len(sys.argv) > 3:
+    TR = json.load(open(sys.argv[3], encoding='utf-8'))
+    miss = [s['id'] for s in S if s['id'] not in TR]
+    assert not miss, ('нет перевода', miss)
+    for s in S: s['text'] = TR[s['id']]
 MAX = 84
 def chunks(t):
     sents = re.findall(r'[^.!?…]+[.!?…»"]*\s*', t) or [t]
