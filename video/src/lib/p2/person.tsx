@@ -141,21 +141,30 @@ export const Person: React.FC<PersonP> = (p) => {
       {item && <g transform={`translate(${A.w[0]},${A.w[1]}) rotate(${-A.fa}) translate(0,26)`}>{item}</g>}
     </g>; };
   const legEl = (L: ReturnType<typeof legP>, back: boolean, key: string) => { const bootTop: Pt = [mix(L.k[0], L.an[0], 0.12), mix(L.k[1], L.an[1], 0.12)];
-    const footLen = 34 * (kid ? 0.7 : 1); const fx = footLen * (0.3 + 0.7 * sB); const toe: Pt = [L.an[0] + fx, L.an[1] + 10];
-    const footD = `M ${L.an[0] - 9} ${L.an[1] - 6} Q ${L.an[0] - 12} ${L.an[1] + 10} ${L.an[0] - 6} ${-1} L ${toe[0]} ${-1} Q ${toe[0] + 6} ${-6} ${toe[0] - 4} ${L.an[1] + 2} Q ${L.an[0] + fx * 0.4} ${L.an[1] - 6} ${L.an[0] + 9} ${L.an[1] - 8} Z`;
+    const footLen = 34 * (kid ? 0.7 : 1); const fx = footLen * (0.3 + 0.7 * sB);
+    // табан білезікке бекітілген (жүгіргенде аяқпен бірге көтеріледі), сирақ бағытымен аздап бұрылады
+    const shA = Math.atan2(L.an[0] - L.k[0], L.an[1] - L.k[1]) * 180 / Math.PI; const fA = clamp(-shA * 0.85, -60, 45);
+    const footD = `M -9 -6 Q -12 10 -6 11 L ${fx} 11 Q ${fx + 6} 6 ${fx - 4} 2 Q ${fx * 0.4} -6 9 -8 Z`;
+    const toes = Lk.barefoot ? [0, 1, 2, 3].map((i) => <ellipse key={i} cx={fx - 1 - i * 4.6} cy={8.4 - i * 0.6} rx={3.4 - i * 0.35} ry={3} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={1.2} />) : null;
     const ground = pose === 'sitThrone' || pose === 'kneel' || pose === 'crouch' ? 0 : 0;
     const bc = Lk.barefoot ? skin : Lk.boots;
     return <g key={key}>
       <path d={segP(L.root, L.k, 40 * bw, 30)} fill={Lk.pants} stroke={ink(Lk.pants)} strokeWidth={lw} />
       {Lk.barefoot ? <path d={segP(L.k, L.an, 22, 17)} fill={Lk.pants} stroke={ink(Lk.pants)} strokeWidth={lw} /> : <path d={segP(bootTop, L.an, 28, 22)} fill={bc} stroke={ink(bc)} strokeWidth={lw} />}
       {Lk.barefoot && <path d={segP([mix(L.k[0], L.an[0], 0.75), mix(L.k[1], L.an[1], 0.75)], L.an, 15, 14)} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />}
-      <path d={footD} fill={bc} stroke={ink(bc)} strokeWidth={lw} strokeLinejoin="round" transform={ground ? '' : ''} />
-      {!Lk.barefoot && <path d={`M ${L.an[0] - 8} ${-3} L ${toe[0] - 2} ${-3}`} stroke={darken(bc, 0.8)} strokeWidth={3} />}
+      <g transform={`translate(${L.an[0]},${L.an[1]}) rotate(${fA + (ground ? 0 : 0)})`}>
+        <path d={footD} fill={bc} stroke={ink(bc)} strokeWidth={lw} strokeLinejoin="round" />{toes}
+        {!Lk.barefoot && <path d={`M -8 8 L ${fx - 2} 8`} stroke={darken(bc, 0.8)} strokeWidth={3} />}</g>
       {back && <path d={segP(L.root, L.k, 40 * bw, 30) + segP(bootTop, L.an, 28, 22)} fill="#000" opacity={0.15} />}
     </g>; };
-  const sitX = pose === 'sitX' ? <g>
-    <path d={spline([[hiL - 10, hipY - 6], [hiL - 30, -26], [-10, -4], [hiR + 60, -4], [hiR + 70, -30], [hiR + 10, hipY - 4]], true)} fill={Lk.pants} stroke={ink(Lk.pants)} strokeWidth={lw} />
-    <path d={`M ${hiR + 20} ${-8} q 20 -4 40 4 q -10 8 -40 6 Z`} fill={Lk.boots} stroke={ink(Lk.boots)} strokeWidth={lw} /></g> : null;
+  const sitX = pose === 'sitX' ? (() => { const hF: Pt = [hiR - 14, hipY], hB: Pt = [hiL + 14, hipY - 2]; const fw = clamp(sB * 1.6, 0, 1); const kF: Pt = [hiR + 80 * legK, -22], kB: Pt = [mix(hiL - 6, hiR + 24, fw), -30]; const aF: Pt = [mix(hiL + 30, hiR - 6, fw), -8], aB: Pt = [mix(hiR + 30, hiR + 56, fw), -10];
+    const ft = (a: Pt, r: number, k: string) => { const bc = Lk.barefoot ? skin : Lk.boots; return <g key={k} transform={`translate(${a[0]},${a[1]}) rotate(${r})`}><path d="M -14 -9 Q -20 4 -10 9 L 18 8 Q 26 2 18 -6 Q 4 -12 -14 -9 Z" fill={bc} stroke={ink(bc)} strokeWidth={lw} />{Lk.barefoot && [0, 1, 2].map((i) => <ellipse key={i} cx={20 - i * 1.5} cy={-4 + i * 4} rx={3} ry={2.6} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={1} />)}</g>; };
+    return <g>
+      <path d={segP(hB, kB, 40 * bw, 32)} fill={darken(Lk.pants, 0.12)} stroke={ink(Lk.pants)} strokeWidth={lw} />
+      <path d={segP(kB, aB, 30, 22)} fill={darken(Lk.pants, 0.12)} stroke={ink(Lk.pants)} strokeWidth={lw} />{ft(aB, -8, 'fb')}
+      <path d={segP(hF, kF, 42 * bw, 32)} fill={Lk.pants} stroke={ink(Lk.pants)} strokeWidth={lw} />
+      <path d={segP(kF, aF, 30, 22)} fill={Lk.pants} stroke={ink(Lk.pants)} strokeWidth={lw} />{ft(aF, 172, 'ff')}
+    </g>; })() : null;
   const purse = Lk.purse ? <g transform={`translate(${mix(waL, waR, 0.25)},${waY + 6})`}><path d="M -10 0 Q -16 22 -4 30 Q 8 34 14 22 Q 16 8 8 0 Z" fill={Lk.purse} stroke={ink(Lk.purse)} strokeWidth={lw} /><path d="M -9 3 Q 0 8 9 3" stroke={darken(Lk.purse, 0.5)} strokeWidth={2} fill="none" /></g> : null;
   const tilted = (n: React.ReactNode) => <g transform={`rotate(${tilt},0,${hipY})`}>{n}</g>;
   const coatOpen = C.kind === 'shapan' || C.kind === 'ton' || C.kind === 'kamzol';

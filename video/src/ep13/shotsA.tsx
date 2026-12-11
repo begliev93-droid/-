@@ -20,7 +20,7 @@ export const shotsA: ShotDef[] = [
       <Sarsen x={x} y={Y} s={SC} pose="walk" walkSp={0.14} yaw={60} emo="tired" A={{sh: 20, el: 75, ab: 30, hand: 'grip'}} B={{sh: 6, el: 20}} />
     </WellSide></Camera>
       <NameTag name="СӘРСЕН" role="сушы, үш баланың әкесі" at={30} dur={120} c="#6AB0D0" />
-      <KeyWord text="БІР НАНҒА ӘРЕҢ" at={wf('001', 'бір нанға')} dur={60} x={1300} y={170} size={78} /></>; }},
+      <KeyWord text="БІР НАН" at={wf('001', 'бір нанға')} dur={70} x={1300} y={180} size={96} stagger={0} /></>; }},
   // 002 құдықтың басында әмиян; ашады, алтын; жан-жағына қарайды
   {s: '002', r: () => { const f = F(); const pick = wf('002', 'Ішінде'); const has = f > pick - 18;
     return <><Camera z={[1.15, 1.25]} focus={[1150, 660]}><WellSide purse={!has}>
@@ -132,8 +132,8 @@ export const shotsA: ShotDef[] = [
   </AyazOut></Camera>},
   // 017 келесі күні: орда іші, екеуі күтеді; Тоқбай тізесін тықылдатады; уақыт жылжиды
   {s: '017', r: () => { const f = F(); const tap = Math.max(0, Math.sin(f * 0.6)) * 14; return <><Camera z={[1.1, 1.14]} focus={[960, 640]}><AyazIn>
-    <Tokbai2 x={760} y={Y - 30} s={SC} pose="sitX" yaw={20} emo={[[0, 'neutral'], [100, 'suspicious'], [200, 'angry']]} A={{sh: 40 + tap * 0.4, el: 80 - tap, hand: 'point'}} head={[[0, 0], [120, -20], [160, 20], [220, 0]]} />
-    <DauletBare x={1180} y={Y - 30} s={SC} pose="sitX" yaw={-10} emo="worried" pitch={0.2} itemB={<BorikInHand />} />
+    <Tokbai2 x={760} y={Y - 30} s={SC} pose="sitX" yaw={40} emo={[[0, 'neutral'], [100, 'suspicious'], [200, 'angry']]} A={{sh: 40 + tap * 0.4, el: 80 - tap, hand: 'point'}} B={{sh: 45, el: 50, hand: 'relax'}} head={[[0, 0], [120, -20], [160, 20], [220, 0]]} />
+    <DauletBare x={1180} y={Y - 30} s={SC} pose="sitX" yaw={-40} emo="worried" pitch={0.2} A={{sh: 45, el: 50, hand: 'relax'}} B={{sh: 45, el: 55, hand: 'grip'}} itemB={<BorikInHand />} />
     <rect width={1920} height={1080} fill="#FFD080" opacity={0.05 + (f / 280) * 0.12} />
   </AyazIn></Camera>
     <KeyWord text="БІР САҒАТ" at={wf('017', 'Бір сағат')} dur={40} x={480} y={180} size={80} /><KeyWord text="ЕКІ САҒАТ" at={wf('017', 'екі сағат')} dur={50} x={1440} y={180} size={80} accent="#F26B3A" /></>; }},
