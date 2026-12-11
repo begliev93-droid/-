@@ -8,7 +8,7 @@ import {HandShape, INK} from '../lib/ayaz/human';
 import {loadFonts} from '../lib/fonts';
 
 // ірі қол (сырты, саусақтар ашық) — аттың көзін басқан алақан. Білезік (0,0), саусақтар -y жаққа
-const BigHand: React.FC<{x: number; y: number; s?: number; rot?: number; flip?: boolean; skin?: string; shade?: string; cuff?: string; fur?: string}> = ({x, y, s = 1, rot = 0, flip, skin = '#C98E62', shade = '#9A6440', cuff = '#A87A48', fur = '#E6D6B4'}) => {
+export const BigHand: React.FC<{x: number; y: number; s?: number; rot?: number; flip?: boolean; skin?: string; shade?: string; cuff?: string; fur?: string}> = ({x, y, s = 1, rot = 0, flip, skin = '#C98E62', shade = '#9A6440', cuff = '#A87A48', fur = '#E6D6B4'}) => {
   const fingers: [number, number, number, number][] = [[-46, -120, -64, -262], [-14, -128, -20, -296], [18, -124, 26, -288], [48, -112, 64, -246]];
   return <g transform={`translate(${x},${y}) rotate(${rot}) scale(${(flip ? -1 : 1) * s},${s})`}>
     <path d="M -70 120 L -80 260 L 90 260 L 80 120 Z" fill={cuff} stroke={INK} strokeWidth={4} />
@@ -23,7 +23,7 @@ const BigHand: React.FC<{x: number; y: number; s?: number; rot?: number; flip?: 
     <path d="M -30 80 Q -26 10 -40 -90 M 10 84 Q 14 0 4 -96 M 40 80 Q 46 10 40 -90" stroke={shade} strokeWidth={3} fill="none" opacity={0.45} />
   </g>; };
 // ірі алақан (жоғары қараған), ортасында тиындар
-const BigPalm: React.FC<{x: number; y: number; s?: number; skin?: string; shade?: string; children?: React.ReactNode}> = ({x, y, s = 1, skin = '#BE8A64', shade = '#8E5E40', children}) => <g transform={`translate(${x},${y}) scale(${s})`}>
+export const BigPalm: React.FC<{x: number; y: number; s?: number; skin?: string; shade?: string; children?: React.ReactNode}> = ({x, y, s = 1, skin = '#BE8A64', shade = '#8E5E40', children}) => <g transform={`translate(${x},${y}) scale(${s})`}>
   <path d="M -260 280 L -150 110 L 80 150 L 10 320 Z" fill="#7A6A52" stroke={INK} strokeWidth={5} />
   <path d="M -180 130 Q -150 100 -110 110 L 60 150 Q 90 160 80 190 L 40 260 Q -60 240 -150 230 Z" fill="#CFC6B0" stroke={INK} strokeWidth={4} />
   {[[-70, -160, -110, -330], [-10, -176, -20, -360], [50, -170, 76, -340], [100, -140, 150, -280]].map(([x1, y1, x2, y2], i) => { const w = i === 3 ? 44 : 50; const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2;
@@ -36,24 +36,24 @@ const BigPalm: React.FC<{x: number; y: number; s?: number; skin?: string; shade?
   {children}</g>;
 
 
-const TOR = '#4A2E1E', TOR_D = '#2A1A10'; // торы ат
-const JIREN = '#A8582A', JIREN_D = '#6A3418';
+export const TOR = '#4A2E1E', TOR_D = '#2A1A10'; // торы ат
+export const JIREN = '#A8582A', JIREN_D = '#6A3418';
 // кадр масштабы: z, фокус (x,y)
-const Cam: React.FC<{z?: number; fx?: number; fy?: number; children: React.ReactNode}> = ({z = 1, fx = 960, fy = 540, children}) => <g transform={`translate(960,540) scale(${z}) translate(${-fx},${-fy})`}>{children}</g>;
-const Vig: React.FC = () => <g><defs><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.45} /></radialGradient></defs><rect width={1920} height={1080} fill="url(#vig)" /></g>;
+export const Cam: React.FC<{z?: number; fx?: number; fy?: number; children: React.ReactNode}> = ({z = 1, fx = 960, fy = 540, children}) => <g transform={`translate(960,540) scale(${z}) translate(${-fx},${-fy})`}>{children}</g>;
+export const Vig: React.FC = () => <g><defs><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.45} /></radialGradient></defs><rect width={1920} height={1080} fill="url(#vig)" /></g>;
 export const Plate: React.FC<{n: number; text: string}> = ({n, text}) => { const fs = Math.min(54, (1180 / Math.max(10, text.length)) * 1.75);
   return <g transform="translate(960,120)"><rect x={-820} y={-62} width={1640} height={124} rx={34} fill="#2A1E14" stroke="#C9A24A" strokeWidth={5} opacity={0.94} />
     <rect x={-800} y={-46} width={240} height={92} rx={22} fill="#C9A24A" /><text x={-680} y={16} textAnchor="middle" fontFamily="Rubik" fontWeight={900} fontSize={40} fill="#2A1E14">{n}-САБАҚ</text>
     <text x={120} y={fs * 0.35} textAnchor="middle" fontFamily="Rubik" fontWeight={800} fontSize={fs} fill="#F6ECD6">{text}</text></g>; };
 
 // аул (кеш): киіз үйлер, ортада қазан
-const Aul: React.FC<{children?: React.ReactNode; steam?: number}> = ({children, steam = 1}) => <Steppe t="evening" sun={[1650, 470]} horizon={600}>
+export const Aul: React.FC<{children?: React.ReactNode; steam?: number}> = ({children, steam = 1}) => <Steppe t="evening" sun={[1650, 470]} horizon={600}>
   {/* киіз үй адамнан ≈1.8 есе биік (кереге ≈ адам бойы): масштаб = 2.4 × сол тереңдіктегі адам */}
   <Yurt x={180} y={680} s={0.62} /><Yurt x={1780} y={672} s={0.55} band="#3A5A7A" /><Yurt x={560} y={735} s={0.95} smoke />
   <Yurt x={1430} y={790} s={1.38} band="#8A1E1E" door="#B5562A" smoke />
   <Cauldron x={1050} y={905} s={0.55} steam={steam} />
   {children}</Steppe>;
-const Crowd: React.FC<{y?: number; s?: number; xs?: number[]}> = ({y = 930, s = 0.85, xs = [160, 300, 440]}) => <g>{xs.map((x, i) => <Villager key={i} kind={i % 2 ? 'man' : 'woman'} tint={i} x={x} y={y + (i % 2) * 14} s={s} expr={i === 1 ? 'smile' : 'neutral'} />)}</g>;
+export const Crowd: React.FC<{y?: number; s?: number; xs?: number[]}> = ({y = 930, s = 0.85, xs = [160, 300, 440]}) => <g>{xs.map((x, i) => <Villager key={i} kind={i % 2 ? 'man' : 'woman'} tint={i} x={x} y={y + (i % 2) * 14} s={s} expr={i === 1 ? 'smile' : 'neutral'} />)}</g>;
 
 export const BOARD: {id: string; note: string; r: () => React.ReactNode}[] = [
   {id: '001', note: 'Сен — кедей қойшысың: ескі тон, қайың таяқ', r: () => <Cam z={1.9} fx={760} fy={560}><Steppe t="evening" sun={[1500, 520]}><Pen x={1100} y={760} w={700} s={0.8} />{[1150, 1300, 1450, 1580].map((x, i) => <Sheep key={i} x={x} y={790 + (i % 2) * 20} s={0.6} name={'s' + i} graze={i % 2} />)}<Ayaz x={760} y={1000} s={1.25} item="staff" hand="grip" ua={18} el={16} expr="calm" eyes="side" /></Steppe><Vig /></Cam>},

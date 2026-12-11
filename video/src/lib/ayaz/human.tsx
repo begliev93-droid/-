@@ -45,7 +45,7 @@ function angles(pose: Pose, f: number, h: number, sp: number): Ang {
     case 'kneel': Object.assign(a, {thF: 88, knF: 90, thB: -4, knB: 92, hipY: -116, tilt: 4}); break;
     case 'kneel2': Object.assign(a, {thF: 4, knF: 92, thB: -2, knB: 92, hipY: -112, tilt: 8}); break;
     case 'sit': Object.assign(a, {thF: 80, knF: 150, thB: 72, knB: 145, hipY: -46, uaF: 22, elF: 60, uaB: 14, elB: 60}); break;
-    case 'ride': Object.assign(a, {thF: 55, knF: 75, thB: 50, knB: 70, uaF: 30, elF: 60, uaB: 20, elB: 60}); break;
+    case 'ride': Object.assign(a, {thF: 68, knF: 113, thB: 60, knB: 100, uaF: 34, elF: 62, uaB: 24, elB: 62, bob: Math.sin(f * 0.18 + h * 3) * 1.2}); break; // қысқа үзеңгі: тізе алға, табан үзеңгіде
     case 'bow': Object.assign(a, {tilt: 28, uaF: 30, elF: 105, uaB: 4, elB: 20}); break;
   }
   return a;
@@ -243,10 +243,10 @@ export const Human: React.FC<PProps> = (p) => {
   // пальто/шапан етегі
   const C = L.coat; const coatLen = C.len ?? (C.kind === 'ton' ? 1.75 : C.kind === 'koilek' ? 3.3 : C.kind === 'dress' ? 0.5 : 1.35) * U;
   let hemY = -coatLen + (pose === 'walk' || pose === 'run' ? dy * 0.6 : 0);
-  if (pose === 'kneel' || pose === 'kneel2') hemY = -4; if (pose === 'sit') hemY = -2; if (pose === 'ride') hemY = hipY + 60;
+  if (pose === 'kneel' || pose === 'kneel2') hemY = -4; if (pose === 'sit') hemY = -2; if (pose === 'ride') hemY = hipY + 46;
   const kxF = Math.max(LF.k[0], LB.k[0]), kxB = Math.min(LF.k[0], LB.k[0]);
   const hw = (pose === 'sit' ? 1.6 : pose === 'kneel' ? 1.45 : 1.15) * U * slim;
-  const HF: Pt = [Math.max(hw, pose === 'walk' || pose === 'run' ? kxF + 0.4 * U : -1e9, pose === 'kneel' ? LF.k[0] + 0.3 * U : -1e9), hemY];
+  const HF: Pt = pose === 'ride' ? [LF.k[0] - 4, LF.k[1] + 8] : [Math.max(hw, pose === 'walk' || pose === 'run' ? kxF + 0.4 * U : -1e9, pose === 'kneel' ? LF.k[0] + 0.3 * U : -1e9), hemY];
   const HB: Pt = [Math.min(-hw * 1.02, pose === 'walk' || pose === 'run' ? kxB - 0.45 * U : 1e9), hemY];
   const sway = Math.sin(f * 0.175 + h * 6) * (pose === 'walk' ? 6 : 1.5);
   const wF = 0.74 * U * slim + belly, wB = -0.8 * U * slim;
@@ -281,7 +281,7 @@ export const Human: React.FC<PProps> = (p) => {
       {pose !== 'ride' && pose !== 'kneel2' && <ellipse cx={0} cy={2} rx={pose === 'sit' ? 1.8 * U : 1.25 * U} ry={9} fill="rgba(20,12,6,0.2)" />}
       {!p.hideBody && <>
         {drawArm(AB, p.handB ?? (pose === 'walk' ? 'relax' : 'relax'), p.itemB, true, 'ab')}
-        {pose === 'sit' ? sitLegs : <>{boot(LB, 'b', 0.18)}{boot(LF, 'f', 0)}</>}
+        {pose === 'sit' ? sitLegs : pose === 'ride' ? boot(LF, 'f', 0) /* алыс аяқ аттың арғы жағында */ : <>{boot(LB, 'b', 0.18)}{boot(LF, 'f', 0)}</>}
         {skirtD && <g><Solid ds={[skirtD]} c={C.c} />
           <clipPath id={`${idp}sk`}><path d={skirtD} /></clipPath>
           <g clipPath={`url(#${idp}sk)`}>
