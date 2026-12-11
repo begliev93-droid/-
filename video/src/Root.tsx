@@ -21,6 +21,9 @@ import {LabCR7} from './LabCR7';
 import {Lab10} from './Lab10';
 import {Lab11} from './Lab11';
 import {LabAyaz} from './LabAyaz';
+import {LabFace} from './ep13/LabFace';
+import {LabCast} from './ep13/LabCast';
+import {Demo13, DEMO_FRAMES} from './ep13/Demo13';
 import {BoardSeq, BOARD_N} from './ep12/board';
 import {Ep11} from './ep11/Ep11';
 import {Ep12} from './ep12/Ep12';
@@ -60,6 +63,9 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Thumb12" component={Thumb12} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Board12" component={BoardSeq} durationInFrames={BOARD_N} fps={30} width={1920} height={1080} defaultProps={{label: true}} />
   <Composition id="LabAyaz" component={LabAyaz} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 0}} />
+  <Composition id="LabFace" component={LabFace} durationInFrames={60} fps={30} width={1920} height={1080} />
+  <Composition id="LabCast" component={LabCast} durationInFrames={120} fps={30} width={1920} height={1080} defaultProps={{v: 0}} />
+  <Composition id="Demo13" component={Demo13} durationInFrames={DEMO_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="Lab11" component={Lab11} durationInFrames={60} fps={30} width={1920} height={1080} />
   <Composition id="Lab10" component={Lab10} durationInFrames={300} fps={30} width={1920} height={1080} />
   <Composition id="CR7" component={CR7} durationInFrames={TCR7} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />

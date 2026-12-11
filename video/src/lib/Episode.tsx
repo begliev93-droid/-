@@ -27,7 +27,7 @@ export const Episode: React.FC<{shots: ShotDef[]; sentences: Sentence[]; fps: nu
     <AbsoluteFill style={{backgroundColor: C.ink}}>
       {items.map(({sh, from, dur}, i) => (
         <Sequence key={i} from={from} durationInFrames={Math.max(1, dur)} name={`${sh.s}${sh.t ? '+' + sh.t : ''}`}>
-          <ShotCtx.Provider value={{from, dur, lang, env}}>
+          <ShotCtx.Provider value={{from, dur, lang, env, sents: sentences, fps}}>
             <AbsoluteFill><svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{overflow: 'hidden'}}><ShotRender r={sh.r} /></svg></AbsoluteFill>
           </ShotCtx.Provider>
         </Sequence>
