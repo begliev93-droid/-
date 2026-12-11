@@ -15,8 +15,8 @@ for pi,pg in enumerate(pages):
     for i,x in enumerate(pg):
         X,Y=(i%cols)*W,(i//cols)*(H+CAP); sh.paste(Image.open(f'{src}/{x["id"]}.png').resize((W-8,H-8)),(X+4,Y+4))
         d.rectangle([X+4,Y+4,X+120,Y+46],fill='#D8302A'); d.text((X+12,Y+8),x['id'],font=F1,fill='white')
-        cap=f'{x["voice"]}: {x["text"]}'; lines=textwrap.wrap(cap,62)[:3]
-        if len(textwrap.wrap(cap,62))>3: lines[-1]=lines[-1][:58]+'…'
+        cap=f'{x["voice"]}: {x["text"]}'; lines=textwrap.wrap(cap,52)[:3]
+        if len(textwrap.wrap(cap,52))>3: lines[-1]=lines[-1][:48]+'…'
         for k,l in enumerate(lines): d.text((X+8,Y+H+4+k*27),l,font=F2,fill='#222')
     sh.save(f'{out}/kadr_{pi+1:02d}.jpg',quality=82)
 print(len(pages),'парақ')

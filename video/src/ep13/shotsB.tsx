@@ -125,23 +125,23 @@ export const shotsB: ShotDef[] = [
   </Bazaar13></Camera>; }},
   // 042 түн: есік ақырын қағылады
   {s: '042', r: () => { const f = F(); const k = wf('042', 'есігін'); return <><Camera z={[1.0, 1.15]} focus={[880, 600]}><Night>
-    <Qyzmetshi x={1180} y={Y - 10} s={SC} yaw={-60} pose="bow" lean={3} emo="scared" A={{sh: [[0, 20], [k, 80], [k + 6, 70], [k + 12, 80], [k + 18, 70], [k + 30, 30]], el: [[0, 40], [k, 60]], hand: 'fist'}} B={{sh: 28, el: 62, hand: 'grip'}} itemB={<Bundle s={0.6} />} />
+    <Qyzmetshi x={1180} y={Y - 10} s={SC} yaw={-60} lean={3} pitch={0.3} emo="scared" A={{sh: [[0, 20], [k, 80], [k + 6, 70], [k + 12, 80], [k + 18, 70], [k + 30, 30]], el: [[0, 40], [k, 60]], hand: 'fist'}} B={{sh: 28, el: 62, hand: 'grip'}} itemB={<Bundle s={0.6} />} />
   </Night></Camera><KeyWord text="ТЫҚ-ТЫҚ" at={k + 2} dur={40} x={1450} y={300} size={70} accent="#F2C860" /></>; }},
   // 043 есік ашылады: қызметші, қолында түйіншек
   {s: '043', r: () => { const f = F(); return <><Camera z={[1.25, 1.3]} focus={[960, 640]}><Night door={Math.min(1, f / 20)}>
     {f > 14 && <Ayaz2 x={880} y={Y - 30} s={SC * 0.98} yaw={20} lookAt={1180} emo="suspicious" A={{sh: 10, el: 40}} />}
-    <Qyzmetshi x={1180} y={Y - 10} s={SC} yaw={-50} lookAt={880} pose="bow" lean={4} emo="flustered" A={{sh: 28, el: 62, hand: 'grip'}} B={{sh: 28, el: 62, hand: 'grip'}} item={<Bundle s={0.7} />} />
+    <Qyzmetshi x={1180} y={Y - 10} s={SC} yaw={-50} lookAt={880} lean={4} pitch={0.3} emo="flustered" A={{sh: 28, el: 62, hand: 'grip'}} B={{sh: 28, el: 62, hand: 'grip'}} item={<Bundle s={0.7} />} />
   </Night></Camera><NameTag name="ҚЫЗМЕТШІ" role="Құлмырзаның адамы" at={wf('043', 'қызметшісі')} dur={90} c="#9A9AB0" align="right" /><KeyWord text="ЖІБЕК ТҮЙІНШЕК" at={wf('043', 'жібекке')} dur={50} x={600} y={180} size={76} accent="#3AAA7A" /></>; }},
   // 044 ҚЫЗМЕТШІ иіліп, түйіншекті ұсынады
   {s: '044', r: () => <Camera z={[1.2, 1.25]} focus={[1000, 640]}><NightIn>
     <Ayaz2 x={760} y={Y} s={SC} yaw={35} lookAt={1200} emo="stern" A={{sh: -20, el: 30, ab: 6, hand: 'relax'}} B={{sh: -20, el: 30}} />
-    <Qyzmetshi x={1200} y={Y} s={SC} yaw={-45} lookAt={760} pose="bow" lean={5} emo="sly" A={{sh: [[0, 40], [wf('044', 'Мынау'), 80]], el: [[0, 70], [wf('044', 'Мынау'), 20]], hand: 'palmUp'}} B={{sh: 70, el: 30, hand: 'palmUp'}} item={<Bundle s={0.7} />} />
+    <Qyzmetshi x={1200} y={Y} s={SC} yaw={-45} lookAt={760} lean={5} pitch={0.3} emo="sly" A={{sh: [[0, 40], [wf('044', 'Мынау'), 80]], el: [[0, 70], [wf('044', 'Мынау'), 20]], hand: 'palmUp'}} B={{sh: 70, el: 30, hand: 'palmUp'}} item={<Bundle s={0.7} />} />
   </NightIn></Camera>},
   // 045 түйіншек ашылады: күміс тостаған, қытай жібегі; Аяз қолын артына ұстайды
   {s: '045', r: () => { const f = F(); const op = Math.min(1, f / 14); const tg = wf('045', 'Аяз'); return <><Camera z={[1.15, 1.2]} focus={[960, 640]}><NightIn>
     <g transform="translate(960,980)"><rect x={-180} y={0} width={360} height={30} rx={8} fill="#5A2A14" stroke="#2A140A" strokeWidth={3} /><Bundle y={-30} s={1.4} open={op} /></g>
     <Ayaz2 x={600} y={Y} s={SC} yaw={35} lookAt={960} pitch={0.2} emo={[[0, 'stern'], [tg, 'disgust']]} A={{sh: -30, el: 50, ab: 4, hand: 'grip'}} B={{sh: -30, el: 50, hand: 'grip'}} />
-    <Qyzmetshi x={1350} y={Y} s={SC} yaw={-45} lookAt={600} pose="bow" lean={3} emo="sly" A={{sh: 50, el: 50, hand: 'open'}} />
+    <Qyzmetshi x={1350} y={Y} s={SC} yaw={-45} lookAt={600} lean={3} pitch={0.3} emo="sly" A={{sh: 50, el: 50, hand: 'open'}} />
   </NightIn></Camera><KeyWord text="ҚОЛЫН ДА ТИГІЗБЕДІ" at={tg} dur={60} x={960} y={180} size={78} /></>; }},
   // E13 «Һм.»
   {s: 'E13', r: () => <Camera z={[1.45, 1.5]} focus={[700, 580]}><NightIn>
@@ -162,11 +162,11 @@ export const shotsB: ShotDef[] = [
   {s: '048', r: () => { const f = F(); const ret = wf('048', 'Сыйлығыңды'); const fin = wf('048', 'би сатылмайды'); return <><Camera z={[1.15, 1.25]} focus={[960, 640]}><NightIn>
     <Chest x={300} y={960} s={1.4} lid={1} />
     <Ayaz2 x={760} y={Y} s={SC} yaw={35} lookAt={1180} emo={[[0, 'calm'], [ret, 'stern']]} A={{sh: [[0, 20], [ret, 30], [ret + 12, 70], [fin + 20, 70], [fin + 30, 20]], el: [[0, 50], [ret + 12, 20]], hand: 'open'}} />
-    <Qyzmetshi x={1180} y={Y} s={SC} yaw={-45} lookAt={760} pose={f > ret ? 'stand' : 'bow'} emo={[[0, 'sly'], [ret, 'caught'], [fin, 'ashamed']]} A={{sh: 28, el: 62, hand: 'grip'}} item={<Bundle s={0.7} />} />
+    <Qyzmetshi x={1180} y={Y} s={SC} yaw={-45} lookAt={760} pitch={f > ret ? 0.1 : 0.3} emo={[[0, 'sly'], [ret, 'caught'], [fin, 'ashamed']]} A={{sh: 28, el: 62, hand: 'grip'}} item={<Bundle s={0.7} />} />
   </NightIn></Camera><KeyWord text="БИ САТЫЛМАЙДЫ" at={fin} dur={80} x={1250} y={200} size={96} accent="#F26B3A" /></>; }},
   // E12 «Ә... құп, би аға.»
   {s: 'E12', r: () => <Camera z={[1.45, 1.5]} focus={[1180, 600]}><NightIn>
-    <Qyzmetshi x={1180} y={Y} s={SC} yaw={-40} lookAt={760} pose="bow" lean={4} emo={{blush: 0.7, bi: 0.6, lid: 0.8, gy: 0.6, sm: -0.2, sweat: 0.6}} A={{sh: 28, el: 62, hand: 'grip'}} item={<Bundle s={0.7} />} />
+    <Qyzmetshi x={1180} y={Y} s={SC} yaw={-40} lookAt={760} lean={4} pitch={0.3} emo={{blush: 0.7, bi: 0.6, lid: 0.8, gy: 0.6, sm: -0.2, sweat: 0.6}} A={{sh: 28, el: 62, hand: 'grip'}} item={<Bundle s={0.7} />} />
   </NightIn></Camera>},
   // 049 қызметші қараңғыға кетеді
   {s: '049', r: () => { const f = F(); return <Camera z={[1.05, 1.08]} focus={[960, 620]}><Night door={1}>

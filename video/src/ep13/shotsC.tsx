@@ -122,7 +122,7 @@ export const shotsC: ShotDef[] = [
     <Sarsen x={520} y={Y} s={SC} yaw={30} lookAt={860} emo={{bi: 0.7, bo: -0.2, sm: 0.4, lid: 0.7, tear: 1, blush: 0.5}} pitch={[[0, 0], [10, 0.1], [20, 0]]} A={{sh: 50, el: 40, hand: 'palmUp'}} item={<CoinPile x={0} y={0} n={20} s={0.45} spread={0.3} />} />
   </Orda13></Camera>},
   // 069 СӘРСЕН қолын кеудесіне қойып иіледі
-  {s: '069', r: () => <Camera z={[1.1, 1.15]} focus={[760, 640]}><Court sa={{emo: 'moved', yaw: 20, lookAt: 760, pose: 'bow', lean: [[0, 0], [20, 8], [60, 8], [80, 2]], A: {sh: 40, el: 120, ab: 20, hand: 'chest'}}} ay={{yaw: -25, lookAt: 380, emo: 'warm'}} ku={{emo: 'ashamed', pitch: 0.4}} /></Camera>},
+  {s: '069', r: () => <Camera z={[1.1, 1.15]} focus={[760, 640]}><Court sa={{emo: 'moved', yaw: 20, lookAt: 760, lean: [[0, 0], [20, 8], [60, 8], [80, 2]], A: {sh: 40, el: 120, ab: 20, hand: 'chest'}}} ay={{yaw: -25, lookAt: 380, emo: 'warm'}} ku={{emo: 'ashamed', pitch: 0.4}} /></Camera>},
   // 070 6-сабақ: хан ордасы, жалпы
   {s: '070', r: () => <Camera z={[1.0, 1.04]} focus={[960, 560]}><Court sa={{emo: 'joy'}} ay={{emo: 'calm', yaw: 0}} ku={{emo: 'ashamed', pitch: 0.4, yaw: 40}} /></Camera>},
   // 071 хан мен Аяз ордада оңаша
