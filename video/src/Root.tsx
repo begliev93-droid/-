@@ -24,6 +24,7 @@ import {LabAyaz} from './LabAyaz';
 import {BoardSeq, BOARD_N} from './ep12/board';
 import {Ep11} from './ep11/Ep11';
 import {Ep12} from './ep12/Ep12';
+import {Thumb12} from './ep12/Thumb12';
 import {TOTAL_FRAMES as T12} from './ep12/sentences';
 import {TOTAL_FRAMES as T11} from './ep11/sentences';
 import {Thumb10} from './ep10/Thumb10';
@@ -56,6 +57,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Thumb11" component={Thumb11} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Ep11" component={Ep11} durationInFrames={T11} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep12" component={Ep12} durationInFrames={T12} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
+  <Composition id="Thumb12" component={Thumb12} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Board12" component={BoardSeq} durationInFrames={BOARD_N} fps={30} width={1920} height={1080} defaultProps={{label: true}} />
   <Composition id="LabAyaz" component={LabAyaz} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 0}} />
   <Composition id="Lab11" component={Lab11} durationInFrames={60} fps={30} width={1920} height={1080} />
