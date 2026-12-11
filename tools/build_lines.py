@@ -20,18 +20,30 @@ for ln in open(f'{ep}/script.md'):
     if m:
         lines.append((m.group(1),m.group(2),re.sub(r'\*','',m.group(3))))
         if cur: chap[m.group(1)]=cur; cur=None
+# эмоция дыбыстары (кейіпкердің өз дауысы): audio/emo.json {"E01": {"after": "004", "voice": "СӘРСЕН", "text": "Һа!"}, ...}
+EMO=json.load(open(f'{ep}/audio/emo.json')) if os.path.exists(f'{ep}/audio/emo.json') else {}
+if EMO:
+    for f in glob.glob(f'{ep}/voice/emo_mp3/*.mp3'): files[os.path.basename(f)[:3]]=f
+    seq=[]
+    for i,v,txt in lines:
+        seq+=[(k,e['voice'],e['text']) for k,e in EMO.items() if e.get('before')==i]
+        seq.append((i,v,txt))
+        seq+=[(k,e['voice'],e['text']) for k,e in EMO.items() if e.get('after')==i]
+    lines=seq
 miss=[i for i,_,_ in lines if i not in files]
 if miss: sys.exit('нет файлов: '+' '.join(miss))
 def load(f):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
     return x
-out=[];sent=[];t=0.0;prev=None
+out=[];sent=[];t=0.0;prev=None;prev_id=None
 for i,v,txt in lines:
     x=load(files[i])
     h=SR//100; e=np.sqrt(np.convolve(x**2,np.ones(2*h)/(2*h),'same'))+1e-9; db=20*np.log10(e)
     act=np.where(db>db.max()-35)[0]; on,off=act[0]/SR,act[-1]/SR
     sp=x[act[0]:act[-1]]; g=0.1/np.sqrt(np.mean(sp**2)+1e-12); g=min(g,0.95/np.abs(x).max())
     gap=0.0 if prev is None else (1.2 if i in chap else 0.35 if v==prev else 0.5)
+    if i.startswith('E') or (prev_id or '').startswith('E'): gap=min(gap,0.3)
+    if i.startswith('E'): g*=0.8  # эмоция сөзден сәл ақырын
     if prev is not None and prev_id==TITLE_AFTER: gap=3.2
     t+=gap; out.append((int(round(t*SR)),x*g))
     sent.append({'id':i,'voice':v,'start':round(t+on,3),'end':round(t+off,3),'chapter':chap.get(i),'text':txt})

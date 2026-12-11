@@ -33,6 +33,7 @@ export const EMO: Record<string, Partial<Emo>> = {
   proud: {lid: 0.74, sm: 0.25, bo: 0.1, gy: 0.1}, disgust: {sneer: 0.85, knit: 0.5, sm: -0.4, lid: 0.7, squint: 0.4},
   flustered: {bi: 0.75, knit: 0.3, lid: 1.15, sm: -0.3, jaw: 0.16, sweat: 1, blush: 0.55}, caught: {pale: 0.75, sweat: 1, bi: 0.65, lid: 1.12, jaw: 0.2, sm: -0.35},
   surprised: {bi: 0.7, bo: 0.7, lid: 1.2, jaw: 0.3}, determined: {knit: 0.35, bi: -0.2, press: 0.45, lid: 0.95, sm: 0.05},
+  worried: {bi: 0.85, knit: 0.45, lid: 1.05, sm: -0.3, press: 0.3, gy: 0.1},
   tired: {lid: 0.6, bi: 0.3, sm: -0.2, gy: 0.2}, moved: {bi: 0.7, bo: -0.2, sm: 0.35, lid: 0.8, tear: 0.7, blush: 0.3},
 };
 export const emoOf = (name: string | Partial<Emo>): Emo => ({...E0, ...(typeof name === 'string' ? EMO[name] ?? {} : name)});

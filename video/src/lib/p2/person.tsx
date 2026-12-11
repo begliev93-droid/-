@@ -77,7 +77,7 @@ export const Person: React.FC<PersonP> = (p) => {
   if (pose === 'crouch') { thN = 95; knN = 130; thF = 70; knF = 125; hipDrop = 120 * legK; tilt += 18; }
   if (pose === 'sitThrone') { thN = 88; knN = 92; thF = 84; knF = 88; hipDrop = 92 * legK; }
   if (pose === 'sitX') { hipDrop = (thighL + shinL - 18) * 1.0; }
-  if (pose === 'bow') { tilt += 30; }
+  if (pose === 'bow') { tilt += 12; }
   const hipY = ankleY - shinL - thighL + hipDrop + bob; const sx = sway * (pose === 'stand' ? 1 : 0.2);
   // кеуде қималары
   const shY = hipY - 118 * torsoK + breathe * 0.4, chY = hipY - 88 * torsoK, waY = hipY - 42 * torsoK;
