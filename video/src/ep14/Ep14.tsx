@@ -9,9 +9,10 @@ import {shotsA} from './shotsA';
 import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
 import {Soundtrack14} from './Soundtrack14';
+import {ShotFrame} from './h';
 import {Land} from '../ep13/sets';
 import {Camel2, Tu} from './props14';
-const shots: ShotDef[] = [...shotsA, ...shotsB, ...shotsC];
+const shots: ShotDef[] = [...shotsA, ...shotsB, ...shotsC].map((sh) => ({...sh, r: () => <ShotFrame r={sh.r} />}));
 const S = Object.fromEntries(sentences.map((x) => [x.id, x]));
 // бөлім атаулары: сол жақ төменгі бұрышта
 const CH: [string, string][] = [['013', 'Жеңілген хан'], ['025', 'Салық'], ['047', 'Ордадағы дау'], ['059', 'От басындағы кеңес'], ['069', 'Әр үйдің таңдауы'], ['083', 'Көш басталды']];

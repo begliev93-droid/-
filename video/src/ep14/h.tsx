@@ -1,7 +1,11 @@
+import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {useShot} from '../lib/ctx';
 import {sentences, FPS} from './sentences';
-export const F = () => useCurrentFrame();
+// кадр нөмірі hook емес: шарттап шақырылса да React hook санын бұзбайды (#310). Мәнін ShotFrame қояды.
+let CUR = 0;
+export const ShotFrame: React.FC<{r: () => React.ReactNode}> = ({r}) => { CUR = useCurrentFrame(); return <>{r()}</>; };
+export const F = () => CUR;
 export const D = () => useShot().dur;
 const S = Object.fromEntries(sentences.map((x) => [x.id, x]));
 // кадр (от начала реплики), на котором звучит слово — для ударов «*слово*»
