@@ -1,145 +1,264 @@
-// 0. Ілмек + 1. Жеңілген хан (001–027)
+// 0. Ілмек + 1. Жеңілген хан + 2. Салық (001–046)
 import React from 'react';
 import {ShotDef} from '../lib/Episode';
 import {Camera} from '../lib/Camera';
 import {NameTag, KeyWord} from '../lib/p2/overlay';
 import {Orda13} from '../lib/p2/scenery13';
-import {Sheep} from '../lib/ayaz/animals';
-import {Horse} from '../lib/ayaz/animals';
+import {Horse, Sheep} from '../lib/ayaz/animals';
 import {rnd} from '../lib/util';
 import {F, wf} from './h';
 import {Land, Yurt13} from '../ep13/sets';
-import {Campfire, Dust, Tu} from './props14';
-import {HMap, Tree, SyrBank, Qulpytas, Stamp} from './sets14';
-import {Abulkhair, Kerey, Zhanibek, Akzhol, Ana, Guard14, Zhigit, Aqsaqal1, Ride, Taxman, Y, SC} from './common14';
+import {Dust} from './props14';
+import {HMap, SyrBank, Stamp, Fortress, Horde} from './sets14';
+import {Abulkhair, Kerey, Zhanibek, Akzhol, Ana, Guard14, Berik, Qarulas, Uazir, Elshi, Oirat, Salyqshy, Ride, Y, SC} from './common14';
 
 type P = Record<string, unknown>;
-// Әбілқайырдың ордасы: хан тақта, жасауылдар, Керей (сол) мен Жәнібек (оң)
-export const AbOrda: React.FC<{ab?: P; ke?: P; zh?: P; light?: number; children?: React.ReactNode}> = ({ab = {}, ke = {}, zh = {}, light = 0.7, children}) => <Orda13 light={light}>
-  <Guard14 x={230} y={840} s={0.9} yaw={30} emo="stern" A={{sh: 10, el: 20, hand: 'grip'}} />
-  <Guard14 x={1690} y={840} s={0.9} yaw={-30} emo="stern" A={{sh: 10, el: 20, hand: 'grip'}} />
+const mixN = (a: number, b: number, t: number) => a + (b - a) * Math.max(0, Math.min(1, t));
+// Ақжолдың үйі (сырты): Сырдария бойы
+export const AkHome: React.FC<{t?: 'dawn' | 'day' | 'sunset' | 'night'; children?: React.ReactNode; door?: number; horse?: boolean}> = ({t = 'day', children, door = 0, horse}) => <SyrBank t={t} id={'ah' + t} yurts={false}>
+  <Yurt13 x={1480} y={760} s={0.4} night={t === 'night'} band="#2A6A5A" /><Yurt13 x={1750} y={770} s={0.36} night={t === 'night'} smoke={t !== 'night'} />
+  <Yurt13 x={430} y={850} s={0.85} night={t === 'night'} doorOpen={door} band="#7A2A2A" smoke={t !== 'night'} />
+  {horse && <g><path d="M 1180 900 L 1180 760" stroke="#5A3A1E" strokeWidth={8} /><Horse x={1330} y={960} s={0.62} facing={-1} coat="#5A3A26" name="berikh" head={20} saddle="kz" /></g>}
+  {children}
+</SyrBank>;
+// Сығанақ қамалындағы хан ордасы
+export const Orda: React.FC<{ab?: P; children?: React.ReactNode; light?: number; guards?: boolean}> = ({ab = {}, children, light = 0.6, guards = true}) => <Orda13 light={light}>
+  {guards && <><Guard14 x={230} y={840} s={0.9} yaw={30} emo="stern" A={{sh: 10, el: 20, hand: 'grip'}} /><Guard14 x={1690} y={840} s={0.9} yaw={-30} emo="stern" A={{sh: 10, el: 20, hand: 'grip'}} /></>}
   <Abulkhair x={960} y={772} s={0.8} pose="sitThrone" yaw={0} emo="stern" A={{sh: 28, el: 38, hand: 'relax'}} B={{sh: 26, el: 40, hand: 'fist'}} {...ab} />
-  <Kerey x={560} y={Y} s={SC} yaw={35} lookAt={960} emo="calm" {...ke} />
-  <Zhanibek x={1360} y={Y} s={SC} yaw={-35} lookAt={960} emo="stern" {...zh} />
   {children}
 </Orda13>;
-// түнгі от басы: Керей мен Жәнібек оңаша
-export const FireNight: React.FC<{ke?: P; zh?: P}> = ({ke = {}, zh = {}}) => <Land t="night" id="fn" horizon={600}>
-  <Yurt13 x={300} y={700} s={0.55} night smoke /><Yurt13 x={1600} y={690} s={0.5} night />
-  <Kerey x={650} y={Y - 30} s={SC} pose="sitX" yaw={40} lookAt={1270} emo="worried" A={{sh: 30, el: 60, hand: 'open'}} {...ke} />
-  <Campfire x={960} y={Y - 20} s={1.1} />
-  <Zhanibek x={1270} y={Y - 30} s={SC} pose="sitX" yaw={-40} lookAt={650} emo="determined" A={{sh: 30, el: 50, hand: 'relax'}} {...zh} />
-</Land>;
-export const FireGlow: React.FC = () => <><defs><radialGradient id="fgl"><stop offset="0" stopColor="#FFA040" stopOpacity={0.55} /><stop offset="1" stopColor="#FFA040" stopOpacity={0} /></radialGradient></defs><ellipse cx={960} cy={860} rx={900} ry={560} fill="url(#fgl)" style={{mixBlendMode: 'screen'}} /></>;
-// Ақжол жылқы бағып жүр (ханның жылқысы)
-const Herd: React.FC<{n?: number}> = ({n = 4}) => <>{Array.from({length: n}).map((_, i) => <Horse key={i} x={1100 + i * 190} y={760 + (i % 2) * 30} s={0.42} facing={i % 2 ? 1 : -1} coat={['#7A4A2A', '#3A2A20', '#B88A5A', '#5A3A2A'][i % 4]} name={'hd' + i} head={i % 2 ? 40 : 0} />)}</>;
+// жаралылар оралады
+const Wounded: React.FC<{off?: number}> = ({off = 0}) => <>
+  <Qarulas x={1300 - F() * 0.6 + off} y={Y} s={SC} pose="walk" yaw={-50} walkSp={0.08} emo="tired" />
+  <Oirat x={1600 - F() * 0.6 + off} y={Y - 30} s={SC * 0.9} pose="walk" yaw={-50} walkSp={0.07} emo="tired" />
+</>;
+const Whip: React.FC = () => <g><path d="M -4 0 L 4 0 L 3 60 L -3 60 Z" fill="#5A3A1E" /><path d="M 0 60 Q 20 120 -10 170 Q -30 200 -5 230" stroke="#3A2414" strokeWidth={4} fill="none" /></g>;
 
 export const shotsA: ShotDef[] = [
-  // 001 Сырдария бойы, таң: Ақжол қой бағып тұр
-  {s: '001', r: () => <><Camera z={[1.0, 1.1]} focus={[900, 700]}><SyrBank t="dawn">
-    {Array.from({length: 14}).map((_, i) => <Sheep key={i} x={300 + rnd(i) * 1300} y={830 + rnd(i + 9) * 160} s={0.42} facing={i % 2 ? 1 : -1} graze={1} name={'q' + i} c={i % 4 ? '#EDE6D6' : '#5A4A3A'} />)}
-    <Akzhol x={820} y={Y} s={SC} yaw={30} emo="calm" A={{sh: 20, el: 30, hand: 'grip'}} />
-  </SyrBank></Camera><KeyWord text="XV ҒАСЫР" at={8} dur={100} y={170} /><NameTag name="АҚЖОЛ" role="17 жас, малшы" at={wf('001', 'Сен')} dur={110} /></>},
-  // 002 хан жеңіліп оралды: ашулы Әбілқайыр атпен ауылға кіреді, артында жасауылдар
-  {s: '002', r: () => <><Camera z={[1.0, 1.08]} focus={[960, 640]}><Land t="sunset" id="s2" horizon={620}>
-    <Yurt13 x={300} y={720} s={0.5} /><Yurt13 x={1650} y={730} s={0.45} band="#2A6A5A" />
-    <Dust x={1500} y={900} w={600} k={0.9} />
-    <Ride who={Guard14} x={1500} y={930} s={0.7} facing={-1} walk={1} name="g1" />
-    <Ride who={Abulkhair} x={1080} y={1000} s={0.85} facing={-1} walk={1} name="ab" p={{emo: 'angry', yaw: -70}} horse={{coat: '#2A1E18'}} />
-    <Aqsaqal1 x={300} y={Y} s={SC} yaw={40} emo="worried" pitch={0.2} />
-  </Land></Camera><KeyWord text="САЛЫҚ ×2" at={wf('002', 'Салығы')} dur={80} x={460} y={200} accent="#E8402A" /></>},
-  // 003 ӘБІЛҚАЙЫР: «Кім маған қарсы сөйлесе…» — төменнен
-  {s: '003', r: () => <><Camera z={[1.7, 1.78]} focus={[960, 480]}><AbOrda light={0.45} ab={{emo: 'rage', yaw: -15, pitch: -0.15, A: {sh: [[0, 30], [10, 95]], el: [[0, 40], [10, 0]], hand: 'point'}}} /></Camera><rect width={1920} height={1080} fill="#3A0A0A" opacity={0.18} /></>},
-  // 004 түнде ауылға екі сұлтан келді
-  {s: '004', r: () => <><Camera z={[1.0, 1.06]} focus={[960, 620]}><Land t="night" id="s4" horizon={600}>
-    <Yurt13 x={420} y={820} s={0.8} night doorOpen={0.7} />
-    <Akzhol x={640} y={Y} s={SC} yaw={40} lookAt={1300} emo="surprised" />
-    <Kerey x={1250} y={Y} s={SC} pose="walk" yaw={-50} emo="calm" />
-    <Zhanibek x={1480} y={Y} s={SC} pose="walk" yaw={-50} emo="determined" phase={9} />
-  </Land></Camera><NameTag name="КЕРЕЙ" role="сұлтан" at={wf('004', 'Керей')} dur={100} align="right" y={700} c="#5A8AE8" /><NameTag name="ЖӘНІБЕК" role="сұлтан" at={wf('004', 'Жәнібек')} dur={90} align="right" y={840} c="#E8402A" /></>},
-  // 005 ЖӘНІБЕК ауыл адамдарына сөйлейді (от басы)
-  {s: '005', r: () => <><Camera z={[1.15, 1.2]} focus={[1000, 600]}><Land t="night" id="s5" horizon={600}>
-    <Yurt13 x={1600} y={720} s={0.55} night />
-    <Campfire x={760} y={Y - 10} s={0.9} />
-    <Aqsaqal1 x={300} y={Y} s={SC} yaw={40} lookAt={1180} emo="think" />
-    <Akzhol x={500} y={Y + 10} s={SC} yaw={40} lookAt={1180} emo="surprised" />
-    <Kerey x={1440} y={Y} s={SC} yaw={-30} lookAt={500} emo="calm" />
-    <Zhanibek x={1180} y={Y} s={SC} yaw={-35} lookAt={500} emo="determined" A={{sh: [[0, 20], [20, 60]], el: [[0, 30], [20, 30]], ab: 15, hand: 'palmUp'}} />
-  </Land></Camera><FireGlow /></>},
-  // 006 Ақжолдың ойы: үй, ана, құлпытас
-  {s: '006', r: () => <Camera z={[1.25, 1.35]} focus={[860, 640]}><SyrBank t="dawn" id="s6" yurts={false}>
-    <Yurt13 x={1350} y={760} s={0.7} smoke />
-    <Qulpytas x={1720} y={720} s={0.8} />
-    <Ana x={1150} y={830} s={0.9} yaw={-20} emo="worried" />
-    <Akzhol x={600} y={Y} s={SC} yaw={30} lookAt={1350} emo="worried" A={{sh: 10, el: 20}} />
-  </SyrBank></Camera>},
-  // 007 «тарихта шын болған таңдау» — карта
-  {s: '007', r: () => <><HMap zoom={[960, 540, 1.0]} pins={['sygnak', 'chu']} hi={['dk', 'mog']} route={Math.min(1, F() / 90)} /><Stamp kind="дерек" src="«Тарих-и Рашиди»" /></>},
-  // 008 «Қазақ хандығы» — ту, ақ шаңырақтар, күн шығыс
-  {s: '008', r: () => <Camera z={[1.0, 1.08]} focus={[960, 560]}><Land t="dawn" id="s8" horizon={640} sun={[960, 600]}>
-    {Array.from({length: 7}).map((_, i) => <Yurt13 key={i} x={200 + i * 260} y={700 + (i % 2) * 20} s={0.28} band={['#7A2A2A', '#2A6A5A', '#1F3A6A'][i % 3]} smoke={i % 2 === 0} />)}
-    <Tu x={960} y={1000} h={700} c="#2E6AB0" s={1} />
+  // 001 1457, Сырдария бойы, таң
+  {s: '001', r: () => <><Camera z={[1.0, 1.12]} focus={[600, 700]}><AkHome t="dawn">
+    {Array.from({length: 10}).map((_, i) => <Sheep key={i} x={800 + rnd(i) * 900} y={880 + rnd(i + 9) * 140} s={0.4} facing={i % 2 ? 1 : -1} graze={1} name={'q' + i} c={i % 4 ? '#EDE6D6' : '#5A4A3A'} />)}
+  </AkHome></Camera><KeyWord text="1457 ЖЫЛ" at={6} dur={90} y={170} stagger={0} /><KeyWord text="СЫРДАРИЯ БОЙЫ" at={wf('001', 'Сырдария')} dur={80} y={290} size={60} stagger={0} /></>},
+  // 002 БЕРІК есікті серпіп айғайлайды
+  {s: '002', r: () => <Camera z={[1.3, 1.36]} focus={[600, 640]}><AkHome t="dawn" door={1}>
+    <Berik x={700} y={Y} s={SC} yaw={30} lookAt={430} emo="scared" A={{sh: [[0, 20], [6, 120]], el: [[0, 30], [6, 30]], hand: 'open'}} />
+    <Akzhol x={360} y={Y - 30} s={SC * 0.95} yaw={30} emo="shock" pose="crouch" />
+  </AkHome></Camera>},
+  // 003 көкжиекте ойрат әскері
+  {s: '003', r: () => <><Camera z={[1.0, 1.12]} focus={[960, 520]}><Land t="dawn" id="s3" horizon={600}>
+    <Horde y={590} k={Math.min(1, F() / 40)} n={50} />
+    <Berik x={500} y={Y} s={SC} yaw={-25} emo="stern" /><Akzhol x={300} y={Y} s={SC * 0.95} yaw={-20} emo="scared" />
+  </Land></Camera><NameTag name="ОЙРАТТАР" role="шығыстағы көшпелі одақ" at={wf('003', 'ойрат')} dur={100} align="right" y={120} c="#E8402A" /></>},
+  // 004 АНАСЫ Берікті жеңінен ұстап жалынады
+  {s: '004', r: () => <Camera z={[1.4, 1.45]} focus={[860, 620]}><AkHome t="dawn">
+    <Ana x={720} y={Y} s={SC} yaw={35} lookAt={1060} emo="pleading" A={{sh: 70, el: 30, hand: 'grip'}} B={{sh: 40, el: 110, hand: 'chest'}} />
+    <Berik x={1060} y={Y} s={SC} yaw={-30} lookAt={720} emo="worried" />
+  </AkHome></Camera>},
+  // 005 БЕРІК: «Ел шетіне жау келгенде, ер үйде отырмайды»
+  {s: '005', r: () => <Camera z={[1.55, 1.6]} focus={[1000, 560]}><AkHome t="dawn">
+    <Ana x={720} y={Y} s={SC} yaw={35} lookAt={1060} emo="sad" />
+    <Berik x={1060} y={Y} s={SC} yaw={-25} lookAt={720} emo="determined" A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} />
+  </AkHome></Camera>},
+  // 006 ірі план: Берік қанжарды шешіп ұлына ұстатады
+  {s: '006', r: () => <Camera z={[1.9, 1.95]} focus={[960, 660]}><AkHome t="dawn">
+    <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1140} emo="surprised" A={{sh: [[0, 10], [30, 50]], el: [[0, 20], [30, 40]], hand: 'palmUp'}} />
+    <Berik x={1140} y={Y} s={SC} yaw={-35} lookAt={780} emo="calm" pitch={0.15} A={{sh: [[0, 20], [30, 55]], el: [[0, 60], [30, 30]], hand: 'grip'}} item={<g transform="rotate(-90)"><path d="M -6 0 L 6 0 L 4 30 L -4 30 Z" fill="#5A3A1E" /><path d="M -14 30 L 14 30 L 12 38 L -12 38 Z" fill="#C8A040" /><path d="M -6 38 L 6 38 L 2 120 L 0 128 L -2 120 Z" fill="#C8D0D8" stroke="#5A626C" strokeWidth={1.5} /></g>} />
+  </AkHome></Camera>},
+  // 007 БЕРІК: «Енді үйдің ері — сенсің»
+  {s: '007', r: () => <Camera z={[1.55, 1.6]} focus={[960, 600]}><AkHome t="dawn">
+    <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1140} emo="sad" />
+    <Berik x={1140} y={Y} s={SC} yaw={-35} lookAt={780} emo="warm" A={{sh: 95, el: 10, hand: 'open'}} />
+  </AkHome></Camera>},
+  // 008 АҚЖОЛ: «Мен де сенімен барайын!»
+  {s: '008', r: () => <Camera z={[1.7, 1.75]} focus={[820, 580]}><AkHome t="dawn">
+    <Akzhol x={780} y={Y} s={SC} yaw={30} lookAt={1140} emo="pleading" A={{sh: 60, el: 30, hand: 'open'}} lean={6} />
+    <Berik x={1140} y={Y} s={SC} yaw={-35} lookAt={780} emo="sad" />
+  </AkHome></Camera>},
+  // 009 БЕРІК: «Сенің соғысың әлі алда»
+  {s: '009', r: () => <Camera z={[1.7, 1.75]} focus={[1100, 580]}><AkHome t="dawn">
+    <Akzhol x={780} y={Y} s={SC} yaw={30} lookAt={1140} emo="sad" />
+    <Berik x={1140} y={Y} s={SC} yaw={-30} lookAt={780} emo={[[0, 'warm'], [wf('009', 'қорықпа'), 'determined']]} pitch={0.1} />
+  </AkHome></Camera>},
+  // 010 Берік атқа қонып шауып кетеді; Ақжол мен анасы қарап қалады
+  {s: '010', r: () => <Camera z={[1.0, 1.04]} focus={[960, 640]}><AkHome t="dawn">
+    <Dust x={1500 - F() * 3} y={900} w={400} k={0.8} />
+    <Ride who={Berik} x={1350 + F() * 3} y={960} s={0.75} walk={2} name="br" horse={{coat: '#5A3A26'}} p={{emo: 'determined'}} />
+    <Akzhol x={620} y={Y} s={SC} yaw={45} emo="sad" A={{sh: 10, el: 30, hand: 'grip'}} />
+    <Ana x={420} y={Y} s={SC} yaw={45} emo="cry" A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} />
+  </AkHome></Camera>},
+  // 011 Сығанақ түбінде жеңіліс — алыстан, түтін (қансыз)
+  {s: '011', r: () => <><Camera z={[1.0, 1.08]} focus={[960, 560]}><Land t="sunset" id="s11" horizon={640}>
+    <Fortress x={760} y={700} s={0.5} burn={1} />
+    <Horde y={700} k={0.9} n={60} spread={1900} />
+  </Land></Camera><NameTag name="СЫҒАНАҚ" role="Әбілқайыр ханның қамалы" at={10} dur={100} c="#E8A13A" /><Stamp kind="дерек" src="Iranica: Abu'l-Khayr Khan" /></>},
+  // 012 шаңнан шыққан күн сәулесі → заставка
+  {s: '012', r: () => <Camera z={[1.0, 1.15]} focus={[960, 560]}><Land t="dawn" id="s12" horizon={640} sun={[960, 600]}>
+    <Dust x={960} y={700} w={1600} k={1 - F() / 200} />
+    {Array.from({length: 7}).map((_, i) => <Yurt13 key={i} x={200 + i * 260} y={700 + (i % 2) * 20} s={0.26} band={['#7A2A2A', '#2A6A5A', '#1F3A6A'][i % 3]} smoke={i % 2 === 0} />)}
   </Land></Camera>},
-  // 009 Дешті Қыпшақ — шексіз дала (карта)
-  {s: '009', r: () => <><HMap zoom={[700, 380, 1.3]} hi={['dk']} pins={['sygnak', 'turk']} /><Stamp kind="дерек" src="Encyclopaedia Iranica" /></>},
-  // 010 1457: Сығанақ түбінде ойраттар ханды жеңді
-  {s: '010', r: () => <><HMap zoom={[1000, 450, 1.15]} hi={['dk']} pins={['sygnak']} oirat={Math.min(1, F() / 80)} battle={F() > 80} /><KeyWord text="1457 ЖЫЛ" at={10} dur={110} x={420} y={180} accent="#E8402A" /><Stamp kind="дерек" src="Iranica, Britannica" /></>},
-  // 011 Әбілқайыр бас сауғалап қашады (шаң, кеш)
-  {s: '011', r: () => <><Camera z={[1.0, 1.05]} focus={[960, 620]}><Land t="sunset" id="s11" horizon={640}>
-    <Dust x={1500} y={880} w={900} k={1} />
-    <Ride who={Abulkhair} x={1100 - F() * 2} y={990} s={0.85} facing={-1} walk={2} name="ab2" p={{emo: 'scared', yaw: -70}} horse={{coat: '#2A1E18'}} />
-    <Ride who={Guard14} x={1520 - F() * 2} y={950} s={0.72} facing={-1} walk={2} name="g2" p={{emo: 'scared'}} />
-  </Land></Camera><rect width={1920} height={1080} fill="#4A1A0A" opacity={0.15} /></>},
-  // 012 ӘБІЛҚАЙЫР: салықты екі есе — ордада ашулы
-  {s: '012', r: () => <Camera z={[1.0, 1.05]} focus={[960, 560]}><AbOrda ab={{emo: 'rage', yaw: -10, A: {sh: [[0, 30], [14, 80]], el: [[0, 40], [14, 10]], hand: 'point'}, B: {sh: 26, el: 40, hand: 'fist'}}} ke={{emo: 'worried'}} zh={{emo: 'stern'}} /></Camera>},
-  // 013 екі сұлтан: Керей — сабырлы, Жәнібек — жігерлі
-  {s: '013', r: () => <><Camera z={[1.3, 1.3]} focus={[960, 640]} focus2={[980, 640]}><AbOrda ke={{emo: 'calm', A: {sh: 30, el: 100, ab: 20, hand: 'chest'}}} zh={{emo: 'determined', A: {sh: 8, el: 18, hand: 'fist'}}} /></Camera>
-    <NameTag name="КЕРЕЙ" role="сабырлы, салмақты" at={wf('013', 'Керей')} dur={100} c="#5A8AE8" /><NameTag name="ЖӘНІБЕК" role="жігерлі, өткір" at={wf('013', 'Жәнібек')} dur={100} align="right" c="#E8402A" /></>},
-  // 014 шежіре: Жошы → Орыс хан → Керей, Жәнібек; Шибан → Әбілқайыр
-  {s: '014', r: () => <><Tree k={Math.min(1, F() / 150)} /><Stamp kind="дерек" src="Iranica; «Тарих-и Рашиди»" /></>},
-  // 015 КЕРЕЙ: «Тақсыр, халық онсыз да жүдеп отыр…»
-  {s: '015', r: () => <Camera z={[1.55, 1.6]} focus={[700, 560]}><AbOrda ke={{emo: 'worried', yaw: 30, A: {sh: 40, el: 60, ab: 15, hand: 'palmUp'}}} ab={{emo: 'suspicious'}} /></Camera>},
-  // 016 ӘБІЛҚАЙЫР: «Керей! Сен маған ақыл үйретпе!» — төменнен
-  {s: '016', r: () => <Camera z={[1.7, 1.75]} focus={[960, 480]} shake={[wf('016', 'Керей') + 4]} shakeAmp={8}><AbOrda light={0.45} ab={{emo: 'rage', yaw: -30, lookAt: 560, A: {sh: [[0, 30], [8, 90]], el: [[0, 40], [8, 0]], hand: 'point'}}} /></Camera>},
-  // 017 ЖӘНІБЕК: «Хан ием, ағам дұрыс айтады…»
-  {s: '017', r: () => <Camera z={[1.55, 1.6]} focus={[1240, 560]}><AbOrda zh={{emo: 'determined', yaw: -30, A: {sh: 40, el: 115, ab: 20, hand: 'chest'}}} ab={{emo: 'angry'}} /></Camera>},
-  // 018 ӘБІЛҚАЙЫР: «Шығыңдар!» — тұрып, есікті нұсқайды
-  {s: '018', r: () => <Camera z={[1.0, 1.0]} focus={[960, 560]} shake={[6]} shakeAmp={10}><AbOrda ab={{pose: 'stand', y: 800, emo: 'rage', yaw: -20, A: {sh: 92, el: 0, hand: 'point'}, B: {sh: 20, el: 40, hand: 'fist'}}} ke={{emo: 'sad', pitch: 0.2}} zh={{emo: 'angry'}} /></Camera>},
-  // 019 сұлтандар ордадан үнсіз шықты; 1-сабақ
-  {s: '019', r: () => <Camera z={[1.0, 1.06]} focus={[960, 600]}><Land t="day" id="s19" horizon={620}>
-    <Yurt13 x={620} y={860} s={1.0} band="#123A2E" />
-    <Guard14 x={300} y={Y} s={SC} yaw={30} emo="stern" A={{sh: 10, el: 20, hand: 'grip'}} />
-    <Kerey x={1060 + F() * 1.4} y={Y} s={SC} pose="walk" yaw={60} emo="sad" />
-    <Zhanibek x={1300 + F() * 1.4} y={Y} s={SC} pose="walk" yaw={60} emo="angry" phase={7} />
+  // 013 жиынтық бейне / тарихи тұлғалар — портрет-галерея
+  {s: '013', r: () => { const f = F(); const g = (i: number) => Math.max(0, Math.min(1, (f - i * 25) / 12)); const lab = (x: number, t: string, c: string, i: number) => <g opacity={g(i)}><rect x={x - 150} y={930} width={300} height={56} rx={12} fill="#16100C" opacity={0.85} /><text x={x} y={968} textAnchor="middle" fontFamily="Rubik" fontWeight={800} fontSize={26} fill={c}>{t}</text></g>;
+    return <><rect width={1920} height={1080} fill="#2A1E16" /><Land t="sunset" id="s13" horizon={760}>
+      <g opacity={g(0)}><Akzhol x={250} y={900} s={0.95} yaw={20} emo="calm" /></g><g opacity={g(0)}><Ana x={470} y={900} s={0.95} yaw={20} emo="calm" /></g>
+      <g opacity={g(2)}><Kerey x={900} y={900} s={0.95} yaw={15} emo="calm" /></g><g opacity={g(3)}><Zhanibek x={1150} y={900} s={0.95} yaw={-15} emo="determined" /></g><g opacity={g(4)}><Abulkhair x={1550} y={900} s={0.95} yaw={-20} emo="stern" /></g>
+    </Land>{lab(360, 'ЖИЫНТЫҚ БЕЙНЕ', '#F2C860', 0)}{lab(1225, 'ТАРИХИ ТҰЛҒА', '#7AD8A8', 2)}{lab(1550, 'ТАРИХИ ТҰЛҒА', '#7AD8A8', 4)}</>; }},
+  // 014 Сығанақ қамалы: ойраттар малды айдап барады
+  {s: '014', r: () => <><Camera z={[1.0, 1.06]} focus={[960, 600]}><Land t="day" id="s14" horizon={620}>
+    <Fortress x={760} y={720} s={0.6} burn={0.6} />
+    {Array.from({length: 16}).map((_, i) => <Sheep key={i} x={1250 + rnd(i) * 600 + F() * 1.2} y={830 + rnd(i + 5) * 120} s={0.35} walk={1} name={'s14' + i} c={i % 4 ? '#EDE6D6' : '#5A4A3A'} />)}
+    <Ride who={Oirat} x={1180 + F() * 1.2} y={960} s={0.75} walk={1} name="o1" p={{emo: 'sly'}} horse={{coat: '#3A2A20'}} />
+  </Land></Camera><Stamp kind="дерек" src="Iranica, Britannica" /></>},
+  // 015 қақпа ашылып, ойрат елшісі кіреді
+  {s: '015', r: () => <Camera z={[1.25, 1.3]} focus={[960, 640]}><Land t="day" id="s15" horizon={600}>
+    <Fortress x={960} y={900} s={1.0} gate={Math.min(1, F() / 30)} />
+    <Ride who={Elshi} x={960} y={1060} s={0.8} facing={-1} walk={1} name="el" p={{emo: 'proud'}} horse={{coat: '#E0D8C8', mane: '#8A8478'}} />
   </Land></Camera>},
-  // 020 Ақжол ханның жылқысын бағып жүр, сұлтандарды көрді
-  {s: '020', r: () => <Camera z={[1.0, 1.06]} focus={[900, 640]}><Land t="day" id="s20" horizon={620}>
-    <Yurt13 x={260} y={740} s={0.5} band="#123A2E" />
-    <Kerey x={480} y={860} s={0.75} pose="walk" yaw={60} emo="sad" /><Zhanibek x={640} y={860} s={0.75} pose="walk" yaw={60} emo="angry" phase={7} />
-    <Herd />
-    <Akzhol x={1000} y={Y} s={SC} yaw={-40} lookAt={500} emo="worried" A={{sh: 20, el: 30, hand: 'grip'}} />
+  // 016 ЕЛШІ: «Олжамызды алып кетеміз»
+  {s: '016', r: () => <><Camera z={[1.1, 1.15]} focus={[1100, 600]}><Orda ab={{emo: 'angry'}}>
+    <Elshi x={1400} y={Y} s={SC} yaw={-35} lookAt={960} emo="proud" A={{sh: [[0, 20], [20, 85]], el: [[0, 30], [20, 10]], hand: 'point'}} />
+    <Uazir x={560} y={Y} s={SC} yaw={30} lookAt={1400} emo="worried" />
+  </Orda></Camera><NameTag name="ОЙРАТ ЕЛШІСІ" role="Үз-Темір тайшының сөзін жеткізуші" at={6} dur={100} align="right" c="#E8402A" /></>},
+  // 017 Әбілқайырдың ірі планы — тісін қайрайды
+  {s: '017', r: () => <><Camera z={[2.1, 2.2]} focus={[960, 470]}><Orda guards={false} ab={{emo: {knit: 1, press: 0.9, bi: -0.8, lid: 0.9, blush: 0.5, sneer: 0.3}, A: {sh: 30, el: 60, hand: 'fist'}}} /></Camera><NameTag name="ӘБІЛҚАЙЫР ХАН" role="Шибан әулеті, Дешті Қыпшақ билеушісі" at={6} dur={110} c="#D9AE4A" /></>},
+  // 018 ӘБІЛҚАЙЫР: «Бұл масқараны ешкім ұмытпасын!»
+  {s: '018', r: () => <Camera z={[1.8, 1.85]} focus={[960, 480]}><Orda light={0.4} ab={{emo: [[0, 'ashamed'], [wf('018', 'Бірақ'), 'rage']], pitch: -0.1, A: {sh: 30, el: 60, hand: 'fist'}}} /></Camera>},
+  // 019 карта: ойраттар шығысқа қайтты
+  {s: '019', r: () => <><HMap zoom={[1100, 450, 1.2]} pins={['sygnak']} arrows={[[720, 620, 720 + Math.min(1, F() / 60) * 900, 620 - Math.min(1, F() / 60) * 420, '#B82A2A']]} hi={['dk']} /><Stamp kind="дерек" src="Iranica: Abu'l-Khayr Khan" /></>},
+  // 020 ауылға жеңілген әскер оралады; Ақжол әкесін іздейді
+  {s: '020', r: () => <Camera z={[1.0, 1.05]} focus={[960, 640]}><AkHome t="sunset">
+    <Wounded />
+    <Qarulas x={1700 - F() * 0.6} y={Y - 40} s={SC * 0.85} pose="walk" yaw={-50} walkSp={0.06} emo="sad" />
+    <Akzhol x={760} y={Y} s={SC} pose="run" yaw={50} emo="worried" />
+  </AkHome></Camera>},
+  // 021 АҚЖОЛ: «Әкемді көрдіңдер ме?!»
+  {s: '021', r: () => <Camera z={[1.4, 1.45]} focus={[960, 600]}><AkHome t="sunset">
+    <Akzhol x={800} y={Y} s={SC} yaw={35} lookAt={1200} emo="scared" A={{sh: 70, el: 30, hand: 'open'}} B={{sh: 60, el: 40, hand: 'open'}} />
+    <Qarulas x={1200} y={Y} s={SC} yaw={-30} lookAt={800} emo="sad" />
+  </AkHome></Camera>},
+  // 022 ҚАРУЛАС: «Әкең бізге шегінуге жол ашып, сол жерде қалды»
+  {s: '022', r: () => <Camera z={[1.6, 1.65]} focus={[1080, 580]}><AkHome t="sunset">
+    <Akzhol x={800} y={Y} s={SC} yaw={35} lookAt={1200} emo={[[0, 'scared'], [wf('022', 'қалды'), 'shock']]} />
+    <Qarulas x={1200} y={Y} s={SC} yaw={-30} lookAt={800} emo="sad" pitch={0.25} A={{sh: 70, el: 20, hand: 'open'}} />
+  </AkHome></Camera>},
+  // 023 ірі план: қанжар дірілдейді; анасы жерге отыра кетеді
+  {s: '023', r: () => <><Camera z={[1.5, 1.55]} focus={[700, 640]}><AkHome t="sunset">
+    <Ana x={460} y={Y} s={SC} pose={F() > 40 ? 'kneel' : 'stand'} yaw={30} emo="cry" A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} />
+    <Akzhol x={820} y={Y} s={SC} yaw={20} emo="cry" A={{sh: 30, el: 70, hand: 'grip'}} item={<g transform={`rotate(${180 + Math.sin(F() * 1.3) * 4})`}><path d="M -6 0 L 6 0 L 4 30 L -4 30 Z" fill="#5A3A1E" /><path d="M -6 30 L 6 30 L 2 110 L 0 118 L -2 110 Z" fill="#C8D0D8" /></g>} />
+  </AkHome></Camera><rect width={1920} height={1080} fill="#1A0A10" opacity={0.25} /></>},
+  // 024 1-сабақ: Ақжол жалғыз төбеде, кешкі шапақ
+  {s: '024', r: () => <Camera z={[1.0, 1.06]} focus={[960, 600]}><Land t="sunset" id="s24" horizon={700} sun={[1300, 620]}>
+    <path d="M 500 1080 Q 960 780 1420 1080 Z" fill="#5A4626" />
+    <Akzhol x={960} y={920} s={1.0} yaw={-20} emo="sad" A={{sh: 10, el: 40, hand: 'grip'}} />
   </Land></Camera>},
-  // 021 АҚЖОЛ: «Ағатай, не болды?»
-  {s: '021', r: () => <Camera z={[1.3, 1.35]} focus={[960, 600]}><Land t="day" id="s21" horizon={620}>
-    <Herd n={2} />
-    <Zhanibek x={700} y={Y} s={SC} yaw={35} lookAt={1180} emo="stern" />
-    <Akzhol x={1180} y={Y} s={SC} yaw={-35} lookAt={700} emo="worried" A={{sh: 30, el: 50, hand: 'open'}} />
+  // 025 хан ордасы: жаңа жарлық жазылады
+  {s: '025', r: () => <Camera z={[1.0, 1.05]} focus={[960, 600]}><Orda ab={{emo: 'stern'}}>
+    <Uazir x={600} y={Y} s={SC} pose="kneel" yaw={30} lookAt={960} emo="worried" A={{sh: 60, el: 60, hand: 'pinch'}} />
+  </Orda></Camera>},
+  // 026 ӘБІЛҚАЙЫР: «Салықты екі есе жинаңдар!»
+  {s: '026', r: () => <><Camera z={[1.3, 1.35]} focus={[960, 520]} shake={[wf('026', 'екі есе')]} shakeAmp={8}><Orda ab={{pose: 'stand', y: 800, emo: 'rage', yaw: -10, A: {sh: [[0, 30], [10, 80]], el: [[0, 40], [10, 10]], hand: 'point'}, B: {sh: 30, el: 50, hand: 'fist'}}} /></Camera><KeyWord text="САЛЫҚ ×2" at={wf('026', 'екі есе')} dur={70} x={400} y={200} accent="#E8402A" stagger={0} /></>},
+  // 027 УӘЗІР: «Тақсыр, ел онсыз да жүдеп отыр…»
+  {s: '027', r: () => <><Camera z={[1.5, 1.55]} focus={[700, 600]}><Orda ab={{emo: 'angry'}}>
+    <Uazir x={620} y={Y} s={SC} yaw={30} lookAt={960} emo="worried" pitch={0.2} A={{sh: 40, el: 110, ab: 20, hand: 'chest'}} />
+  </Orda></Camera><NameTag name="УӘЗІР" role="ханның кеңесшісі (жиынтық бейне)" at={6} dur={90} c="#A8A8C8" /></>},
+  // 028 ӘБІЛҚАЙЫР: «Жеңілгенім үшін біреу жауап беруі керек!»
+  {s: '028', r: () => <Camera z={[1.6, 1.65]} focus={[900, 500]}><Orda light={0.45} ab={{emo: 'rage', yaw: -30, lookAt: 620, A: {sh: 85, el: 5, hand: 'point'}}}>
+    <Uazir x={620} y={Y} s={SC} yaw={30} lookAt={960} emo="scared" pitch={0.3} />
+  </Orda></Camera>},
+  // 029 2-сабақ: жасауылдар жарлықпен шабады
+  {s: '029', r: () => <Camera z={[1.0, 1.04]} focus={[960, 600]}><Land t="day" id="s29" horizon={620}>
+    <Fortress x={1500} y={720} s={0.45} gate={1} />
+    <Dust x={700} y={900} w={900} k={0.7} />
+    <Ride who={Salyqshy} x={900 - F() * 3} y={980} s={0.8} facing={-1} walk={2} name="sq1" p={{emo: 'stern'}} />
+    <Ride who={Guard14} x={1250 - F() * 3} y={940} s={0.7} facing={-1} walk={2} name="sq2" />
   </Land></Camera>},
-  // 022 ЖӘНІБЕК: «Қорқатын нәрсе — бәріміздің үнсіз қалуымыз»
-  {s: '022', r: () => <Camera z={[1.45, 1.5]} focus={[860, 560]}><Land t="day" id="s22" horizon={620}>
-    <Zhanibek x={700} y={Y} s={SC} yaw={35} lookAt={1180} emo={[[0, 'stern'], [wf('022', 'Бірақ'), 'determined']]} A={{sh: [[0, 20], [20, 55]], el: [[0, 30], [20, 30]], ab: 10, hand: 'palmUp'}} />
-    <Akzhol x={1180} y={Y} s={SC} yaw={-35} lookAt={700} emo="think" />
-  </Land></Camera>},
-  // 023 сол түні оңаша кеңес — от басы (жалпы)
-  {s: '023', r: () => <><Camera z={[1.0, 1.15]} focus={[960, 700]}><FireNight /></Camera><FireGlow /></>},
-  // 024 КЕРЕЙ: «Бауырым, бұл жерде бізге күн жоқ…»
-  {s: '024', r: () => <><Camera z={[1.5, 1.55]} focus={[700, 680]}><FireNight ke={{emo: 'worried', A: {sh: 30, el: 60, ab: 10, hand: 'palmUp'}}} /></Camera><FireGlow /></>},
-  // 025 ЖӘНІБЕК: «Шу мен Талас бойында Моғолстан…» — картаға ауысу
-  {s: '025', r: () => F() < 60 ? <><Camera z={[1.5, 1.55]} focus={[1230, 680]}><FireNight zh={{emo: 'determined', A: {sh: 55, el: 25, hand: 'point'}}} /></Camera><FireGlow /></>
-    : <><HMap zoom={[1250, 600, 1.5]} hi={['mog', 'chu']} pins={['chu', 'talas']} /><NameTag name="ЕСЕН-БҰҒА" role="Моғолстан ханы" at={wf('025', 'Есен') - 60} dur={110} align="right" c="#4AB88A" /></>},
-  // 026 КЕРЕЙ: «Халық өзі таңдасын»
-  {s: '026', r: () => <><Camera z={[1.5, 1.5]} focus={[700, 680]}><FireNight ke={{emo: 'determined', A: {sh: 40, el: 115, ab: 20, hand: 'chest'}}} zh={{emo: 'think'}} /></Camera><FireGlow /></>},
-  // 027 2-сабақ: от басы, жалпы
-  {s: '027', r: () => <><Camera z={[1.15, 1.08]} focus={[960, 700]}><FireNight ke={{emo: 'calm'}} zh={{emo: 'calm'}} /></Camera><FireGlow /></>},
+  // 030 салықшылар Ақжолдың үйіне келеді
+  {s: '030', r: () => <Camera z={[1.0, 1.05]} focus={[960, 640]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1650 - Math.min(F(), 60) * 3} y={980} s={0.8} facing={-1} walk={F() < 60 ? 1 : 0} name="sq3" p={{emo: 'stern'}} />
+    <Ana x={640} y={Y} s={SC} yaw={30} lookAt={1400} emo="worried" />
+    <Akzhol x={820} y={Y} s={SC} yaw={30} lookAt={1400} emo="suspicious" />
+  </AkHome></Camera>},
+  // 031 САЛЫҚШЫ: «Ханның салығы! Малың қайда?»
+  {s: '031', r: () => <><Camera z={[1.35, 1.4]} focus={[1300, 560]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1470} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'angry', A: {sh: 80, el: 10, hand: 'grip'}, item: <g transform="rotate(180)"><Whip /></g>}} />
+    <Ana x={900} y={Y} s={SC} yaw={30} lookAt={1400} emo="worried" />
+  </AkHome></Camera><NameTag name="САЛЫҚШЫ" role="ханның адамы (жиынтық бейне)" at={6} dur={90} align="right" c="#C84A3A" /></>},
+  // 032 АНАСЫ: «Бізде бір ғана ат қалды»
+  {s: '032', r: () => <Camera z={[1.45, 1.5]} focus={[880, 600]}><AkHome t="day" horse>
+    <Ana x={880} y={Y} s={SC} yaw={30} lookAt={1300} emo="pleading" A={{sh: [[0, 40], [wf('032', 'ат қалды'), 70]], el: [[0, 100], [wf('032', 'ат қалды'), 10]], ab: 20, hand: 'open'}} />
+  </AkHome></Camera>},
+  // 033 САЛЫҚШЫ: «Атты әкет!»
+  {s: '033', r: () => <Camera z={[1.1, 1.15]} focus={[1200, 620]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1650} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'stern', A: {sh: 85, el: 5, hand: 'point'}}} />
+    <Guard14 x={1050} y={Y} s={SC} pose="walk" yaw={50} emo="stern" />
+    <Ana x={700} y={Y} s={SC} yaw={30} emo="scared" />
+  </AkHome></Camera>},
+  // 034 ірі план: Ақжолдың қолы қанжардың сабына
+  {s: '034', r: () => <Camera z={[2.0, 2.1]} focus={[860, 620]}><AkHome t="day" horse>
+    <Akzhol x={860} y={Y} s={SC} yaw={35} emo="rage" A={{sh: [[0, 10], [20, 25]], el: [[0, 20], [20, 100]], hand: 'grip'}} />
+  </AkHome></Camera>},
+  // 035 АҚЖОЛ: «Тиме! Ол — әкемнің аты!» — аттың алдына шығады
+  {s: '035', r: () => <Camera z={[1.3, 1.35]} focus={[1150, 600]}><AkHome t="day" horse>
+    <Guard14 x={1600} y={Y} s={SC} yaw={-35} lookAt={1150} emo="surprised" />
+    <Akzhol x={1150} y={Y} s={SC} yaw={-30} lookAt={1600} emo="rage" A={{sh: 70, el: 10, hand: 'open'}} B={{sh: 20, el: 90, hand: 'grip'}} />
+  </AkHome></Camera>},
+  // 036 САЛЫҚШЫ қамшысын көтереді
+  {s: '036', r: () => <Camera z={[1.35, 1.4]} focus={[1300, 500]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'rage', A: {sh: [[0, 60], [15, 165]], el: [[0, 20], [15, 20]], hand: 'grip'}, item: <g transform="rotate(180)"><Whip /></g>}} />
+    <Akzhol x={1000} y={Y} s={SC} yaw={30} lookAt={1500} emo="determined" />
+  </AkHome></Camera>},
+  // 037 «Тоқта!» — бәрі жалт қарайды
+  {s: '037', r: () => <Camera z={[1.05, 1.0]} focus={[960, 600]} shake={[2]} shakeAmp={6}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'surprised', yaw: 40, A: {sh: 150, el: 20, hand: 'grip'}, item: <g transform="rotate(180)"><Whip /></g>}} />
+    <Akzhol x={1000} y={Y} s={SC} yaw={-40} emo="surprised" />
+    <Ana x={700} y={Y} s={SC} yaw={-40} emo="surprised" />
+  </AkHome></Camera>},
+  // 038 Жәнібек пен Керей бір топ салт аттымен келеді
+  {s: '038', r: () => <><Camera z={[1.0, 1.06]} focus={[700, 640]}><Land t="day" id="s38" horizon={620}>
+    <Dust x={400} y={920} w={600} k={0.6} />
+    <Ride who={Guard14} x={180 + Math.min(F(), 70) * 2.5} y={900} s={0.65} walk={F() < 70 ? 1.5 : 0} name="kg1" />
+    <Ride who={Kerey} x={340 + Math.min(F(), 70) * 2.5} y={960} s={0.78} walk={F() < 70 ? 1.5 : 0} name="ker" horse={{coat: '#E0D8C8', mane: '#6A6458'}} p={{emo: 'calm'}} />
+    <Ride who={Zhanibek} x={620 + Math.min(F(), 70) * 2.5} y={1010} s={0.82} walk={F() < 70 ? 1.5 : 0} name="zh" horse={{coat: '#2A1E18'}} p={{emo: 'stern'}} />
+  </Land></Camera><NameTag name="ЖӘНІБЕК" role="сұлтан, Орыс ханның ұрпағы" at={wf('038', 'Жәнібек')} dur={110} align="right" y={700} c="#E8402A" /><NameTag name="КЕРЕЙ" role="сұлтан, Жәнібектің ағасы" at={wf('038', 'Керей')} dur={100} align="right" y={850} c="#5A8AE8" /></>},
+  // 039 ЖӘНІБЕК салықшының алдында
+  {s: '039', r: () => <Camera z={[1.35, 1.4]} focus={[1150, 560]}><AkHome t="day" horse>
+    <Zhanibek x={1000} y={Y} s={SC} yaw={30} lookAt={1450} emo="angry" A={{sh: [[0, 20], [20, 75]], el: [[0, 30], [20, 20]], hand: 'palmUp'}} />
+    <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'worried'}} />
+  </AkHome></Camera>},
+  // 040 САЛЫҚШЫ абдырайды
+  {s: '040', r: () => <Camera z={[1.7, 1.75]} focus={[1450, 470]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'flustered', pitch: 0.2, A: {sh: 20, el: 40, hand: 'relax'}}} />
+  </AkHome></Camera>},
+  // 041 КЕРЕЙ: «Бұл үйдің салығын біз төлейміз»
+  {s: '041', r: () => <Camera z={[1.3, 1.35]} focus={[700, 560]}><AkHome t="day" horse>
+    <Ride who={Kerey} x={700} y={1000} s={0.85} name="ker" horse={{coat: '#E0D8C8', mane: '#6A6458'}} p={{emo: 'calm', A: {sh: [[0, 40], [wf('041', 'төлейді'), 110]], el: [[0, 50], [wf('041', 'төлейді'), 20]], hand: 'open'}}} />
+    <Zhanibek x={1150} y={Y} s={SC} yaw={-30} lookAt={700} emo="calm" />
+  </AkHome></Camera>},
+  // 042 салықшылар кете барады
+  {s: '042', r: () => <Camera z={[1.0, 1.04]} focus={[960, 640]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1300 + F() * 3} y={980} s={0.8} walk={1.5} name="sq3" p={{emo: 'ashamed'}} />
+    <Zhanibek x={800} y={Y} s={SC} yaw={45} emo="stern" /><Akzhol x={560} y={Y} s={SC} yaw={45} emo="surprised" />
+  </AkHome></Camera>},
+  // 043 ЖӘНІБЕК Ақжолдың қолын төмен басады
+  {s: '043', r: () => <Camera z={[1.5, 1.55]} focus={[960, 600]}><AkHome t="day" horse>
+    <Akzhol x={800} y={Y} s={SC} yaw={30} lookAt={1120} emo="ashamed" A={{sh: 20, el: 90, hand: 'grip'}} />
+    <Zhanibek x={1120} y={Y} s={SC} yaw={-30} lookAt={800} emo="warm" A={{sh: 70, el: 30, hand: 'open'}} />
+  </AkHome></Camera>},
+  // 044 3–4-сабақ: Ақжол қанжарды қынабына салады
+  {s: '044', r: () => <Camera z={[1.2, 1.25]} focus={[960, 620]}><AkHome t="day" horse>
+    <Ana x={560} y={Y} s={SC} yaw={30} emo="moved" />
+    <Akzhol x={820} y={Y} s={SC} yaw={30} lookAt={1150} emo="calm" A={{sh: 10, el: 30, hand: 'relax'}} />
+    <Zhanibek x={1150} y={Y} s={SC} yaw={-30} lookAt={820} emo="warm" />
+    <Kerey x={1450} y={Y} s={SC} yaw={-30} lookAt={820} emo="warm" />
+  </AkHome></Camera>},
+  // 045 АҚЖОЛ иіліп сәлем береді
+  {s: '045', r: () => <Camera z={[1.5, 1.55]} focus={[1000, 580]}><AkHome t="day" horse>
+    <Akzhol x={820} y={Y} s={SC} yaw={30} lookAt={1300} emo="moved" pitch={0.25} A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} />
+    <Kerey x={1300} y={Y} s={SC} yaw={-30} lookAt={820} emo="warm" />
+  </AkHome></Camera>},
+  // 046 КЕРЕЙ: «Ел қамын ойлайтын азамат бол»
+  {s: '046', r: () => <Camera z={[1.6, 1.65]} focus={[1250, 560]}><AkHome t="day" horse>
+    <Akzhol x={820} y={Y} s={SC} yaw={30} lookAt={1300} emo="moved" />
+    <Kerey x={1300} y={Y} s={SC} yaw={-30} lookAt={820} emo="warm" A={{sh: 95, el: 10, hand: 'open'}} />
+  </AkHome></Camera>},
 ];
-export {Taxman, Zhigit};
+export {mixN};

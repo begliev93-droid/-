@@ -6,7 +6,7 @@ import {kf, kfLag, KF, fbm, noise, clamp, mix, useSpeech} from './motion';
 import {hash} from '../util';
 
 export type Hand2 = 'relax' | 'open' | 'fist' | 'point' | 'palmUp' | 'grip' | 'pinch' | 'chest';
-export type Coat2 = {kind: 'shapan' | 'shekpen' | 'ton' | 'shirt' | 'dress' | 'kamzol'; c: string; c2?: string; trim?: string; orn?: string; len?: number; stripes?: string[]; patch?: boolean; open?: boolean; sleeve?: 'long' | 'rolled'};
+export type Coat2 = {kind: 'shapan' | 'shekpen' | 'ton' | 'shirt' | 'dress' | 'kamzol'; c: string; c2?: string; trim?: string; orn?: string; len?: number; stripes?: string[]; patch?: boolean; mail?: boolean; open?: boolean; sleeve?: 'long' | 'rolled'};
 export type Look2 = {face: FaceLook; hat?: HatL; h?: number; head?: number; build?: 'slim' | 'normal' | 'stout' | 'fat' | 'broad';
   coat: Coat2; shirt: string; pants: string; boots: string; barefoot?: boolean; belt?: string; buckle?: string; sash?: string; rings?: string; purse?: string; knife?: boolean; child?: boolean; female?: boolean};
 export type Pose2 = 'stand' | 'walk' | 'run' | 'sitX' | 'sitThrone' | 'kneel' | 'crouch' | 'bow' | 'ride';
@@ -173,6 +173,7 @@ export const Person: React.FC<PersonP> = (p) => {
   return <g transform={`translate(${p.x + sx * 0.0},${p.y}) scale(${S * dir},${S})`}>
     <defs>
       <OrnBand id={`${uid}orn`} c={C.trim ?? coatC} orn={C.orn} />
+      {C.mail && <defs><pattern id={`${uid}ml`} width={9} height={8} patternUnits="userSpaceOnUse"><circle cx={4.5} cy={4} r={3.2} fill="none" stroke="#C8D0D8" strokeWidth={1.3} opacity={0.75} /><circle cx={0} cy={0} r={3.2} fill="none" stroke="#5A626C" strokeWidth={1.1} opacity={0.6} /></pattern></defs>}
       {C.stripes && <pattern id={`${uid}str`} width={C.stripes.length * 7} height={40} patternUnits="userSpaceOnUse">{C.stripes.map((c, i) => <rect key={i} x={i * 7} width={7} height={40} fill={c} />)}</pattern>}
       <linearGradient id={`${uid}sh`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.0} /><stop offset="0.55" stopColor="#000" stopOpacity={0.0} /><stop offset="1" stopColor="#000" stopOpacity={0.22} /></linearGradient>
       <linearGradient id={`${uid}hl`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF" stopOpacity={0.14} /><stop offset="0.5" stopColor="#FFF" stopOpacity={0} /></linearGradient>
@@ -188,6 +189,7 @@ export const Person: React.FC<PersonP> = (p) => {
           {coatOpen && C.c2 && <path d={`M ${fc} ${waY} L ${fc + 14} ${waY} L ${hemFront + hemSw + 4} ${hemY + 10} L ${hemFront + hemSw - 22} ${hemY + 10} Z`} fill={C.c2} />}
           {C.trim && <path d={`M ${hemBack - 20} ${hemY - 8} Q ${(hemBack + hemFront) / 2} ${hemY - 2} ${hemFront + 20} ${hemY - 8} L ${hemFront + 20} ${hemY + 12} L ${hemBack - 20} ${hemY + 12} Z`} fill={`url(#${uid}orn)`} />}
           {coatOpen && C.trim && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 18} ${hemY + 8}`} stroke={`url(#${uid}orn)`} strokeWidth={9} />}
+          {C.mail && <rect x={-200} y={waY} width={400} height={-waY + 20} fill={`url(#${uid}ml)`} />}
           {C.patch && <g><rect x={hemBack + 20} y={hemY - 60} width={20} height={18} fill={darken(coatC, 0.2)} stroke={lighten(coatC, 0.4)} strokeWidth={1.2} strokeDasharray="3 2" transform={`rotate(-7,${hemBack + 20},${hemY - 60})`} /></g>}
         </g>
         {coatOpen && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 20} ${hemY + 4}`} stroke={ink(coatC)} strokeWidth={lw * 0.8} />}
@@ -204,6 +206,7 @@ export const Person: React.FC<PersonP> = (p) => {
           {coatOpen && C.c2 && <path d={`M ${cx(20) + 6} ${shY - 4} L ${cx(22) + 14} ${shY + 40} L ${fc + 14} ${waY} L ${fc + 4} ${waY} L ${cx(22) + 2} ${shY + 34} Z`} fill={C.c2} />}
           {C.trim && coatOpen && <path d={`M ${cx(18) - 15} ${shY - 6} L ${cx(22) + 1} ${shY + 34} L ${fc} ${waY + 4}`} stroke={`url(#${uid}orn)`} strokeWidth={9} fill="none" />}
           {C.kind === 'ton' && <path d={`M ${cx(18) - 22} ${shY - 8} Q ${cx(20) - 6} ${shY + 40} ${fc - 2} ${waY + 4} L ${fc + 10} ${waY + 4} Q ${cx(22) + 10} ${shY + 30} ${cx(18) + 14} ${shY - 8} Z`} fill={C.c2 ?? '#E8DCC0'} stroke={ink(C.c2 ?? '#E8DCC0')} strokeWidth={lw * 0.7} />}
+          {C.mail && <rect x={-120} y={shY - 10} width={240} height={hipY - shY + 20} fill={`url(#${uid}ml)`} />}
           {C.patch && <rect x={chL + 14} y={chY} width={16} height={14} fill={darken(coatC, 0.15)} stroke={lighten(coatC, 0.4)} strokeWidth={1.2} strokeDasharray="3 2" />}
           {C.kind === 'shirt' && <path d={`M ${cx(22)} ${shY + 30} L ${cx(22)} ${waY}`} stroke={darken(Lk.shirt, 0.35)} strokeWidth={1.4} />}
         </g>

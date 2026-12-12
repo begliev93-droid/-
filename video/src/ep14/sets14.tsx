@@ -184,3 +184,35 @@ export const YurtFrame: React.FC<{x: number; y: number; s?: number; raise?: numb
     {Array.from({length: 13}).map((_, i) => { const bx = -280 + i * 46.6; return <path key={i} d={`M ${bx} -170 Q ${bx * 0.6} ${(sh - 170) / 2 - 20} ${bx * 0.12} ${sh}`} stroke="#C08A44" strokeWidth={6} fill="none" opacity={raise} />; })}
     <g transform={`translate(0,${sh})`}><ellipse rx={62} ry={16} fill="none" stroke="#8A5A24" strokeWidth={10} /><path d="M -60 0 L 60 0 M -40 -10 L 40 10 M -40 10 L 40 -10" stroke="#8A5A24" strokeWidth={6} /></g>
   </g>; };
+
+// ── Сығанақ қамалы (сырты): саз кірпіш дуал, мұнаралар, қақпа; burn — түтін
+export const Fortress: React.FC<{x?: number; y?: number; s?: number; gate?: number; burn?: number; night?: boolean}> = ({x = 960, y = 760, s = 1, gate = 0, burn = 0, night}) => { const f = useCurrentFrame(); const wall = night ? '#6A5A44' : '#C8A274', dk = darken(wall, 0.25);
+  const tower = (tx: number, h: number) => <g key={tx}><path d={`M ${tx - 60} 0 L ${tx - 50} ${-h} L ${tx + 50} ${-h} L ${tx + 60} 0 Z`} fill={wall} stroke={darken(wall, 0.5)} strokeWidth={3} />
+    {Array.from({length: 4}).map((_, i) => <rect key={i} x={tx - 52 + i * 28} y={-h - 22} width={18} height={24} fill={wall} stroke={darken(wall, 0.5)} strokeWidth={2} />)}
+    <rect x={tx - 8} y={-h + 50} width={16} height={34} rx={8} fill="#2A1A10" /><path d={`M ${tx - 50} ${-h + 10} L ${tx + 50} ${-h + 10}`} stroke={dk} strokeWidth={6} /></g>;
+  return <g transform={`translate(${x},${y}) scale(${s})`}>
+    <ellipse cx={0} cy={6} rx={720} ry={30} fill="rgba(0,0,0,0.2)" />
+    <path d="M -640 0 L -630 -200 L 630 -200 L 640 0 Z" fill={wall} stroke={darken(wall, 0.5)} strokeWidth={3} />
+    {Array.from({length: 30}).map((_, i) => <rect key={i} x={-630 + i * 42} y={-222} width={26} height={24} fill={wall} stroke={darken(wall, 0.5)} strokeWidth={2} />)}
+    {Array.from({length: 40}).map((_, i) => <path key={i} d={`M ${-620 + rnd(i) * 1240} ${-30 - rnd(i + 9) * 160} l 34 0`} stroke={dk} strokeWidth={3} opacity={0.5} />)}
+    {[-640, -320, 320, 640].map((tx) => tower(tx, 300))}
+    {/* қақпа */}
+    <path d="M -110 0 L -110 -200 Q 0 -300 110 -200 L 110 0 Z" fill={dk} stroke={darken(wall, 0.5)} strokeWidth={4} />
+    <path d="M -90 0 L -90 -190 Q 0 -270 90 -190 L 90 0 Z" fill="#1A0E08" />
+    <g transform={`translate(-90,0) scale(${1 - gate * 0.8},1)`}><path d="M 0 0 L 0 -190 Q 45 -230 90 -235 L 90 0 Z" fill="#6A4424" stroke="#2A1A0C" strokeWidth={3} />{[40, 100, 160].map((yy) => <path key={yy} d={`M 0 ${-yy} L 90 ${-yy}`} stroke="#2A1A0C" strokeWidth={5} />)}</g>
+    <g transform={`translate(90,0) scale(${-(1 - gate * 0.8)},1)`}><path d="M 0 0 L 0 -190 Q 45 -230 90 -235 L 90 0 Z" fill="#6A4424" stroke="#2A1A0C" strokeWidth={3} />{[40, 100, 160].map((yy) => <path key={yy} d={`M 0 ${-yy} L 90 ${-yy}`} stroke="#2A1A0C" strokeWidth={5} />)}</g>
+    {[-320, 320].map((tx, i) => <g key={i} transform={`translate(${tx},-330)`}><path d="M 0 0 L 0 -120" stroke="#3A2414" strokeWidth={5} /><path d={`M 0 -120 Q 50 ${-110 + Math.sin(f * 0.15 + i) * 8} 90 -100 L 86 -60 Q 46 ${-70 + Math.sin(f * 0.15 + i) * 8} 0 -70 Z`} fill="#123A2E" stroke="#0A1A14" strokeWidth={2} /></g>)}
+    {burn > 0 && [[-450, -220], [200, -230], [520, -320]].map(([bx, by], i) => <g key={i} opacity={burn}>{[0, 1, 2, 3].map((j) => { const tt = ((f * 0.006 + j / 4 + i * 0.3) % 1); return <ellipse key={j} cx={bx + Math.sin(tt * 4 + i) * 40 + tt * 80} cy={by - tt * 420} rx={50 + tt * 90} ry={36 + tt * 60} fill={night ? '#5A5A6A' : '#5A4A44'} opacity={(1 - tt) * 0.55} />; })}</g>)}
+  </g>; };
+
+// ── ойрат қолы алыстан: шаң-бұлт ішінде салт аттылардың сұлбасы, қызыл шашақ, ту
+export const Horde: React.FC<{y: number; k?: number; n?: number; spread?: number}> = ({y, k = 1, n = 40, spread = 1800}) => { const f = useCurrentFrame();
+  return <g>
+    {Array.from({length: 12}).map((_, i) => { const tt = ((f * 0.004 + i / 12) % 1); return <ellipse key={'d' + i} cx={60 + (i / 12) * spread + Math.sin(f * 0.02 + i) * 30} cy={y - 40 - tt * 120} rx={180 + tt * 120} ry={60 + tt * 50} fill="#6A5A4A" opacity={(0.6 - tt * 0.4) * k} />; })}
+    {Array.from({length: n}).map((_, i) => { const x = 60 + rnd(i) * spread, yy = y + rnd(i + 40) * 30, sc = 0.55 + rnd(i + 80) * 0.25; const b = Math.sin(f * 0.5 + i) * 2;
+      return <g key={i} transform={`translate(${x},${yy + b}) scale(${sc})`} opacity={0.85 * k}>
+        <path d="M -30 0 L -26 -24 Q -30 -40 -10 -42 L 22 -42 Q 34 -46 40 -60 L 48 -56 Q 46 -40 34 -30 L 30 0 L 24 0 L 22 -22 L -18 -22 L -22 0 Z" fill="#2A1E1A" />
+        <path d="M 0 -42 L -2 -66 Q 0 -78 8 -78 Q 14 -76 12 -64 L 10 -42 Z" fill="#2A1E1A" /><circle cx={6} cy={-84} r={6} fill="#2A1E1A" /><path d="M 6 -90 l -4 8 l 8 0 Z" fill="#C8201E" />
+        {i % 5 === 0 && <><path d="M 14 -60 L 20 -140" stroke="#2A1E1A" strokeWidth={3} /><path d="M 20 -140 L 44 -132 L 22 -122 Z" fill="#8A1E1E" /></>}
+      </g>; })}
+  </g>; };

@@ -47,8 +47,8 @@ export const L14: Record<string, Look2> = {
     hat: {kind: 'takiya', c: '#2E5A4A', trim: '#E2C070'},
     coat: {kind: 'shekpen', c: '#3A5A7A', trim: '#2A2A2A', len: 128}, shirt: '#E6DCC8', pants: '#3A3028', boots: '#2A1C12', belt: '#2A2420'},
   guard: {h: 1.03, build: 'broad', face: {skin: '#C98E64', shade: '#985E40', lip: '#A0584C', hair: '#1A120C', jaw: 1.15, eye: 'narrow', nose: 'straight', beard: 'mustache', browShape: 'bushy'},
-    hat: {kind: 'borik', c: '#1E2A22', fur: '#3A2E22', tall: 1.0},
-    coat: {kind: 'shekpen', c: '#2A3A2E', trim: '#6A5A2A', len: 120}, shirt: '#D8CEB8', pants: '#1E1A16', boots: '#1A120C', belt: '#3A2A1E', buckle: '#A0A6AE'},
+    hat: {kind: 'dulga', c: '#8E969E', trim: '#B88A3A', tall: 1.1},
+    coat: {kind: 'shekpen', c: '#5E6670', mail: true, trim: '#2A3A2E', len: 120}, shirt: '#D8CEB8', pants: '#1E1A16', boots: '#1A120C', belt: '#3A2A1E', buckle: '#A0A6AE'},
 };
 const mk = (k: string, voice?: string) => (p: CP & {v?: string}) => <Person name={k} voice={voice} {...p} look={L14[p.v ?? k]} />;
 export const Abulkhair = mk('abulkhair', 'ӘБІЛҚАЙЫР');

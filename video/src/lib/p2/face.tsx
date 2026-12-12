@@ -39,7 +39,7 @@ export const EMO: Record<string, Partial<Emo>> = {
 export const emoOf = (name: string | Partial<Emo>): Emo => ({...E0, ...(typeof name === 'string' ? EMO[name] ?? {} : name)});
 export const blendEmo = (a: Emo, b: Emo, t: number): Emo => { const o = {...a}; (Object.keys(a) as (keyof Emo)[]).forEach((k) => { o[k] = mix(a[k], b[k], t); }); return o; };
 
-export type HatKind = 'none' | 'borik' | 'tymaq' | 'kalpak' | 'takiya' | 'salde' | 'kimeshek' | 'jaulyq' | 'saukele';
+export type HatKind = 'none' | 'borik' | 'tymaq' | 'kalpak' | 'takiya' | 'salde' | 'kimeshek' | 'jaulyq' | 'saukele' | 'dulga' | 'oirat' | 'bandage';
 export type HatL = {kind: HatKind; c: string; c2?: string; fur?: string; trim?: string; tall?: number; uki?: boolean; jewel?: string; flaps?: 'up' | 'down'};
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -275,6 +275,25 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
           {Array.from({length: rows}).map((_, i) => { const y = mix(by + 0.05 * hu, top - 0.05 * hu, (i + 0.5) / rows); return <path key={i} d={`M ${bl * 1.3} ${y + 0.08 * hu} Q ${fx} ${y - 0.12 * hu + (i % 2) * 0.1 * hu} ${br * 1.3} ${y - 0.02 * hu}`} stroke={c2} strokeWidth={lw * 2.2} fill="none" opacity={0.7} />; })}
           <path d={`M ${bl * 1.3} ${by} L ${br * 1.3} ${by} L ${br * 1.3} ${top - 0.5 * hu} L ${mix(bl, br, 0.62)} ${top - 0.5 * hu} Z`} fill="#000" opacity={0.08} /></g>
         {hat.jewel && <g transform={`translate(${fx},${by - H * 0.42 * hu * w(0.5)})`}><path d={`M 0 ${-0.35 * hu} Q ${0.1 * hu} ${-0.6 * hu} ${0.02 * hu} ${-0.85 * hu}`} stroke="#F2EEE6" strokeWidth={lw * 2} fill="none" /><circle r={0.1 * hu} fill={hat.jewel} stroke="#E8C860" strokeWidth={lw * 1.4} /><circle r={0.035 * hu} cx={-0.03 * hu} cy={-0.03 * hu} fill="#FFFFFF" opacity={0.7} /></g>}</g>}; }
+    if (k === 'dulga') { // темір дулыға: сүйір төбе, жез жиек, желкеде шынжыр торы
+      const steel = c ?? '#9AA2AC'; const tip = fx * 0.35; const d = spline([[bl - ex * 0.5, by + 0.02 * hu], [bl * 0.95, top - 0.2 * hu * tall], [tip, top - 0.62 * hu * tall], [br * 0.95, top - 0.2 * hu * tall], [br + ex * 0.5, by + 0.02 * hu]]);
+      const mail = spline([[bl - ex * 0.6, by], [bl - ex * 0.9, by + 0.75 * hu], [-sT * 0.4 * hu, by + 1.05 * hu], [br + ex * 0.9, by + 0.75 * hu], [br + ex * 0.6, by]], true);
+      return {back: <g><path d={mail} fill="#7A828C" stroke="#3A4048" strokeWidth={lw} />{Array.from({length: 5}).map((_, i) => <path key={i} d={`M ${bl - ex * 0.8} ${by + (0.15 + i * 0.16) * hu} L ${br + ex * 0.8} ${by + (0.15 + i * 0.16) * hu}`} stroke="#A8B0BA" strokeWidth={lw * 0.9} strokeDasharray={`${lw * 1.2} ${lw * 1.2}`} />)}</g>,
+        front: <g transform={`translate(0,${-up})`}><path d={`${d} Z`} fill={steel} {...hst} stroke="#2E343C" />
+          <path d={`M ${tip} ${top - 0.6 * hu * tall} Q ${mix(bl, br, 0.3)} ${(top + by) / 2} ${bl + ex} ${by - 0.05 * hu}`} stroke="#E8EEF4" strokeWidth={lw * 2.5} fill="none" opacity={0.55} />
+          <path d={`M ${tip} ${top - 0.6 * hu * tall} l ${-0.03 * hu} ${-0.25 * hu} l ${0.06 * hu} 0 Z`} fill="#C8A040" stroke="#5A4010" strokeWidth={lw * 0.6} />
+          <path d={spline([[bl - ex * 0.6, by + 0.06 * hu], [bl - ex * 0.6, by - 0.1 * hu], [fx, by - 0.16 * hu], [br + ex * 0.6, by - 0.1 * hu], [br + ex * 0.6, by + 0.06 * hu], [fx, by]], true)} fill={hat.trim ?? '#B88A3A'} stroke="#4A3010" strokeWidth={lw * 0.8} />
+          {Math.abs(th) < 70 && <path d={`M ${fx - 0.03 * hu} ${by} L ${fx + 0.03 * hu} ${by} L ${fx + 0.02 * hu} ${by + 0.42 * hu} L ${fx - 0.02 * hu} ${by + 0.42 * hu} Z`} fill={steel} stroke="#2E343C" strokeWidth={lw * 0.7} />}</g>}; }
+    if (k === 'oirat') { // ойрат бөркі: дөңгелек төбе, қайырма жиек, қызыл шашақ
+      const crown = spline([[bl * 0.95, by - 0.1 * hu], [bl * 0.85, top - 0.15 * hu * tall], [fx * 0.4, top - 0.3 * hu * tall], [br * 0.85, top - 0.15 * hu * tall], [br * 0.95, by - 0.1 * hu]]);
+      const tx = fx * 0.4, ty = top - 0.3 * hu * tall;
+      return {back: null, front: <g transform={`translate(0,${-up})`}><path d={`${crown} Z`} fill={c} {...hst} />
+        {Array.from({length: 11}).map((_, i) => { const a = -60 + i * 12; return <path key={i} d={`M ${tx} ${ty} Q ${tx + Math.sin(rad(a)) * 0.25 * hu} ${ty + 0.05 * hu} ${tx + Math.sin(rad(a)) * 0.5 * hu} ${ty + 0.35 * hu}`} stroke="#C8201E" strokeWidth={lw * 1.6} fill="none" />; })}
+        <circle cx={tx} cy={ty - 0.04 * hu} r={0.07 * hu} fill="#C8A040" stroke="#5A4010" strokeWidth={lw * 0.6} />
+        <path d={spline([[bl - ex * 1.6, by - 0.32 * hu], [bl - ex, by + 0.06 * hu], [fx, by + 0.1 * hu], [br + ex, by + 0.06 * hu], [br + ex * 1.6, by - 0.32 * hu], [fx, by - 0.12 * hu]], true)} fill={hat.c2 ?? fur} stroke={darken(hat.c2 ?? fur, 0.6)} strokeWidth={lw} /></g>}; }
+    if (k === 'bandage') { // басы таңулы (ақ мата, қан дағы жоқ)
+      return {back: null, front: <g><path d={spline([[bl - ex * 0.3, by + 0.05 * hu], [bl * 0.9, top + 0.05 * hu], [fx * 0.3, top - 0.05 * hu], [br * 0.9, top + 0.05 * hu], [br + ex * 0.3, by + 0.05 * hu], [fx, by - 0.08 * hu]], true)} fill={c} stroke={darken(c, 0.5)} strokeWidth={lw} />
+        {[0.2, 0.45, 0.7].map((t, i) => <path key={i} d={`M ${bl} ${mix(by, top, t)} Q ${fx} ${mix(by, top, t) - 0.1 * hu} ${br} ${mix(by, top, t) + 0.04 * hu}`} stroke={darken(c, 0.25)} strokeWidth={lw * 0.8} fill="none" />)}</g>}; }
     if (k === 'kimeshek' || k === 'jaulyq') { const outer = spline([[bl - 0.2 * hu, 0.6 * hu], [bl - 0.25 * hu, by], [bl * 0.8, top - 0.15 * hu], [fx * 0.3, top - 0.25 * hu], [br * 0.8, top - 0.15 * hu], [br + 0.25 * hu, by], [br + 0.2 * hu, 0.6 * hu], [-sT * 0.3 * hu, (k === 'kimeshek' ? 1.9 : 1.5) * hu]], true);
       const faceHole = spline([P(-0.45, -80), P(-0.62, -40), P(-0.66, 0), P(-0.62, 40), P(-0.45, 80), P(0.3, 96), P(0.95, 60), P(1.08, 0), P(0.95, -60), P(0.3, -96)], true);
       return {back: <path d={outer} fill={c} stroke={darken(c, 0.6)} strokeWidth={lw} />, front: <g><path d={`${outer} ${faceHole}`} fill={c} fillRule="evenodd" stroke={darken(c, 0.6)} strokeWidth={lw} />
