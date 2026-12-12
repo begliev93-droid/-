@@ -8,6 +8,7 @@ import env from './env.json';
 import {shotsA} from './shotsA';
 import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
+import {Soundtrack14} from './Soundtrack14';
 import {Land} from '../ep13/sets';
 import {Camel2, Tu} from './props14';
 const shots: ShotDef[] = [...shotsA, ...shotsB, ...shotsC];
@@ -58,6 +59,7 @@ export const Ep14: React.FC<{lang: string}> = ({lang}) => (
     {CH.map(([id, t]) => <Sequence key={id} from={at(id, 0.2)} durationInFrames={75} name={'бөлім ' + t}><ChapterTag text={t} /></Sequence>)}
     {LESSONS.map(([id, w, text, y], i) => <Sequence key={i} from={i > 0 && LESSONS[i - 1][0] === id ? Math.max(wordAt(id, w), wordAt(id, LESSONS[i - 1][1]) + LDUR) : wordAt(id, w)} durationInFrames={LDUR} name={`сабақ ${i + 1}`}><Plate n={i + 1} text={text} dur={LDUR} y={y} /></Sequence>)}
     <Sequence from={TITLE_FROM} durationInFrames={TITLE_DUR} name="Заставка"><Title /></Sequence>
+    <Soundtrack14 />
     <Sequence from={at('082', 1.2)} durationInFrames={len('082', 1.2)} name="пікір 1"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Сен не істер едің?" dur={len('082', 1.2)} /></Sequence>
     <Sequence from={at('098', 3)} durationInFrames={len('098', 3)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Туған жеріңнен не алып кетер едің?" dur={len('098', 3)} /></Sequence>
     <Sequence from={at('099')} durationInFrames={len('099') + 9} name="жазылу"><CallOut text="ЖАЗЫЛ" sub="қоңырауды бас" bell dur={len('099') + 9} /></Sequence>
