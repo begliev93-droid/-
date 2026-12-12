@@ -21,7 +21,7 @@ const ChapterTag: React.FC<{text: string}> = ({text}) => { const f = useCurrentF
 // сабақтар: кадрдың жоғарғы бос жерінде, ≥ 8.6 с
 const LESSONS: [string, string, string, number][] = [
   ['024', 'Бірінші сабақ', 'Шын батыр — басқалар үшін өзін аямаған адам', 110], ['029', 'Екінші сабақ', 'Кінәліні өзгеден іздеген басшы екінші рет жеңіледі', 110],
-  ['044', 'Үшінші сабақ', 'Ашу — жаман кеңесші', 110], ['044', 'Төртінші сабақ', 'Әлсіздің жанында тұру — нағыз ерлік', 250],
+  ['044', 'Үшінші сабақ', 'Ашу — жаман кеңесші', 110], ['044', 'Төртінші сабақ', 'Әлсіздің жанында тұру — нағыз ерлік', 110],
   ['055', 'Бесінші сабақ', 'Шындықты айту — ерлік', 110], ['068', 'Алтыншы сабақ', 'Нағыз көсем таңдауды халықтың өзіне береді', 110],
   ['076', 'Жетінші сабақ', 'Досыңның таңдауын құрметте', 110], ['081', 'Сегізінші сабақ', 'Әр таңдаудың бағасы бар: еркіндік оңай келмейді', 110],
   ['091', 'Тоғызыншы сабақ', 'Туған жерді жүрегіңде алып жүресің', 110], ['095', 'Оныншы сабақ', 'Бірлік — ең үлкен күш', 110],
@@ -56,7 +56,7 @@ export const Ep14: React.FC<{lang: string}> = ({lang}) => (
   <>
     <Episode shots={shots} sentences={sentences} fps={FPS} total={TOTAL_FRAMES} audio="ep14/voice.mp3" chapters={{}} lang={lang} env={env as number[]} />
     {CH.map(([id, t]) => <Sequence key={id} from={at(id, 0.2)} durationInFrames={75} name={'бөлім ' + t}><ChapterTag text={t} /></Sequence>)}
-    {LESSONS.map(([id, w, text, y], i) => <Sequence key={i} from={wordAt(id, w)} durationInFrames={LDUR} name={`сабақ ${i + 1}`}><Plate n={i + 1} text={text} dur={LDUR} y={y} /></Sequence>)}
+    {LESSONS.map(([id, w, text, y], i) => <Sequence key={i} from={i > 0 && LESSONS[i - 1][0] === id ? Math.max(wordAt(id, w), wordAt(id, LESSONS[i - 1][1]) + LDUR) : wordAt(id, w)} durationInFrames={LDUR} name={`сабақ ${i + 1}`}><Plate n={i + 1} text={text} dur={LDUR} y={y} /></Sequence>)}
     <Sequence from={TITLE_FROM} durationInFrames={TITLE_DUR} name="Заставка"><Title /></Sequence>
     <Sequence from={at('082', 1.2)} durationInFrames={len('082', 1.2)} name="пікір 1"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Сен не істер едің?" dur={len('082', 1.2)} /></Sequence>
     <Sequence from={at('098', 3)} durationInFrames={len('098', 3)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Туған жеріңнен не алып кетер едің?" dur={len('098', 3)} /></Sequence>

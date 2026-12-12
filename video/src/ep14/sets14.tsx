@@ -208,11 +208,19 @@ export const Fortress: React.FC<{x?: number; y?: number; s?: number; gate?: numb
 // ── ойрат қолы алыстан: шаң-бұлт ішінде салт аттылардың сұлбасы, қызыл шашақ, ту
 export const Horde: React.FC<{y: number; k?: number; n?: number; spread?: number}> = ({y, k = 1, n = 40, spread = 1800}) => { const f = useCurrentFrame();
   return <g>
-    {Array.from({length: 12}).map((_, i) => { const tt = ((f * 0.004 + i / 12) % 1); return <ellipse key={'d' + i} cx={60 + (i / 12) * spread + Math.sin(f * 0.02 + i) * 30} cy={y - 40 - tt * 120} rx={180 + tt * 120} ry={60 + tt * 50} fill="#6A5A4A" opacity={(0.6 - tt * 0.4) * k} />; })}
+    <defs><filter id="hdust" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves={3} seed={7} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={70} result="d" /><feGaussianBlur in="d" stdDeviation={16} /></filter>
+      <linearGradient id="hdg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#B89878" stopOpacity={0.95} /><stop offset="0.6" stopColor="#C8AE90" stopOpacity={0.55} /><stop offset="1" stopColor="#D8C4AC" stopOpacity={0} /></linearGradient></defs>
+    {/* шаң: тұтас көтерілген бұлт, жоғары қарай сұйылады */}
+    <g filter="url(#hdust)" opacity={k}>
+      <path d={`M -100 ${y + 20} L -100 ${y - 140} ${Array.from({length: 14}).map((_, i) => { const x = -100 + (i + 0.5) * (spread + 300) / 14; const h = 150 + rnd(i + 7) * 130 + Math.sin(f * 0.03 + i) * 18; return `Q ${x} ${y - h - 70} ${x + (spread + 300) / 28} ${y - h}`; }).join(' ')} L ${spread + 200} ${y + 20} Z`} fill="url(#hdg)" />
+      {Array.from({length: 10}).map((_, i) => { const tt = ((f * 0.003 + i / 10) % 1); return <ellipse key={'d' + i} cx={rnd(i + 3) * spread + Math.sin(f * 0.02 + i) * 25} cy={y - 60 - tt * 160} rx={140 + tt * 160} ry={50 + tt * 40} fill="#C9B194" opacity={(0.5 - tt * 0.45)} />; })}
+    </g>
     {Array.from({length: n}).map((_, i) => { const x = 60 + rnd(i) * spread, yy = y + rnd(i + 40) * 30, sc = 0.55 + rnd(i + 80) * 0.25; const b = Math.sin(f * 0.5 + i) * 2;
       return <g key={i} transform={`translate(${x},${yy + b}) scale(${sc})`} opacity={0.85 * k}>
         <path d="M -30 0 L -26 -24 Q -30 -40 -10 -42 L 22 -42 Q 34 -46 40 -60 L 48 -56 Q 46 -40 34 -30 L 30 0 L 24 0 L 22 -22 L -18 -22 L -22 0 Z" fill="#2A1E1A" />
         <path d="M 0 -42 L -2 -66 Q 0 -78 8 -78 Q 14 -76 12 -64 L 10 -42 Z" fill="#2A1E1A" /><circle cx={6} cy={-84} r={6} fill="#2A1E1A" /><path d="M 6 -90 l -4 8 l 8 0 Z" fill="#C8201E" />
         {i % 5 === 0 && <><path d="M 14 -60 L 20 -140" stroke="#2A1E1A" strokeWidth={3} /><path d="M 20 -140 L 44 -132 L 22 -122 Z" fill="#8A1E1E" /></>}
       </g>; })}
+    {/* тұяқ астындағы шаң — салт аттылардың аяғын жабады */}
+    <g filter="url(#hdust)" opacity={0.8 * k}>{Array.from({length: 9}).map((_, i) => <ellipse key={'f' + i} cx={(i + 0.5) * spread / 9 + Math.sin(f * 0.04 + i) * 20} cy={y + 10} rx={spread / 9 * 0.8} ry={28} fill="#BFA486" />)}</g>
   </g>; };
