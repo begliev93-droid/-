@@ -93,4 +93,4 @@ const SFX: Fx[] = [
   {src: Q('q12_river'), from: at('096'), dur: span(at('096'), at('097')), vol: 0.15, loop: true, fadeOut: 20},
   {src: X('s12_sheep'), from: word('100', 'қойға'), dur: 90, vol: 0.35},
 ];
-export const Soundtrack14 = () => <ST music={MUSIC} sfx={SFX} env={env} fps={FPS} bed={0.24} duck={0.06} />;
+export const Soundtrack14 = () => <ST music={MUSIC} sfx={SFX} env={env} fps={FPS} bed={0.4} duck={0.09} />;
