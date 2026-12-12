@@ -8,6 +8,7 @@ import {Land, Yurt13} from '../ep13/sets';
 import {Horse, Sheep} from '../lib/ayaz/animals';
 import {rnd} from '../lib/util';
 import {Abulkhair, Kerey, Zhanibek, Akzhol, Ana, Azhe, Asan, EsenBuga, Zhigit, Guard14} from './cast14';
+import {Ride, Y as Y0} from './common14';
 import {Camel2, Dombra, Torsyq, StickBundle, AqKiiz, Tu, Campfire, Dust, Desert, EsenTent} from './props14';
 
 const Y = 1010, SC = 1.15;
@@ -15,6 +16,7 @@ const Blur: React.FC<{k?: number; children: React.ReactNode; id: string}> = ({k 
 const Light: React.FC<{c: string; o: number}> = ({c, o}) => <rect width={1920} height={1080} fill={c} opacity={o} style={{mixBlendMode: 'soft-light'}} />;
 
 const V: Record<number, () => React.ReactElement> = {
+  9: () => <Land t="day" id="l9" horizon={600}><Ride who={Abulkhair} x={600} y={1000} s={1} /><Ride who={Zhanibek} x={1400} y={1000} s={0.8} facing={-1} walk={1} /></Land>,
   // 1 — ЖАЛПЫ: Әбілқайыр тақта ашулы, сұлтандар алдында
   1: () => <><Camera z={[1.0, 1.0]} focus={[960, 560]}><Orda13 light={0.7}>
     <Guard14 x={230} y={840} s={0.9} yaw={30} emo="stern" A={{sh: 10, el: 20, hand: 'grip'}} />

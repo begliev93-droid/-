@@ -9,7 +9,7 @@ export type Hand2 = 'relax' | 'open' | 'fist' | 'point' | 'palmUp' | 'grip' | 'p
 export type Coat2 = {kind: 'shapan' | 'shekpen' | 'ton' | 'shirt' | 'dress' | 'kamzol'; c: string; c2?: string; trim?: string; orn?: string; len?: number; stripes?: string[]; patch?: boolean; open?: boolean; sleeve?: 'long' | 'rolled'};
 export type Look2 = {face: FaceLook; hat?: HatL; h?: number; head?: number; build?: 'slim' | 'normal' | 'stout' | 'fat' | 'broad';
   coat: Coat2; shirt: string; pants: string; boots: string; barefoot?: boolean; belt?: string; buckle?: string; sash?: string; rings?: string; purse?: string; knife?: boolean; child?: boolean; female?: boolean};
-export type Pose2 = 'stand' | 'walk' | 'run' | 'sitX' | 'sitThrone' | 'kneel' | 'crouch' | 'bow';
+export type Pose2 = 'stand' | 'walk' | 'run' | 'sitX' | 'sitThrone' | 'kneel' | 'crouch' | 'bow' | 'ride';
 export type Arm = {sh?: KF | number; el?: KF | number; ab?: KF | number; hand?: Hand2};
 export type PersonP = {look: Look2; x: number; y: number; s?: number; name?: string;
   yaw?: KF | number; head?: KF | number; pitch?: KF | number; roll?: KF | number; lookAt?: number;
@@ -76,6 +76,7 @@ export const Person: React.FC<PersonP> = (p) => {
   if (pose === 'kneel') { thN = 88; knN = 92; thF = -6; knF = 98; hipDrop = 98 * legK; tilt += 3; }
   if (pose === 'crouch') { thN = 95; knN = 130; thF = 70; knF = 125; hipDrop = 120 * legK; tilt += 18; }
   if (pose === 'sitThrone') { thN = 88; knN = 92; thF = 84; knF = 88; hipDrop = 92 * legK; }
+  if (pose === 'ride') { thN = 52; knN = 62; thF = 46; knF = 58; hipDrop = 60 * legK; }
   if (pose === 'sitX') { hipDrop = (thighL + shinL - 18) * 1.0; }
   if (pose === 'bow') { tilt += 12; }
   const hipY = ankleY - shinL - thighL + hipDrop + bob; const sx = sway * (pose === 'stand' ? 1 : 0.2);
@@ -114,7 +115,7 @@ export const Person: React.FC<PersonP> = (p) => {
   const fillOf = (c: string) => C.stripes && c === coatC ? `url(#${uid}str)` : c;
   // етек
   const len = C.len ?? {shapan: 120, shekpen: 150, ton: 165, shirt: 250, dress: 20, kamzol: 245}[C.kind];
-  let hemY = -len * legK; if (pose === 'sitThrone' || pose === 'kneel') hemY = Math.min(-6, hemY + hipDrop * 0.9); if (pose === 'sitX') hemY = -4; if (pose === 'crouch') hemY = hipY + 60;
+  let hemY = -len * legK; if (pose === 'sitThrone' || pose === 'kneel' || pose === 'ride') hemY = Math.min(-6, hemY + hipDrop * 0.9); if (pose === 'sitX') hemY = -4; if (pose === 'crouch') hemY = hipY + 60;
   const hemFront = Math.max(hiR + 14, Math.max(LN.k[0], LF.k[0]) + 22, pose === 'sitThrone' ? Math.max(LN.k[0], LF.k[0]) + 10 : -1e9), hemBack = Math.min(hiL - 12, Math.min(LN.k[0], LF.k[0]) - 22);
   const hemSw = Math.sin(ph) * (pose === 'walk' ? 5 : 1) + sx * 0.3;
   const skirt = C.kind === 'shirt' || C.kind === 'kamzol' ? '' : spline([[waL, waY], [hiL - 4, hipY], [hemBack + hemSw, hemY], [(hemBack + hemFront) / 2 + hemSw, hemY + 6], [hemFront + hemSw, hemY], [hiR + 6, hipY], [waR, waY]], true);
