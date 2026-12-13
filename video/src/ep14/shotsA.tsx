@@ -45,11 +45,19 @@ export const shotsA: ShotDef[] = [
     <Berik x={700} y={Y} s={SC} yaw={30} lookAt={430} emo="scared" A={{sh: [[0, 20], [6, 120]], el: [[0, 30], [6, 30]], hand: 'open'}} />
     <Akzhol x={360} y={Y - 30} s={SC * 0.95} yaw={30} emo="shock" pose="crouch" />
   </AkHome></Camera>},
+  // E01 АҚЖОЛ «Мм?.. Не болды?» — ұйқыдан жаңа оянып, басын көтереді
+  {s: 'E01', r: () => <Camera z={[1.9, 1.95]} focus={[420, 600]}><AkHome t="dawn" door={1}>
+    <Akzhol x={360} y={Y - 30} s={SC * 0.95} yaw={[[0, 15], [20, 35]]} pitch={[[0, 0.3], [18, 0]]} lookAt={700} emo={[[0, {lid: 0.7, jaw: 0.1}], [18, 'surprised']]} pose="crouch" />
+  </AkHome></Camera>},
   // 003 көкжиекте ойрат әскері
   {s: '003', r: () => <><Camera z={[1.0, 1.12]} focus={[960, 520]}><Land t="dawn" id="s3" horizon={600}>
     <Horde y={590} k={Math.min(1, F() / 40)} n={50} />
     <Berik x={500} y={Y} s={SC} yaw={-25} emo="stern" /><Akzhol x={300} y={Y} s={SC * 0.95} yaw={-20} emo="scared" />
   </Land></Camera><NameTag name="ОЙРАТТАР" role="шығыстағы көшпелі одақ" at={wf('003', 'ойрат')} dur={100} align="right" y={120} c="#E8402A" /></>},
+  // E02 АНАСЫ «Ойбай...» — есік алдында қолын кеудесіне басады
+  {s: 'E02', r: () => <Camera z={[1.9, 1.95]} focus={[820, 560]}><AkHome t="dawn" door={1}>
+    <Ana x={800} y={Y} s={SC} yaw={-30} pitch={-0.08} emo={[[0, 'worried'], [8, 'scared']]} A={{sh: [[0, 10], [10, 40]], el: [[0, 20], [10, 115]], ab: 20, hand: 'chest'}} lean={[[0, 0], [10, -4]]} />
+  </AkHome></Camera>},
   // 004 АНАСЫ Берікті жеңінен ұстап жалынады
   {s: '004', r: () => <Camera z={[1.4, 1.45]} focus={[860, 620]}><AkHome t="dawn">
     <Ana x={720} y={Y} s={SC} yaw={35} lookAt={1060} emo="pleading" A={{sh: 70, el: 30, hand: 'grip'}} B={{sh: 40, el: 110, hand: 'chest'}} />
@@ -87,6 +95,11 @@ export const shotsA: ShotDef[] = [
     <Akzhol x={620} y={Y} s={SC} yaw={45} emo="sad" A={{sh: 10, el: 30, hand: 'grip'}} />
     <Ana x={420} y={Y} s={SC} yaw={45} emo="cry" A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} />
   </AkHome></Camera>},
+  // E03 АҚЖОЛ «Әке...» — артынан қолын созып, үнсіз қалады
+  {s: 'E03', r: () => <Camera z={[1.9, 1.95]} focus={[680, 560]}><AkHome t="dawn">
+    <Dust x={1500} y={900} w={300} k={0.5} />
+    <Akzhol x={640} y={Y} s={SC} yaw={45} lookAt={1600} emo={[[0, 'sad'], [20, {bi: 1, sm: -0.6, lid: 0.6, tear: 0.5, gy: 0.1}]]} A={{sh: [[0, 10], [14, 55], [40, 30]], el: [[0, 30], [14, 20], [40, 40]], hand: 'open'}} lean={[[0, 0], [14, 5], [40, 1]]} />
+  </AkHome></Camera>},
   // 011 Сығанақ түбінде жеңіліс — алыстан, түтін (қансыз)
   {s: '011', r: () => <><Camera z={[1.0, 1.08]} focus={[960, 560]}><Land t="sunset" id="s11" horizon={640}>
     <Fortress x={760} y={700} s={0.5} burn={1} />
@@ -119,8 +132,14 @@ export const shotsA: ShotDef[] = [
     <Elshi x={1400} y={Y} s={SC} yaw={-35} lookAt={960} emo="proud" A={{sh: [[0, 20], [20, 85]], el: [[0, 30], [20, 10]], hand: 'point'}} />
     <Uazir x={560} y={Y} s={SC} yaw={30} lookAt={1400} emo="worried" />
   </Orda></Camera><NameTag name="ОЙРАТ ЕЛШІСІ" role="Үз-Темір тайшының сөзін жеткізуші" at={6} dur={100} align="right" c="#E8402A" /></>},
+  // E04 ЕЛШІ «Ха-ха-ха!» — басын шалқайтып, мазақтап күледі
+  {s: 'E04', r: () => <Camera z={[2.3, 2.35]} focus={[1400, 470]}><Orda ab={{emo: 'rage'}}>
+    <Elshi x={1400} y={Y} s={SC} yaw={-35} lookAt={960} emo="laugh" pitch={[[0, -0.05], [5, -0.25], [10, -0.12], [15, -0.27], [20, -0.12], [25, -0.25], [32, -0.05]]} lean={[[0, 0], [5, -5], [15, -6], [32, 0]]} A={{sh: 30, el: 100, ab: 25, hand: 'chest'}} />
+  </Orda></Camera>},
   // 017 Әбілқайырдың ірі планы — тісін қайрайды
   {s: '017', r: () => <><Camera z={[2.1, 2.2]} focus={[960, 470]}><Orda guards={false} ab={{emo: {knit: 1, press: 0.9, bi: -0.8, lid: 0.9, blush: 0.5, sneer: 0.3}, A: {sh: 30, el: 60, hand: 'fist'}}} /></Camera><NameTag name="ӘБІЛҚАЙЫР ХАН" role="Шибан әулеті, Дешті Қыпшақ билеушісі" at={6} dur={110} c="#D9AE4A" /></>},
+  // E05 ӘБІЛҚАЙЫР «Ммм...» — ызасын ішіне жұтады
+  {s: 'E05', r: () => <Camera z={[2.3, 2.35]} focus={[960, 460]}><Orda guards={false} ab={{emo: {knit: 1, press: 1, bi: -0.8, lid: 0.85, blush: 0.6, sneer: 0.4, gy: 0.25}, pitch: [[0, 0], [15, 0.12]], A: {sh: 30, el: 60, hand: 'fist'}}} /></Camera>},
   // 018 ӘБІЛҚАЙЫР: «Бұл масқараны ешкім ұмытпасын!»
   {s: '018', r: () => <Camera z={[1.8, 1.85]} focus={[960, 480]}><Orda light={0.4} ab={{emo: [[0, 'ashamed'], [wf('018', 'Бірақ'), 'rage']], pitch: -0.1, A: {sh: 30, el: 60, hand: 'fist'}}} /></Camera>},
   // 019 карта: ойраттар шығысқа қайтты
@@ -150,6 +169,14 @@ export const shotsA: ShotDef[] = [
     <Ana x={460} y={Y} s={SC} pose={F() > 40 ? 'kneel' : 'stand'} yaw={30} emo="cry" A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} />
     <Akzhol x={820} y={Y} s={SC} yaw={20} emo="cry" A={{sh: 20 + Math.sin(F() * 1.7) * 1.5, el: 25, hand: 'hold'}} item={<g transform={`rotate(${Math.sin(F() * 1.9) * 3})`}><Dagger sheath /></g>} />
   </AkHome></Camera><rect width={1920} height={1080} fill="#1A0A10" opacity={0.25} /></>},
+  // E06 АҚЖОЛ «Әке... әкетай...» — қанжарды кеудесіне басып жылайды
+  {s: 'E06', r: () => <Camera z={[2.0, 2.05]} focus={[830, 600]}><AkHome t="sunset">
+    <Akzhol x={820} y={Y} s={SC} yaw={20} emo="cry" pitch={[[0, -0.05], [6, 0.12], [12, 0], [18, 0.14], [24, 0.02], [30, 0.12], [36, 0], [42, 0.12], [48, 0.02], [54, 0.12]]} A={{sh: 35, el: 115, ab: 20, hand: 'hold'}} item={<Dagger sheath />} />
+  </AkHome></Camera>},
+  // E07 АНАСЫ «Ой, Берігім-ай...» — жерде отырып теңселе жылайды
+  {s: 'E07', r: () => <Camera z={[1.9, 1.95]} focus={[480, 650]}><AkHome t="sunset">
+    <Ana x={460} y={Y} s={SC} pose="kneel" yaw={30} emo="cry" lean={[[0, 0], [20, 6], [40, -2], [60, 6], [80, -2]]} pitch={[[0, 0.2], [20, -0.15], [45, 0.25], [70, -0.1]]} A={{sh: 40, el: 115, ab: 20, hand: 'chest'}} B={{sh: 30, el: 100, ab: 10, hand: 'chest'}} />
+  </AkHome></Camera>},
   // 024 1-сабақ: Ақжол жалғыз төбеде, кешкі шапақ
   {s: '024', r: () => <Camera z={[1.0, 1.06]} focus={[960, 600]}><Land t="sunset" id="s24" horizon={700} sun={[1300, 620]}>
     <path d="M 500 1080 Q 960 780 1420 1080 Z" fill="#5A4626" />
@@ -201,11 +228,19 @@ export const shotsA: ShotDef[] = [
   {s: '034', r: () => <Camera z={[2.0, 2.1]} focus={[860, 620]}><AkHome t="day" horse>
     <Akzhol x={860} y={Y} s={SC} yaw={35} emo="rage" A={{sh: [[0, 8], [20, 22], [40, 28]], el: [[0, 10], [20, 25], [40, 30]], hand: 'hold'}} item={<Dagger sheath />} />
   </AkHome></Camera>},
+  // E08 АҚЖОЛ «Һһ... һһ...» — ашудан ауыр дем алады
+  {s: 'E08', r: () => <Camera z={[2.3, 2.35]} focus={[880, 560]}><AkHome t="day" horse>
+    <Akzhol x={860} y={Y} s={SC} yaw={35} lookAt={1500} emo={{knit: 1, press: 0.6, jaw: 0.25, wide: 0.4, blush: 0.6, sneer: 0.3, bi: -0.6}} pitch={[[0, 0.05], [10, -0.06], [20, 0.06], [30, -0.06], [40, 0.06], [50, -0.06], [60, 0.06], [70, -0.06], [80, 0.06]]} A={{sh: 28, el: 30, hand: 'hold'}} item={<Dagger sheath />} />
+  </AkHome></Camera>},
   // 035 АҚЖОЛ: «Тиме! Ол — әкемнің аты!» — аттың алдына шығады
   {s: '035', r: () => <Camera z={[1.3, 1.35]} focus={[1150, 600]}><AkHome t="day" horse>
     <Guard14 x={1600} y={Y} s={SC} yaw={-35} lookAt={1150} emo="surprised" />
     <Akzhol x={1150} y={Y} s={SC} yaw={-30} lookAt={1600} emo="rage" A={{sh: 70, el: 10, hand: 'open'}} B={{sh: 18, el: 25, hand: 'hold'}} itemB={<Dagger sheath />} />
   </AkHome></Camera>},
+  // E09 САЛЫҚШЫ «Пфф!» — менсінбей мырс етеді
+  {s: 'E09', r: () => <Camera z={[1.9, 1.95]} focus={[1480, 600]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: [[0, 'stern'], [5, {sneer: 1, asym: 0.8, lid: 0.6, sm: 0.3, bi: -0.3}]], pitch: [[0, 0], [6, -0.12], [20, -0.05]], yaw: -60}} />
+  </AkHome></Camera>}, 
   // 036 САЛЫҚШЫ қамшысын көтереді
   {s: '036', r: () => <Camera z={[1.35, 1.4]} focus={[1300, 500]}><AkHome t="day" horse>
     <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'rage', A: {sh: [[0, 60], [15, 165]], el: [[0, 20], [15, 20]], hand: 'grip'}, item: <g transform="rotate(180)"><Whip /></g>}} />
@@ -216,6 +251,10 @@ export const shotsA: ShotDef[] = [
     <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: 'surprised', yaw: 40, A: {sh: 150, el: 20, hand: 'grip'}, item: <g transform="rotate(180)"><Whip /></g>}} />
     <Akzhol x={1000} y={Y} s={SC} yaw={-40} emo="surprised" A={{sh: 18, el: 22, hand: 'hold'}} item={<Dagger sheath />} />
     <Ana x={700} y={Y} s={SC} yaw={-40} emo="surprised" />
+  </AkHome></Camera>},
+  // E10 САЛЫҚШЫ «Ә...» — кім екенін танып, абдырайды
+  {s: 'E10', r: () => <Camera z={[1.7, 1.75]} focus={[1480, 600]}><AkHome t="day" horse>
+    <Ride who={Salyqshy} x={1500} y={980} s={0.8} facing={-1} name="sq3" p={{emo: [[0, 'surprised'], [20, 'flustered']], yaw: [[0, 40], [15, -50]], A: {sh: [[0, 150], [20, 60]], el: [[0, 20], [20, 40]], hand: 'grip'}, item: <g transform="rotate(180)"><Whip /></g>}} />
   </AkHome></Camera>},
   // 038 Жәнібек пен Керей бір топ салт аттымен келеді
   {s: '038', r: () => <><Camera z={[1.0, 1.06]} focus={[700, 640]}><Land t="day" id="s38" horizon={620}>
@@ -248,12 +287,21 @@ export const shotsA: ShotDef[] = [
     <Akzhol x={800} y={Y} s={SC} yaw={30} lookAt={1120} emo="ashamed" A={{sh: [[0, 25], [40, 12]], el: [[0, 30], [40, 12]], hand: 'hold'}} item={<Dagger sheath />} />
     <Zhanibek x={1120} y={Y} s={SC} yaw={-30} lookAt={800} emo="warm" A={{sh: 70, el: 30, hand: 'open'}} />
   </AkHome></Camera>},
+  // E11 ЖӘНІБЕК «Һм-һм» — жылы күліп басын изейді
+  {s: 'E11', r: () => <Camera z={[2.0, 2.05]} focus={[1120, 520]}><AkHome t="day" horse>
+    <Akzhol x={800} y={Y} s={SC} yaw={30} lookAt={1120} emo="ashamed" A={{sh: 12, el: 12, hand: 'hold'}} item={<Dagger sheath />} />
+    <Zhanibek x={1120} y={Y} s={SC} yaw={-30} lookAt={800} emo={{sm: 0.6, low: 0.3, lid: 0.25, bi: 0.2}} pitch={[[0, 0], [8, 0.15], [16, 0], [24, 0.15], [32, 0]]} A={{sh: 70, el: 30, hand: 'open'}} />
+  </AkHome></Camera>},
   // 044 3–4-сабақ: Ақжол қанжарды қынабына салады
   {s: '044', r: () => <Camera z={[1.2, 1.25]} focus={[960, 620]}><AkHome t="day" horse>
     <Ana x={560} y={Y} s={SC} yaw={30} emo="moved" />
     <Akzhol x={820} y={Y} s={SC} yaw={30} lookAt={1150} emo="calm" A={{sh: [[0, 22], [50, 20], [80, 8]], el: [[0, 28], [50, 28], [80, 10]], hand: 'hold'}} item={<Dagger sheath={F() > 50} />} />
     <Zhanibek x={1150} y={Y} s={SC} yaw={-30} lookAt={820} emo="warm" />
     <Kerey x={1450} y={Y} s={SC} yaw={-30} lookAt={820} emo="warm" />
+  </AkHome></Camera>},
+  // E12 АҚЖОЛ «Уһ...» — жеңілдеп дем шығарады
+  {s: 'E12', r: () => <Camera z={[2.0, 2.05]} focus={[840, 560]}><AkHome t="day" horse>
+    <Akzhol x={820} y={Y} s={SC} yaw={30} lookAt={1300} emo={[[0, 'worried'], [10, {sm: 0.3, lid: 0.55, bi: 0.4, jaw: 0.12}]]} pitch={[[0, -0.05], [12, 0.2], [30, 0.05]]} lean={[[0, 0], [12, 3]]} gest={false} A={{sh: [[0, 10], [14, 40]], el: [[0, 20], [14, 115]], ab: 20, hand: 'chest'}} />
   </AkHome></Camera>},
   // 045 АҚЖОЛ иіліп сәлем береді
   {s: '045', r: () => <Camera z={[1.5, 1.55]} focus={[1000, 580]}><AkHome t="day" horse>

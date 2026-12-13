@@ -11,7 +11,7 @@ import {Camel2, Dust, Tu} from './props14';
 import {HMap, SyrBank, YurtFrame, Qulpytas, Stamp, Fortress} from './sets14';
 import {Orda} from './shotsA';
 import {Kerey, Zhanibek, Akzhol, Ana, Azhe, Uazir, Zhigit, Salyqshy, Taxman, Ride, Qarulas, Y, SC} from './common14';
-import {Kosh, Folk, FolkKind, Cow} from './kosh14';
+import {Kosh, Folk, FolkKind} from './kosh14';
 
 // таңғы көш панорамасы
 const Caravan: React.FC<{sp?: number}> = ({sp = 1}) => <>{Array.from({length: 7}).map((_, i) => { const k = 0.15 + i * 0.03;
@@ -52,6 +52,8 @@ export const shotsC: ShotDef[] = [
   {s: '085', r: () => <Camera z={[1.4, 1.45]} focus={[780, 600]}><Orda ab={{emo: 'stern'}}>
     <Uazir x={640} y={Y} s={SC} yaw={30} lookAt={960} emo="scared" A={{sh: [[0, 20], [10, 80]], el: [[0, 30], [10, 10]], hand: 'point'}} lean={8} />
   </Orda></Camera>},
+  // E19 ӘБІЛҚАЙЫР «Хм... ха.» — ащы мырс
+  {s: 'E19', r: () => <Camera z={[2.1, 2.15]} focus={[960, 470]}><Orda guards={false} light={0.35} ab={{emo: [[0, 'stern'], [20, {sm: 0.35, asym: 0.9, lid: 0.6, bi: 0.3, sneer: 0.3}]], pitch: [[0, 0], [20, -0.08], [30, 0.1]], A: {sh: 30, el: 80, hand: 'relax'}}} /></Camera>},
   // 086 ӘБІЛҚАЙЫР: «Кетсін. Шөл оларды өзі жұтады» — шаршаған
   {s: '086', r: () => <Camera z={[1.9, 1.95]} focus={[960, 470]}><Orda guards={false} light={0.35} ab={{emo: [[0, 'angry'], [wf('086', 'Кетсін'), 'tired']], pitch: 0.12, A: {sh: 30, el: 80, hand: 'relax'}}} /></Camera>},
   // 087 карта: әлсіреген ұлыс
@@ -62,6 +64,8 @@ export const shotsC: ShotDef[] = [
   {s: '089', r: () => <Camera z={[1.8, 1.85]} focus={[880, 560]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={35} lookAt={1100} emo={[[0, 'cry'], [wf('089', 'ұятқа'), 'determined']]} A={{sh: 20, el: 100, hand: 'grip'}} /></Grave></Camera>},
   // 090 ірі план: бір уыс топырақ қалтаға, кеудеге
   {s: '090', r: () => <Camera z={[2.2, 2.3]} focus={[880, 640]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={30} emo="moved" A={{sh: [[0, 60], [50, 30]], el: [[0, 30], [50, 120]], ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Grave></Camera>},
+  // E20 АҚЖОЛ «Һм...» — топырақты кеудесіне қысып басын изейді
+  {s: 'E20', r: () => <Camera z={[2.2, 2.25]} focus={[880, 620]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={30} emo={{sm: 0.3, bi: 0.7, tear: 0.5, lid: 0.5}} pitch={[[0, 0], [12, 0.18], [30, 0.05]]} A={{sh: 30, el: 120, ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Grave></Camera>},
   // 091 9-сабақ: Ақжол орнынан тұрады
   {s: '091', r: () => <Camera z={[1.1, 1.04]} focus={[960, 620]}><Grave><Akzhol x={850} y={Y} s={SC} yaw={20} emo="determined" A={{sh: 30, el: 110, ab: 15, hand: 'chest'}} /></Grave></Camera>},
   // 092 таң шапағындағы ұлы көш; «қазақ — еркін адам»
@@ -86,6 +90,10 @@ export const shotsC: ShotDef[] = [
     <Folk i={301} kind="oldman" x={1720} y={Y + 30} s={SC} yaw={-40} lookAt={700} emo="moved" A={{sh: 20, el: 15, hand: 'grip'}} item={<path d="M 0 -20 L 0 150" stroke="#6A4A2A" strokeWidth={6} strokeLinecap="round" />} />
     <Zhanibek x={700} y={Y} s={SC} yaw={35} lookAt={1500} emo={[[0, 'determined'], [wf('094', 'Әлсізге'), 'warm']]} A={{sh: [[0, 30], [wf('094', 'Әлсізге'), 95]], el: [[0, 40], [wf('094', 'Әлсізге'), 20]], hand: 'palmUp'}} B={{sh: [[0, 15], [wf('094', 'жаяуға'), 35]], el: [[0, 25], [wf('094', 'жаяуға'), 15]], hand: 'open'}} />
   </Land></Camera>},
+  // E21 ЖӘНІБЕК «Алға!» — атқа мініп, көшті бастайды
+  {s: 'E21', r: () => <Camera z={[1.3, 1.35]} focus={[900, 560]}><Land t="dawn" id="e21" horizon={600}><Caravan sp={1} /><Kosh sp={1} seed={4} />
+    <Ride who={Zhanibek} x={850 + F() * 1.5} y={1000} s={0.9} walk={1} name="zh" horse={{coat: '#2A1E18'}} p={{emo: 'determined', A: {sh: [[0, 40], [6, 135]], el: [[0, 50], [6, 15]], hand: 'open'}}} />
+  </Land></Camera>},
   // 095 10-сабақ: адамдар бір-біріне қол ұшын береді
   {s: '095', r: () => { const f = F(); const m = f * 1.7; return <Camera z={[1.0, 1.05]} focus={[960, 620]}><Land t="dawn" id="s95" horizon={580}><Caravan />
     <Kosh sp={0.9} seed={3} x0={200} />
@@ -109,5 +117,9 @@ export const shotsC: ShotDef[] = [
     <Sheep x={1150} y={990} s={0.7} facing={-1} name="last" />
     <Salyqshy x={700} y={Y} s={SC} yaw={30} lookAt={1150} emo="surprised" A={{sh: 30, el: 100, hand: 'relax'}} />
     <Taxman x={480} y={Y} s={SC} yaw={30} lookAt={1150} emo="think" A={{sh: 40, el: 120, hand: 'open'}} />
+  </SyrBank></Camera>},
+  // E22 САЛЫҚШЫ «Ә?.. Мұнда ешкім жоқ па?» — жан-жағына қарайды
+  {s: 'E22', r: () => <Camera z={[1.8, 1.85]} focus={[720, 560]}><SyrBank t="day" id="s100" yurts={false}>
+    <Salyqshy x={700} y={Y} s={SC} yaw={[[0, 30], [15, -40], [35, 40], [50, 10]]} emo={[[0, 'surprised'], [30, 'flustered']]} A={{sh: [[0, 20], [20, 60]], el: [[0, 30], [20, 30]], hand: 'palmUp'}} B={{sh: [[0, 20], [20, 50]], el: [[0, 30], [20, 30]], hand: 'palmUp'}} />
   </SyrBank></Camera>},
 ];

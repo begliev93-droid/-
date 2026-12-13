@@ -62,6 +62,8 @@ export const shotsB: ShotDef[] = [
   {s: '052', r: () => <Camera z={[1.3, 1.35]} focus={[1250, 580]}><Court zh={{x: 1320, emo: 'determined', A: {sh: [[0, 20], [20, 70]], el: [[0, 30], [20, 30]], hand: 'palmUp'}}} uz={{emo: 'shock'}} ab={{emo: 'angry'}} /></Camera>},
   // 053 тым-тырыс тыныштық — жалпы план
   {s: '053', r: () => <Camera z={[1.0, 0.98]} focus={[960, 560]}><Court ab={{emo: 'shock'}} ke={{emo: 'worried'}} zh={{emo: 'determined'}} uz={{emo: 'scared'}} /></Camera>},
+  // E13 ӘБІЛҚАЙЫР «Һм!» — ашумен мырс етеді
+  {s: 'E13', r: () => <Camera z={[2.1, 2.15]} focus={[960, 470]}><Court ab={{emo: [[0, 'shock'], [6, {knit: 1, sneer: 0.8, press: 0.7, blush: 0.6, bi: -0.8}]], pitch: [[0, 0], [5, -0.12], [14, 0]]}} /></Camera>},
   // 054 ӘБІЛҚАЙЫР: «Шығыңдар…» — есікті көрсетеді
   {s: '054', r: () => <Camera z={[1.4, 1.45]} focus={[960, 520]}><Court ab={{emo: 'disgust', yaw: 20, A: {sh: 80, el: 10, ab: 30, hand: 'point'}}} /></Camera>},
   // 055 5-сабақ: сұлтандар шығып барады
@@ -88,6 +90,8 @@ export const shotsB: ShotDef[] = [
     : <><HMap zoom={[1150, 600, 1.35]} hi={['mog', 'chu', 'bet']} pins={['sygnak', 'chu', 'talas']} route={Math.min(1, (F() - 70) / 90)} /><NameTag name="ЕСЕН-БҰҒА ХАН" role="Моғолстан билеушісі" at={wf('061', 'Есен')} dur={110} align="right" c="#4AB88A" /></>},
   // 062 КЕРЕЙ: «Алда — сусыз Бетпақдала. Артта — ашулы хан»
   {s: '062', r: () => <><Camera z={[1.5, 1.55]} focus={[720, 680]}><FireNight ke={{emo: 'worried', A: {sh: 50, el: 30, ab: 20, hand: 'palmUp'}, B: {sh: 50, el: 30, hand: 'palmUp'}}} /></Camera><FireGlow /></>},
+  // E14 КЕРЕЙ «Ех...» — ауыр күрсінеді
+  {s: 'E14', r: () => <><Camera z={[2.0, 2.05]} focus={[640, 640]}><FireNight ke={{emo: [[0, 'worried'], [10, {bi: 0.9, lid: 0.7, sm: -0.3, gy: 0.4}]], pitch: [[0, 0], [20, 0.22]], A: {sh: 30, el: 60, ab: 20, hand: 'relax'}, B: {sh: 30, el: 60, hand: 'relax'}}} /></Camera><FireGlow /></>},
   // 063 ЖӘНІБЕК: «Қалсақ та қырыламыз, тек баяу әрі намыссыз»
   {s: '063', r: () => <><Camera z={[1.6, 1.65]} focus={[1230, 680]}><FireNight zh={{emo: 'determined', A: {sh: 40, el: 80, hand: 'fist'}}} /></Camera><FireGlow /></>},
   // 064 қараңғыдан домбыралы қарт шығады — Асан қайғы
@@ -110,6 +114,8 @@ export const shotsB: ShotDef[] = [
       {[-80, -50, -20, 110, 140].map((sx, i) => <ellipse key={i} cx={sx} cy={135 + (i % 2) * 8} rx={9} ry={6} fill="#FFFDF6" />)}
     </g></Thought>
     <KeyWord text="ЖЕРҰЙЫҚ" at={wf('065', 'Жерұйық')} dur={90} x={1450} y={500} size={70} stagger={0} /><Stamp kind="аңыз" /></>},
+  // E15 АСАН «Аһ...» — терең күрсініп, домбырасына қарайды
+  {s: 'E15', r: () => <><Camera z={[1.9, 1.95]} focus={[960, 600]}><FireNight asan={{emo: [[0, 'think'], [6, 'sad']], pitch: [[0, 0], [10, 0.2]]}} ke={{emo: 'think'}} zh={{emo: 'think'}} /></Camera><FireGlow /></>},
   // 066 АСАН: «Бірлігі бар ел шөлде де өседі»
   {s: '066', r: () => <><Camera z={[1.45, 1.5]} focus={[960, 600]}><FireNight asan={{emo: [[0, 'sad'], [wf('066', 'Бірақ'), 'warm']]}} ke={{emo: 'think'}} zh={{emo: 'think'}} /></Camera><FireGlow /><KeyWord text="БІРЛІГІ БАР ЕЛ ШӨЛДЕ ДЕ ӨСЕДІ" at={wf('066', 'бірлігі бар')} dur={120} y={160} size={58} stagger={0} /></>},
   // 067 КЕРЕЙ орнынан тұрады: «Халық өзі таңдасын»
@@ -129,12 +135,18 @@ export const shotsB: ShotDef[] = [
   {s: '071', r: () => <Camera z={[1.0, 1.05]} focus={[960, 640]}><Elders /></Camera>},
   // 072 АҚСАҚАЛ: «Ата-баба жерін тастап, қаңғып кетеміз бе?»
   {s: '072', r: () => <Camera z={[1.3, 1.35]} focus={[960, 640]}><Elders aq={{emo: 'angry', A: {sh: [[0, 30], [20, 70]], el: [[0, 40], [20, 30]], hand: 'palmUp'}}} /></Camera>},
+  // E16 АҚСАҚАЛ «Тц-тц-тц...» — басын шайқайды
+  {s: 'E16', r: () => <Camera z={[2.0, 2.05]} focus={[960, 700]}><Elders aq={{emo: {knit: 0.7, bi: 0.5, press: 0.6, sm: -0.4, lid: 0.4}, head: [[0, 0], [8, -22], [16, 18], [24, -20], [32, 16], [40, -10], [48, 0]], pitch: 0.12}} /></Camera>},
   // 073 СЕРІК: «Мен қаламын. Әкем науқас»
   {s: '073', r: () => <><Camera z={[1.3, 1.35]} focus={[1000, 600]}><WinterAul id="w73">
     <Aqsaqal2 x={1600} y={Y - 20} s={SC} pose="sitX" yaw={-30} emo="tired" />
     <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo="worried" />
     <Serik x={1200} y={Y} s={SC} yaw={-35} lookAt={780} emo="sad" A={{sh: 50, el: 20, ab: 30, hand: 'open'}} />
   </WinterAul></Camera><NameTag name="СЕРІК" role="Ақжолдың досы" at={6} dur={90} align="right" c="#5AB8E8" /></>},
+  // E17 АҚЖОЛ «Ех...» — досынан айрылатынын түсініп күрсінеді
+  {s: 'E17', r: () => <Camera z={[2.0, 2.05]} focus={[800, 560]}><WinterAul id="w74">
+    <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo={[[0, 'worried'], [8, {bi: 0.9, lid: 0.7, sm: -0.4, gy: 0.4}]]} pitch={[[0, 0], [15, 0.22]]} gest={false} A={{sh: 8, el: 15, hand: 'relax'}} B={{sh: 8, el: 15, hand: 'relax'}} />
+  </WinterAul></Camera>},
   // 074 АҚЖОЛ: «Біз бала күннен бірге өстік қой»
   {s: '074', r: () => <Camera z={[1.6, 1.65]} focus={[820, 560]}><WinterAul id="w74">
     <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo="sad" />
@@ -155,6 +167,8 @@ export const shotsB: ShotDef[] = [
   {s: '078', r: () => <Camera z={[1.45, 1.5]} focus={[1120, 640]}><HomeNight ak={{emo: 'pleading', A: {sh: 60, el: 40, hand: 'grip'}, item: <g transform="rotate(90)"><path d="M -6 0 L 6 0 L 4 30 L -4 30 Z" fill="#5A3A1E" /><path d="M -6 30 L 6 30 L 2 110 L 0 118 L -2 110 Z" fill="#C8D0D8" /></g>}} /></Camera>},
   // 079 анасы үнсіз, сосын басын изейді
   {s: '079', r: () => <Camera z={[1.85, 1.9]} focus={[740, 580]}><HomeNight an={{emo: [[0, 'sad'], [45, 'moved']], pitch: [[0, 0.25], [45, 0.25], [55, 0], [65, 0.25], [75, 0]]}} /></Camera>},
+  // E18 АНАСЫ «Аһ...» — көзіне жас алып, ұлына қарайды
+  {s: 'E18', r: () => <Camera z={[2.0, 2.05]} focus={[740, 600]}><HomeNight an={{emo: {bi: 0.8, sm: 0.25, tear: 0.6, lid: 0.5, blush: 0.3}, pitch: [[0, 0.2], [20, 0]], A: {sh: 40, el: 115, ab: 20, hand: 'chest'}}} /></Camera>},
   // 080 АНАСЫ: «Біз де көшеміз» — ұлының бетін сипайды
   {s: '080', r: () => <Camera z={[1.35, 1.4]} focus={[960, 640]}><HomeNight an={{emo: 'warm', A: {sh: 85, el: 30, hand: 'open'}}} ak={{emo: 'moved'}} /></Camera>},
   // 081 8-сабақ: шам сөнеді
