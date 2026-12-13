@@ -50,7 +50,7 @@ export const shotsB: ShotDef[] = [
   // 048 сұлтандар қамал қақпасынан кіреді
   {s: '048', r: () => <Camera z={[1.1, 1.15]} focus={[960, 620]}><Land t="day" id="s48" horizon={600}>
     <Fortress x={960} y={880} s={0.95} gate={1} />
-    <Kerey x={860} y={Y + 40} s={SC * 0.9} pose="walk" yaw={-70} emo="calm" /><Zhanibek x={1060} y={Y + 40} s={SC * 0.9} pose="walk" yaw={-70} emo="stern" phase={8} />
+    <Kerey x={1250 - F() * 1.7} y={Y + 40 - F() * 0.25} s={SC * 0.9} pose="walk" walkSp={0.11} yaw={-70} emo="calm" /><Zhanibek x={1480 - F() * 1.7} y={Y + 50 - F() * 0.25} s={SC * 0.92} pose="walk" walkSp={0.11} yaw={-70} emo="stern" phase={8} />
   </Land></Camera>},
   // 049 ӘБІЛҚАЙЫР: «Сендер менің жарлығымнан жоғарысыңдар ма?!»
   {s: '049', r: () => <Camera z={[1.0, 1.05]} focus={[960, 560]}><Court ab={{emo: 'rage', A: {sh: [[0, 30], [12, 85]], el: [[0, 40], [12, 5]], hand: 'point'}}} ke={{emo: 'calm'}} zh={{emo: 'stern'}} /></Camera>},

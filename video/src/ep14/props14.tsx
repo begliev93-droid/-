@@ -200,3 +200,25 @@ export const EsenTent: React.FC<{children?: React.ReactNode}> = ({children}) => 
     <Vignette id={id} k={1.0} />
     {f < 0 && null}
   </g>; };
+
+// ── қанжар: сабы жұдырықтан көлденең өтеді (hand:'hold' — саусақтар сабын орап тұрады). dir: жүзінің бағыты (1 — бас бармақ жағы)
+export const Dagger: React.FC<{dir?: 1 | -1; sheath?: boolean; s?: number; glint?: number}> = ({dir = 1, sheath = false, s = 1, glint = 0}) => {
+  const d = dir; const y = -13;
+  return <g transform={`scale(${s * d},${s})`}>
+    {/* сабы (ағаш, былғары орам) */}
+    <rect x={-24} y={y - 5} width={46} height={10} rx={4} fill="#5A3A22" stroke="#2A1A0E" strokeWidth={1.6} />
+    {[-16, -8, 0, 8, 16].map(x => <path key={x} d={`M ${x} ${y - 5} L ${x + 4} ${y + 5}`} stroke="#3A2414" strokeWidth={1.2} />)}
+    {/* басы (күміс) */}
+    <ellipse cx={-27} cy={y} rx={5} ry={7} fill="#C9C2B0" stroke="#4A4436" strokeWidth={1.4} />
+    {/* айқыш (алтын) */}
+    <rect x={22} y={y - 13} width={7} height={26} rx={3} fill="#D4A63A" stroke="#6A4E14" strokeWidth={1.4} />
+    {sheath ? <g>
+      <path d={`M 29 ${y - 7} L 118 ${y - 5} Q 128 ${y} 118 ${y + 5} L 29 ${y + 7} Z`} fill="#6B3A1E" stroke="#2A140A" strokeWidth={1.6} />
+      <rect x={40} y={y - 7} width={6} height={14} fill="#D4A63A" stroke="#6A4E14" strokeWidth={1} /><rect x={98} y={y - 6} width={6} height={12} fill="#D4A63A" stroke="#6A4E14" strokeWidth={1} />
+    </g> : <g>
+      <path d={`M 29 ${y - 6} L 112 ${y - 3} Q 126 ${y} 130 ${y + 1} Q 118 ${y + 5} 106 ${y + 6} L 29 ${y + 6} Z`} fill="#D8DDE2" stroke="#4A5058" strokeWidth={1.5} />
+      <path d={`M 31 ${y} L 110 ${y + 1}`} stroke="#9AA3AC" strokeWidth={1.6} />
+      <path d={`M 34 ${y - 4} L 100 ${y - 2}`} stroke="#FFFFFF" strokeWidth={1.4} opacity={0.6 + glint * 0.4} />
+      {glint > 0 && <g transform={`translate(${60 + glint * 50},${y - 3})`} opacity={glint}><path d="M -9 0 L 9 0 M 0 -9 L 0 9" stroke="#FFF" strokeWidth={2} /></g>}
+    </g>}
+  </g>; };

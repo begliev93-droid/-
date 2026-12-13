@@ -10,7 +10,8 @@ import {Land, Yurt13} from '../ep13/sets';
 import {Camel2, Dust, Tu} from './props14';
 import {HMap, SyrBank, YurtFrame, Qulpytas, Stamp, Fortress} from './sets14';
 import {Orda} from './shotsA';
-import {Kerey, Zhanibek, Akzhol, Ana, Azhe, Uazir, Zhigit, Salyqshy, Taxman, Ride, Y, SC} from './common14';
+import {Kerey, Zhanibek, Akzhol, Ana, Azhe, Uazir, Zhigit, Salyqshy, Taxman, Ride, Qarulas, Y, SC} from './common14';
+import {Kosh, Folk, FolkKind, Cow} from './kosh14';
 
 // таңғы көш панорамасы
 const Caravan: React.FC<{sp?: number}> = ({sp = 1}) => <>{Array.from({length: 7}).map((_, i) => { const k = 0.15 + i * 0.03;
@@ -23,6 +24,14 @@ const Grave: React.FC<{children?: React.ReactNode}> = ({children}) => <SyrBank t
   <Qulpytas x={1500} y={880} s={0.6} /><Qulpytas x={300} y={880} s={0.55} />
   {children}
 </SyrBank>;
+
+const Crowd: React.FC<{n?: number; x0: number; x1: number; y0: number; y1: number; s0: number; s1: number; yaw: number; lookAt?: number; seed?: number; cheer?: number}> = ({n = 14, x0, x1, y0, y1, s0, s1, yaw, lookAt, seed = 0, cheer = 99999}) => {
+  const ks: FolkKind[] = ['man', 'woman', 'oldman', 'boy', 'woman', 'man', 'girl', 'oldwoman', 'man', 'boy', 'woman', 'man', 'oldman', 'girl', 'man', 'woman'];
+  const E = Array.from({length: n}).map((_, i) => { const t = rnd(i * 3 + seed); const y = y0 + (y1 - y0) * t; return {i, y, x: x0 + (x1 - x0) * ((i + rnd(i + 9 + seed) * 0.8) / n), s: s0 + (s1 - s0) * t, kind: ks[(i + seed) % ks.length]}; }).sort((a, b) => a.y - b.y);
+  return <>{E.map(e => { const up = e.kind === 'man' && e.i % 2 === 0; const old = e.kind.startsWith('old');
+    return <Folk key={e.i} i={e.i + 200 + seed} kind={e.kind} x={e.x} y={e.y} s={e.s} yaw={yaw + rnd(e.i + 77) * 14 - 7} lookAt={lookAt} emo={[[0, old ? 'moved' : 'calm'], [cheer, up ? 'determined' : 'warm']]}
+      A={up ? {sh: [[0, 5], [cheer, 5], [cheer + 8, 150]], el: [[0, 15], [cheer + 8, 25]], hand: 'fist'} : old ? {sh: 20, el: 15, hand: 'grip'} : undefined}
+      item={old && !up ? <path d="M 0 -20 L 0 150" stroke="#6A4A2A" strokeWidth={6} strokeLinecap="round" /> : undefined} phase={e.i * 11} />; })}</>; };
 
 export const shotsC: ShotDef[] = [
   // 083 түн, көктем: киіз үйлер жығылады, түйелерге жүк артылады
@@ -56,39 +65,44 @@ export const shotsC: ShotDef[] = [
   // 091 9-сабақ: Ақжол орнынан тұрады
   {s: '091', r: () => <Camera z={[1.1, 1.04]} focus={[960, 620]}><Grave><Akzhol x={850} y={Y} s={SC} yaw={20} emo="determined" A={{sh: 30, el: 110, ab: 15, hand: 'chest'}} /></Grave></Camera>},
   // 092 таң шапағындағы ұлы көш; «қазақ — еркін адам»
-  {s: '092', r: () => <><Land t="dawn" id="s92" horizon={560} sun={[1700, 470]}><Caravan /><Dust x={300} y={620} w={700} k={0.8} /><Herd />
-    <Horse x={600} y={830} s={0.42} walk={1} coat="#7A4A2A" name="h92" />
-    <Camel2 x={760} y={1000} s={0.62} walk={1} load="yurt" />
-    <Akzhol x={1200} y={1030} s={0.9} pose="walk" yaw={55} emo="determined" />
-    <Ana x={1420} y={1030} s={0.88} pose="walk" yaw={55} emo="calm" phase={10} />
-  </Land><KeyWord text="ҚАЗАҚ — ЕРКІН АДАМ" at={wf('092', 'еркін')} dur={150} y={190} size={84} stagger={0} /><Stamp kind="дерек" src="«Тарих-и Рашиди»" y={300} /></>},
+  {s: '092', r: () => { const f = F(); return <><Land t="dawn" id="s92" horizon={560} sun={[1700, 470]}><Caravan /><Dust x={300} y={620} w={700} k={0.6} />
+    <Kosh sp={1} near seed={0} />
+    <Akzhol x={760 + f * 1.9} y={1040} s={0.92} pose="walk" walkSp={0.12} yaw={55} emo="determined" head={[[0, 0], [150, -25], [220, 0]]} />
+    <Ana x={560 + f * 1.9} y={1050} s={0.9} pose="walk" walkSp={0.12} yaw={55} emo="calm" phase={10} />
+  </Land><KeyWord text="ҚАЗАҚ — ЕРКІН АДАМ" at={wf('092', 'еркін')} dur={150} y={190} size={84} stagger={0} /><Stamp kind="дерек" src="«Тарих-и Рашиди»" y={300} /></>; }},
   // 093 КЕРЕЙ атта, төбеде, қолын көтереді (төменнен)
-  {s: '093', r: () => <><Camera z={[1.15, 1.2]} focus={[960, 500]}><Land t="dawn" id="s93" horizon={760} sun={[1500, 700]}>
-    <path d="M 300 1080 Q 960 720 1620 1080 Z" fill="#6A6A3A" />
-    <Tu x={700} y={940} h={600} c="#2E6AB0" s={0.9} />
-    <Ride who={Kerey} x={1000} y={930} s={0.95} name="ker" horse={{coat: '#E0D8C8', mane: '#6A6458'}} p={{emo: 'determined', A: {sh: 160, el: 20, hand: 'open'}}} />
+  {s: '093', r: () => <><Camera z={[1.1, 1.15]} focus={[1000, 600]}><Land t="dawn" id="s93" horizon={640} sun={[1700, 600]}>
+    <path d="M 1050 1080 Q 1420 700 1920 760 L 1920 1080 Z" fill="#6A6A3A" />
+    <Tu x={1700} y={800} h={560} c="#2E6AB0" s={0.85} />
+    <Ride who={Kerey} x={1450} y={800} s={0.85} facing={-1} name="ker" horse={{coat: '#E0D8C8', mane: '#6A6458'}} p={{emo: 'determined', yaw: -55, A: {sh: [[0, 40], [wf('093', 'бүгіннен'), 150]], el: [[0, 40], [wf('093', 'бүгіннен'), 25]], hand: 'open'}}} />
+    <Crowd n={16} x0={80} x1={1050} y0={760} y1={1060} s0={0.55} s1={1.0} yaw={45} lookAt={1450} cheer={wf('093', 'иесіміз')} />
   </Land></Camera><KeyWord text="ӨЗ ТАҒДЫРЫМЫЗДЫҢ ИЕСІМІЗ" at={wf('093', 'бүгіннен')} dur={110} y={170} size={60} stagger={0} /></>},
   // 094 ЖӘНІБЕК қарт әжені атына мінгізеді
-  {s: '094', r: () => <Camera z={[1.25, 1.3]} focus={[960, 600]}><Land t="dawn" id="s94" horizon={600}><Caravan sp={0} />
+  {s: '094', r: () => <Camera z={[1.15, 1.2]} focus={[1000, 620]}><Land t="dawn" id="s94" horizon={600}><Caravan sp={0} />
+    <Crowd n={7} x0={1350} x1={1850} y0={820} y1={960} s0={0.7} s1={0.95} yaw={-45} lookAt={700} seed={5} />
     <Horse x={1150} y={1000} s={0.65} facing={-1} coat="#2A1E18" name="zhh" saddle="kz" />
     <Azhe x={1150} y={1000 - 300 * 0.65 + 150 * 0.65 * 1.12} s={0.65 * 1.12} pose="ride" yaw={-60} emo="moved" shadow={false} />
-    <Zhanibek x={800} y={Y} s={SC} yaw={30} lookAt={1150} emo="warm" A={{sh: 100, el: 30, hand: 'open'}} />
+    <Qarulas x={1500} y={Y + 20} s={SC} yaw={-40} lookAt={700} emo="moved" />
+    <Folk i={301} kind="oldman" x={1720} y={Y + 30} s={SC} yaw={-40} lookAt={700} emo="moved" A={{sh: 20, el: 15, hand: 'grip'}} item={<path d="M 0 -20 L 0 150" stroke="#6A4A2A" strokeWidth={6} strokeLinecap="round" />} />
+    <Zhanibek x={700} y={Y} s={SC} yaw={35} lookAt={1500} emo={[[0, 'determined'], [wf('094', 'Әлсізге'), 'warm']]} A={{sh: [[0, 30], [wf('094', 'Әлсізге'), 95]], el: [[0, 40], [wf('094', 'Әлсізге'), 20]], hand: 'palmUp'}} B={{sh: [[0, 15], [wf('094', 'жаяуға'), 35]], el: [[0, 25], [wf('094', 'жаяуға'), 15]], hand: 'open'}} />
   </Land></Camera>},
   // 095 10-сабақ: адамдар бір-біріне қол ұшын береді
-  {s: '095', r: () => <Camera z={[1.0, 1.05]} focus={[960, 620]}><Land t="dawn" id="s95" horizon={580}><Caravan />
-    <Akzhol x={520} y={Y} s={SC} pose="walk" yaw={55} emo="warm" A={{sh: 60, el: 20, hand: 'grip'}} />
-    <Azhe x={700} y={Y} s={SC} pose="walk" yaw={55} walkSp={0.1} emo="moved" phase={4} />
-    <Zhigit n={2} x={1100} y={Y} s={SC} pose="walk" yaw={55} emo="determined" A={{sh: 45, el: 40, hand: 'open'}} lookAt={700} />
-    <Zhigit n={3} x={1380} y={Y} s={SC} pose="walk" yaw={55} emo="warm" phase={9} />
-  </Land></Camera>},
+  {s: '095', r: () => { const f = F(); const m = f * 1.7; return <Camera z={[1.0, 1.05]} focus={[960, 620]}><Land t="dawn" id="s95" horizon={580}><Caravan />
+    <Kosh sp={0.9} seed={3} x0={200} />
+    <Akzhol x={420 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={55} emo="warm" A={{sh: 60, el: 20, hand: 'grip'}} />
+    <Azhe x={600 + m} y={Y} s={SC} pose="walk" yaw={55} walkSp={0.1} emo="moved" phase={4} A={{sh: 20, el: 15, hand: 'grip'}} item={<path d="M 0 -20 L 0 150" stroke="#6A4A2A" strokeWidth={6} strokeLinecap="round" />} />
+    <Folk i={310} kind="girl" x={830 + m} y={Y + 15} s={SC} pose="walk" yaw={55} walkSp={0.12} emo="warm" phase={2} />
+    <Zhigit n={2} x={1050 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={50} emo="determined" A={{sh: 45, el: 40, hand: 'open'}} lookAt={830 + m} />
+    <Zhigit n={3} x={1330 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={55} emo="warm" phase={9} />
+  </Land></Camera>; }},
   // 096 Ақжол артына қарайды: Сырдария таң шапағында
   {s: '096', r: () => <Camera z={[1.4, 1.5]} focus={[1100, 600]}><SyrBank t="dawn" id="s96"><Akzhol x={1250} y={Y} s={SC} yaw={-20} emo="moved" A={{sh: 20, el: 110, ab: 15, hand: 'chest'}} /></SyrBank></Camera>},
   // 097 көш көкжиекке жылжиды; камера кері шегінеді
-  {s: '097', r: () => <Camera z={[1.25, 1.0]} focus={[1100, 600]}><Land t="dawn" id="s97" horizon={600} sun={[1700, 520]}><Caravan sp={1.5} /><Dust x={400} y={640} w={900} k={0.7} /><Herd /></Land></Camera>},
+  {s: '097', r: () => <Camera z={[1.25, 1.0]} focus={[1100, 600]}><Land t="dawn" id="s97" horizon={600} sun={[1700, 520]}><Caravan sp={1.5} /><Dust x={400} y={640} w={900} k={0.5} /><Kosh sp={1.2} near seed={6} /></Land></Camera>},
   // 098 Ақжол топырақ қалтасын ұстап тұр — ПІКІРГЕ ЖАЗ
   {s: '098', r: () => <Camera z={[1.5, 1.55]} focus={[960, 560]}><Land t="dawn" id="s98" horizon={620}><Caravan sp={0.5} /><Akzhol x={960} y={Y} s={SC} yaw={10} emo="warm" A={{sh: 40, el: 120, ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Land></Camera>},
   // 099 ЖАЗЫЛ — көш панорамасы
-  {s: '099', r: () => <Land t="day" id="s99" horizon={560}><Caravan /><Dust x={300} y={620} w={700} k={0.6} /><Herd /></Land>},
+  {s: '099', r: () => <Land t="day" id="s99" horizon={560}><Caravan /><Dust x={300} y={620} w={700} k={0.5} /><Kosh sp={1} seed={9} /></Land>},
   // 100 бос ауыл: салықшылар жалғыз қойға қарап тұр
   {s: '100', r: () => <Camera z={[1.0, 1.06]} focus={[960, 640]}><SyrBank t="day" id="s100" yurts={false}>
     {[[400, 860], [900, 800], [1450, 850], [1700, 780]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={160 * (y / 900)} ry={30 * (y / 900)} fill="none" stroke="#7A6A3A" strokeWidth={6} opacity={0.6} />)}

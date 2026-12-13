@@ -5,7 +5,7 @@ import {Face, FaceLook, HatL, Emo, emoOf, blendEmo, darken, lighten, spline} fro
 import {kf, kfLag, KF, fbm, noise, clamp, mix, useSpeech} from './motion';
 import {hash} from '../util';
 
-export type Hand2 = 'relax' | 'open' | 'fist' | 'point' | 'palmUp' | 'grip' | 'pinch' | 'chest';
+export type Hand2 = 'relax' | 'open' | 'fist' | 'point' | 'palmUp' | 'grip' | 'pinch' | 'chest' | 'hold';
 export type Coat2 = {kind: 'shapan' | 'shekpen' | 'ton' | 'shirt' | 'dress' | 'kamzol'; c: string; c2?: string; trim?: string; orn?: string; len?: number; stripes?: string[]; patch?: boolean; mail?: boolean; open?: boolean; sleeve?: 'long' | 'rolled'};
 export type Look2 = {face: FaceLook; hat?: HatL; h?: number; head?: number; build?: 'slim' | 'normal' | 'stout' | 'fat' | 'broad';
   coat: Coat2; shirt: string; pants: string; boots: string; barefoot?: boolean; belt?: string; buckle?: string; sash?: string; rings?: string; purse?: string; knife?: boolean; child?: boolean; female?: boolean};
@@ -34,6 +34,7 @@ export const Hand: React.FC<{p: Pt; a: number; kind: Hand2; skin: string; shade:
   switch (kind) {
     case 'open': case 'palmUp': b = <g>{fing(-0.24, 0.75, -0.3, 1.25)}{fing(-0.08, 0.82, -0.1, 1.42)}{fing(0.08, 0.82, 0.1, 1.4)}{fing(0.22, 0.75, 0.3, 1.22)}{palm}{fing(0.28, 0.25, 0.62, 0.72, 0.22)}
       <path d={`M ${X(-0.12)} ${Y(0.35)} Q ${X(0.02)} ${Y(0.6)} ${X(0.2)} ${Y(0.42)}`} stroke={shade} strokeWidth={1.3 * s} fill="none" opacity={0.8} /></g>; break;
+    case 'hold': b = <path d={`M ${X(-0.32)} ${Y(0)} C ${X(-0.4)} ${Y(0.4)} ${X(-0.36)} ${Y(0.78)} ${X(-0.05)} ${Y(0.8)} C ${X(0.3)} ${Y(0.82)} ${X(0.4)} ${Y(0.55)} ${X(0.34)} ${Y(0.2)} L ${X(0.28)} ${Y(0)} Z`} {...st} />; break;
     case 'fist': case 'grip': b = <g><path d={`M ${X(-0.32)} ${Y(0)} C ${X(-0.4)} ${Y(0.4)} ${X(-0.36)} ${Y(0.78)} ${X(-0.05)} ${Y(0.8)} C ${X(0.3)} ${Y(0.82)} ${X(0.4)} ${Y(0.55)} ${X(0.34)} ${Y(0.2)} L ${X(0.28)} ${Y(0)} Z`} {...st} />
       {[0.38, 0.52, 0.66].map((y, i) => <path key={i} d={`M ${X(0.02)} ${Y(y)} L ${X(0.32)} ${Y(y + 0.02)}`} stroke={shade} strokeWidth={1.3 * s} />)}
       <path d={`M ${X(0.3)} ${Y(0.18)} Q ${X(0.05)} ${Y(0.3)} ${X(0.02)} ${Y(0.5)}`} stroke={ink} strokeWidth={1.6 * s} fill="none" /></g>; break;
@@ -46,6 +47,16 @@ export const Hand: React.FC<{p: Pt; a: number; kind: Hand2; skin: string; shade:
   }
   return <g transform={`translate(${p[0]},${p[1]}) rotate(${-a})`}>{b}{ring && <rect x={X(-0.15) - 2.5 * s} y={Y(0.82)} width={5 * s} height={4 * s} rx={1.5 * s} fill={ring} stroke={darken(ring.startsWith('#') ? ring : '#C9A24A', 0.5)} strokeWidth={0.8 * s} />}</g>;
 };
+
+// ── «hold»: заттың сабын орап тұрған 4 саусақ + бас бармақ (затты салған соң үстінен салынады)
+export const HoldFingers: React.FC<{p: Pt; a: number; skin: string; shade: string; s?: number}> = ({p, a, skin, shade, s = 1}) => {
+  const u = 26 * s; const ink = darken(skin, 0.7); const st = {fill: skin, stroke: ink, strokeWidth: 1.6 * s, strokeLinejoin: 'round' as const};
+  const X = (x: number) => x * u, Y = (y: number) => y * u;
+  return <g transform={`translate(${p[0]},${p[1]}) rotate(${-a})`}>
+    {[-0.25, -0.085, 0.08, 0.235].map((x, i) => <g key={i}><path d={segP([X(x), Y(0.28 + Math.abs(x) * 0.15)], [X(x * 1.05), Y(0.74 - Math.abs(x) * 0.12)], 0.19 * u, 0.17 * u)} {...st} />
+      <path d={`M ${X(x - 0.07)} ${Y(0.6)} Q ${X(x)} ${Y(0.66)} ${X(x + 0.07)} ${Y(0.6)}`} stroke={shade} strokeWidth={1 * s} fill="none" opacity={0.8} /></g>)}
+    <path d={segP([X(0.33), Y(0.12)], [X(0.06), Y(0.42)], 0.22 * u, 0.18 * u)} {...st} />
+  </g>; };
 
 // ── ою өрнегі бар жиек (заманауи стиль: өрнек ұсақ, түсі ашық)
 const OrnBand: React.FC<{id: string; c: string; orn?: string}> = ({id, c, orn}) => <pattern id={id} width={16} height={16} patternUnits="userSpaceOnUse">
@@ -140,6 +151,7 @@ export const Person: React.FC<PersonP> = (p) => {
       {C.trim && C.kind !== 'shirt' && <path d={segP(A.w, [mix(A.w[0], A.e[0], 0.1), mix(A.w[1], A.e[1], 0.1)], 30, 30)} fill={`url(#${uid}orn)`} stroke={ink(C.trim)} strokeWidth={lw * 0.7} />}
       <Hand p={A.w} a={A.fa} kind={A.hand} skin={skin} shade={shade} s={kid ? 0.75 : 1} flip={false} ring={!back && Lk.rings ? Lk.rings : undefined} />
       {item && <g transform={`translate(${A.w[0]},${A.w[1]}) rotate(${-A.fa}) translate(0,26)`}>{item}</g>}
+      {item && A.hand === 'hold' && <HoldFingers p={A.w} a={A.fa} skin={skin} shade={shade} s={kid ? 0.75 : 1} />}
     </g>; };
   const legEl = (L: ReturnType<typeof legP>, back: boolean, key: string) => { const bootTop: Pt = [mix(L.k[0], L.an[0], 0.12), mix(L.k[1], L.an[1], 0.12)];
     const footLen = 34 * (kid ? 0.7 : 1); const fx = footLen * (0.3 + 0.7 * sB);
