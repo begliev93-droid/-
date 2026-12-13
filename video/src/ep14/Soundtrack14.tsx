@@ -36,7 +36,7 @@ const SFX: Fx[] = [
   {src: Q('q3_dabyl'), from: word('003', 'ойрат'), dur: 126, vol: 0.5},
   {src: X('s11_wind'), from: at('004'), dur: span(at('004'), at('010')), vol: 0.12, loop: true, fadeOut: 20},
   {src: Q('q13_mail'), from: at('005', 0.2), dur: 42, vol: 0.3},
-  {src: Q('q6_unsheathe'), from: word('006', 'қанжарын'), dur: 27, vol: 0.5},
+  {src: Q('q7_sheath'), from: word('006', 'шешіп'), dur: 18, vol: 0.3},
   {src: Q('q13_mail'), from: word('010', 'атына'), dur: 42, vol: 0.3},
   {src: X('s7_whinny'), from: word('010', 'атына') + 6, dur: 54, vol: 0.3},
   {src: Q('q1_gallop'), from: word('010', 'шауып'), dur: 150, vol: 0.45, loop: true, fadeOut: 90},
@@ -58,12 +58,12 @@ const SFX: Fx[] = [
   {src: X('s13_birds'), from: at('030'), dur: span(at('030'), at('047')), vol: 0.14, loop: true, fadeOut: 20},
   {src: Q('q1_gallop'), from: at('030', 0.1), dur: span(at('030', 0.1), endOf('030', 0.6)), vol: 0.35, loop: true, fadeOut: 20},
   {src: X('s6_snort'), from: at('033', 0.6), dur: 48, vol: 0.35},
-  {src: Q('q6_unsheathe'), from: word('034', 'қанжарына'), dur: 27, vol: 0.55},
+  {src: Q('q7_sheath'), from: word('034', 'қол созды'), dur: 18, vol: 0.25},
   {src: Q('q1_gallop'), from: word('038', 'салт атты'), dur: span(word('038', 'салт атты'), word('038', 'Бұл —')), vol: 0.45, loop: true, fadeOut: 30},
   {src: X('s7_whinny'), from: word('038', 'Алдында'), dur: 54, vol: 0.25},
   {src: X('s6_snort'), from: at('041', 0.4), dur: 48, vol: 0.25},
   {src: Q('q1_gallop'), from: word('042', 'атқа'), dur: 120, vol: 0.4, loop: true, fadeOut: 80},
-  {src: Q('q7_sheath'), from: endOf('043', 0.1), dur: 18, vol: 0.55},
+  {src: Q('q7_sheath'), from: at('044') + 52, dur: 18, vol: 0.4},
   // 047–058 орда
   {src: Q('q13_mail'), from: at('049', 0.1), dur: 42, vol: 0.18},
   // 059–068 түнгі от басы
@@ -92,5 +92,9 @@ const SFX: Fx[] = [
   {src: Q('q9_camel'), from: at('095', 2.0), dur: 75, vol: 0.22},
   {src: Q('q12_river'), from: at('096'), dur: span(at('096'), at('097')), vol: 0.15, loop: true, fadeOut: 20},
   {src: X('s12_sheep'), from: word('100', 'қойға'), dur: 90, vol: 0.35},
+  {src: X('s7_whinny'), from: at('E21', -0.2), dur: 54, vol: 0.2},
+  {src: X('s8_hooves'), from: at('E21', 0.4), dur: span(at('E21', 0.4), at('095')), vol: 0.22, loop: true, fadeOut: 20},
 ];
-export const Soundtrack14 = () => <ST music={MUSIC} sfx={SFX} env={env} fps={FPS} bed={0.4} duck={0.09} />;
+// v2 (иесі: фон тым қатты) — музыка бәсең, SFX ×0.6 табиғи деңгейде
+const SFX2 = SFX.map((x) => ({...x, vol: (x.vol ?? 1) * 0.6}));
+export const Soundtrack14 = () => <ST music={MUSIC} sfx={SFX2} env={env} fps={FPS} bed={0.22} duck={0.045} />;

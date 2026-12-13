@@ -94,12 +94,13 @@ def kobyz(notes, tempo, mode=AEO, octv=0, vib=1.0, raw=0.35):
     return (body + bow) * amp
 
 # ---------- дауылпаз / дабыл ----------
+DRUM_K = 0.5  # v2 (иесінің өтініші: фон баяу, жұмсақ)
 def drum(a=1.0, low=1.0):
     t = T(.9); f = (55 + 45 * np.exp(-t / .03)) * low
     y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .28) + lpf(R.standard_normal(len(t)), 900) * np.exp(-t / .03) * .5
-    return y * a
+    return lpf(y, 2500) * a * DRUM_K  # v2: дабыл жұмсақ, алыстан естілгендей
 def rim(a=1.0):
-    t = T(.25); return (bp(R.standard_normal(len(t)), 700, 3000) * np.exp(-t / .02) + np.sin(2 * np.pi * 320 * t) * np.exp(-t / .04) * .4) * a
+    t = T(.25); return lpf(bp(R.standard_normal(len(t)), 700, 3000) * np.exp(-t / .02) + np.sin(2 * np.pi * 320 * t) * np.exp(-t / .04) * .4, 2000) * a * DRUM_K * .6
 
 def drone(f, dur, a=.25):  # төмен тұтас үн (қобыздың бос ішегі)
     t = T(dur); ph = 2 * np.pi * f * t
@@ -142,7 +143,7 @@ def mix(*parts):
 # ===================== ТРЕКТЕР =====================
 # k1 «Дала таңы» — ілмек/заставка: жел, қобыз бурдоны, баяу домбыра әуені (D эол)
 def k1():
-    tempo = 72; dur = 84
+    tempo = 58; dur = 96
     dom = np.zeros(int(dur * SR)); kob_notes = []
     A = [(4, 2), (3, 1), (2, 1), (0, 3), (None, 1), (2, 1), (3, 1), (4, 2), (5, 1), (4, 1), (3, 4)]
     B = [(7, 2), (6, 1), (4, 1), (5, 2), (4, 1), (3, 1), (2, 2), (3, 1), (2, 1), (0, 4)]
@@ -153,7 +154,7 @@ def k1():
     return mix(place(dom, .42, .3), place(kob[:int(dur * SR)] * .55, .6, .35), place(d, .5, .2), place(wind(dur, .09), .5, 0))
 # k2 «Жау келеді» — шиеленіс/шайқас: дабыл, тремоло домбыра, төмен қобыз
 def k2():
-    tempo = 132; dur = 64; beat = 60 / tempo
+    tempo = 100; dur = 72; beat = 60 / tempo
     buf = np.zeros(int(dur * SR)); dr = np.zeros(int(dur * SR))
     for i in range(int(dur / beat)):
         if i % 4 == 0: add(dr, drum(1.0), i * beat)
@@ -167,7 +168,7 @@ def k2():
     return mix(place(dr, .5, .18), place(buf * .8, .4, .22), place(kob * .5, .62, .3), place(drone(hz(-12), dur, .2), .5, .1))
 # k3 «Қаралы» — қайғы: жалғыз қобыз жоқтауы (баяу, кең діріл), алыстан домбыраның сирек шертпесі
 def k3():
-    tempo = 54; dur = 76
+    tempo = 46; dur = 86
     kob = kobyz([(None, 2), (4, 3), (3, 1), (2, 2), (3, 2), (0, 6), (None, 2), (2, 2), (3, 1), (4, 1), (5, 3), (4, 1), (3, 2), (2, 2), (0, 8),
                  (None, 2), (7, 4), (6, 2), (4, 2), (5, 2), (4, 2), (3, 2), (2, 2), (3, 2), (2, 1), (1, 1), (0, 8), (None, 4)] , tempo, octv=0, vib=1.5, raw=.25)
     dom = np.zeros(int(dur * SR))
@@ -176,7 +177,7 @@ def k3():
     return mix(place(kob * .8, .5, .45), place(dom * .6, .35, .4), place(drone(hz(-12), dur, .12), .5, .2), place(wind(dur, .05), .5, 0))
 # k4 «Орда» — хан ордасы, сарай шиеленісі: төмен бурдон, сирек ауыр дабыл, қобыздың қысқа сұрақ-әуені (F-тен)
 def k4():
-    tempo = 60; dur = 80; buf = np.zeros(int(dur * SR)); dr = np.zeros(int(dur * SR))
+    tempo = 50; dur = 90; buf = np.zeros(int(dur * SR)); dr = np.zeros(int(dur * SR))
     for k in range(0, int(dur), 4): add(dr, drum(.8, .85), k + .5)
     for k in range(2, int(dur) - 3, 8):
         for j, d in enumerate([2, 1, 0, -1]): add(buf, dombra_note(deg(d, AEO, 1), 1.6, .55, None, seed=k + j), k + j * .45)
@@ -185,7 +186,7 @@ def k4():
     return mix(place(drone(hz(-12), dur, .22) + drone(hz(-11), dur, .03), .5, .2), place(dr * .7, .5, .3), place(buf, .38, .35), place(kob * .5, .64, .35))
 # k5 «От басы» — түнгі кеңес: жұмсақ домбыра арпеджиосы, жылы, ойлы (D дор)
 def k5():
-    tempo = 66; dur = 88; buf = np.zeros(int(dur * SR)); beat = 60 / tempo
+    tempo = 54; dur = 96; buf = np.zeros(int(dur * SR)); beat = 60 / tempo
     prog = [(0, 4), (3, 2), (4, 4), (2, 0)]
     pos = 1.0; i = 0
     while pos < dur - 2:
@@ -198,7 +199,7 @@ def k5():
     return mix(place(buf * .8, .45, .35), place(mel, .58, .38), place(drone(hz(-12), dur, .08), .5, .2))
 # k6 «Көш» — үміт, жолға шығу: жігерлі күй ырғағы, дабыл, қобыз әуені (D дор), шарықтау
 def k6():
-    tempo = 112; dur = 96; beat = 60 / tempo; buf = np.zeros(int(dur * SR)); dr = np.zeros(int(dur * SR))
+    tempo = 84; dur = 110; beat = 60 / tempo; buf = np.zeros(int(dur * SR)); dr = np.zeros(int(dur * SR))
     chords = [(0, 0), (0, 0), (3, 0), (4, 0), (0, 0), (0, 0), (2, 0), (4, 0)]
     pos = 0.5; i = 0
     patt = [1, .45, .7, .5, .85, .5]  # «дүң-тақ-тақ дүң-тақ-тақ» (6/8)
