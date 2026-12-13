@@ -50,6 +50,8 @@ export const L14: Record<string, Look2> = {
     hat: {kind: 'dulga', c: '#8E969E', trim: '#B88A3A', tall: 1.1},
     coat: {kind: 'shekpen', c: '#5E6670', mail: true, trim: '#2A3A2E', len: 120}, shirt: '#D8CEB8', pants: '#1E1A16', boots: '#1A120C', belt: '#3A2A1E', buckle: '#A0A6AE'},
 };
+// Ақжол 044-тен кейін: әкесінің қанжары белінде
+L14.akzholK = {...L14.akzhol, knife: true};
 const mk = (k: string, voice?: string) => (p: CP & {v?: string}) => <Person name={k} voice={voice} {...p} look={L14[p.v ?? k]} />;
 export const Abulkhair = mk('abulkhair', 'ӘБІЛҚАЙЫР');
 export const Kerey = mk('kerey', 'КЕРЕЙ');

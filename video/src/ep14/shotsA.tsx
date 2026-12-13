@@ -148,7 +148,7 @@ export const shotsA: ShotDef[] = [
   {s: '020', r: () => { const f = F(); const ax = 260 + f * 4.2; return <Camera z={[1.25, 1.25]} focus={[640, 640]} focus2={[1320, 640]}><AkHome t="sunset">
     <Qarulas x={1500 - f * 0.9} y={Y - 50} s={SC * 0.85} pose="walk" yaw={-50} walkSp={0.07} emo="tired" />
     <Guard14 x={1080 - f * 0.8} y={Y - 70} s={SC * 0.8} pose="walk" yaw={-50} walkSp={0.06} emo="sad" phase={7} />
-    <Guard14 x={980} y={Y - 10} s={SC * 0.95} pose="sitX" yaw={-20} emo="tired" pitch={0.25} />
+    <Guard14 x={1450} y={Y - 80} s={SC * 0.85} pose="sitX" yaw={-20} emo="tired" pitch={0.25} />
     <Folk i={401} kind="man" x={1750 - f * 0.9} y={Y - 30} s={SC * 0.9} pose="walk" yaw={-50} walkSp={0.07} emo="tired" />
     <Folk i={402} kind="woman" x={1900 - f * 0.7} y={Y - 60} s={SC * 0.85} pose="walk" yaw={-50} walkSp={0.07} emo="worried" />
     <Akzhol x={ax} y={Y + 40} s={SC * 1.04} pose="walk" walkSp={0.2} yaw={50} lean={4} emo={[[0, 'worried'], [110, 'scared']]}
@@ -171,7 +171,7 @@ export const shotsA: ShotDef[] = [
   </AkHome></Camera><rect width={1920} height={1080} fill="#1A0A10" opacity={0.25} /></>},
   // E06 АҚЖОЛ «Әке... әкетай...» — қанжарды кеудесіне басып жылайды
   {s: 'E06', r: () => <Camera z={[2.0, 2.05]} focus={[830, 600]}><AkHome t="sunset">
-    <Akzhol x={820} y={Y} s={SC} yaw={20} emo="cry" pitch={[[0, -0.05], [6, 0.12], [12, 0], [18, 0.14], [24, 0.02], [30, 0.12], [36, 0], [42, 0.12], [48, 0.02], [54, 0.12]]} A={{sh: 35, el: 115, ab: 20, hand: 'hold'}} item={<Dagger sheath />} />
+    <Akzhol x={820} y={Y} s={SC} yaw={20} emo="cry" pitch={[[0, -0.05], [6, 0.12], [12, 0], [18, 0.14], [24, 0.02], [30, 0.12], [36, 0], [42, 0.12], [48, 0.02], [54, 0.12]]} A={{sh: 22, el: 70, ab: 15, hand: 'hold'}} item={<Dagger sheath />} />
   </AkHome></Camera>},
   // E07 АНАСЫ «Ой, Берігім-ай...» — жерде отырып теңселе жылайды
   {s: 'E07', r: () => <Camera z={[1.9, 1.95]} focus={[480, 650]}><AkHome t="sunset">

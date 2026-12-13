@@ -36,7 +36,7 @@ const Elders: React.FC<{aq?: P}> = ({aq = {}}) => <AyazIn id="el">
 const HomeNight: React.FC<{an?: P; ak?: P; lamp?: number}> = ({an = {}, ak = {}, lamp = 1}) => <AyazIn night id="hn">
   <g opacity={lamp}><Lamp x={960} y={760} s={1} /></g>
   <Ana x={720} y={Y} s={SC} pose="kneel" yaw={30} lookAt={1200} emo="sad" {...an} />
-  <Akzhol x={1200} y={Y} s={SC} pose="kneel" yaw={-30} lookAt={720} emo="worried" {...ak} />
+  <Akzhol v="akzholK" x={1200} y={Y} s={SC} pose="kneel" yaw={-30} lookAt={720} emo="worried" {...ak} />
 </AyazIn>;
 // қыстау
 const WinterAul: React.FC<{children?: React.ReactNode; id?: string}> = ({children, id}) => <Winter id={id}>
@@ -128,7 +128,7 @@ export const shotsB: ShotDef[] = [
   </WinterAul></Camera>},
   // 070 ЖАРШЫ ауыл ортасында жар салады
   {s: '070', r: () => <><Camera z={[1.15, 1.2]} focus={[960, 600]}><WinterAul id="w70">
-    <Aqsaqal1 x={420} y={Y} s={SC} yaw={35} lookAt={1000} emo="think" /><Akzhol x={640} y={Y} s={SC} yaw={35} lookAt={1000} emo="surprised" /><Serik x={1500} y={Y} s={SC} yaw={-35} lookAt={1000} emo="worried" />
+    <Aqsaqal1 x={420} y={Y} s={SC} yaw={35} lookAt={1000} emo="think" /><Akzhol v="akzholK" x={640} y={Y} s={SC} yaw={35} lookAt={1000} emo="surprised" /><Serik x={1500} y={Y} s={SC} yaw={-35} lookAt={1000} emo="worried" />
     <Zharshy x={1050} y={Y} s={SC} yaw={0} emo={{jaw: 0.5, bi: 0.3, lid: 1.1}} A={{sh: 150, el: 90, hand: 'open'}} B={{sh: 150, el: 90, hand: 'open'}} />
   </WinterAul></Camera><KeyWord text="ЕРКІН ӨМІР" at={wf('070', 'еркін')} dur={80} y={170} stagger={0} /></>},
   // 071 ақсақалдар жиыны: ел екіге жарылды
@@ -140,26 +140,26 @@ export const shotsB: ShotDef[] = [
   // 073 СЕРІК: «Мен қаламын. Әкем науқас»
   {s: '073', r: () => <><Camera z={[1.3, 1.35]} focus={[1000, 600]}><WinterAul id="w73">
     <Aqsaqal2 x={1600} y={Y - 20} s={SC} pose="sitX" yaw={-30} emo="tired" />
-    <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo="worried" />
+    <Akzhol v="akzholK" x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo="worried" />
     <Serik x={1200} y={Y} s={SC} yaw={-35} lookAt={780} emo="sad" A={{sh: 50, el: 20, ab: 30, hand: 'open'}} />
   </WinterAul></Camera><NameTag name="СЕРІК" role="Ақжолдың досы" at={6} dur={90} align="right" c="#5AB8E8" /></>},
   // E17 АҚЖОЛ «Ех...» — досынан айрылатынын түсініп күрсінеді
   {s: 'E17', r: () => <Camera z={[2.0, 2.05]} focus={[800, 560]}><WinterAul id="w74">
-    <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo={[[0, 'worried'], [8, {bi: 0.9, lid: 0.7, sm: -0.4, gy: 0.4}]]} pitch={[[0, 0], [15, 0.22]]} gest={false} A={{sh: 8, el: 15, hand: 'relax'}} B={{sh: 8, el: 15, hand: 'relax'}} />
+    <Akzhol v="akzholK" x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo={[[0, 'worried'], [8, {bi: 0.9, lid: 0.7, sm: -0.4, gy: 0.4}]]} pitch={[[0, 0], [15, 0.22]]} gest={false} A={{sh: 8, el: 15, hand: 'relax'}} B={{sh: 8, el: 15, hand: 'relax'}} />
   </WinterAul></Camera>},
   // 074 АҚЖОЛ: «Біз бала күннен бірге өстік қой»
   {s: '074', r: () => <Camera z={[1.6, 1.65]} focus={[820, 560]}><WinterAul id="w74">
-    <Akzhol x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo="sad" />
+    <Akzhol v="akzholK" x={780} y={Y} s={SC} yaw={35} lookAt={1200} emo="sad" />
     <Serik x={1200} y={Y} s={SC} yaw={-35} lookAt={780} emo="sad" />
   </WinterAul></Camera>},
   // 075 СЕРІК Ақжолды құшақтайды: «Әркімнің өз жолы бар»
   {s: '075', r: () => <Camera z={[1.5, 1.55]} focus={[980, 600]}><WinterAul id="w75">
-    <Akzhol x={900} y={Y} s={SC} yaw={35} lookAt={1060} emo="moved" A={{sh: 80, el: 60, ab: 10, hand: 'open'}} />
+    <Akzhol v="akzholK" x={900} y={Y} s={SC} yaw={35} lookAt={1060} emo="moved" A={{sh: 80, el: 60, ab: 10, hand: 'open'}} />
     <Serik x={1060} y={Y} s={SC} yaw={-35} lookAt={900} emo="moved" A={{sh: 80, el: 60, ab: 10, hand: 'open'}} />
   </WinterAul></Camera>},
   // 076 7-сабақ: достар екі жаққа бөлінеді
   {s: '076', r: () => <Camera z={[1.0, 1.04]} focus={[960, 600]}><WinterAul id="w76">
-    <Akzhol x={760 - F() * 1.2} y={Y} s={SC} pose="walk" yaw={-60} emo="sad" /><Serik x={1160 + F() * 1.2} y={Y} s={SC} pose="walk" yaw={60} emo="sad" />
+    <Akzhol v="akzholK" x={760 - F() * 1.2} y={Y} s={SC} pose="walk" yaw={-60} emo="sad" /><Serik x={1160 + F() * 1.2} y={Y} s={SC} pose="walk" yaw={60} emo="sad" />
   </WinterAul></Camera>},
   // 077 киіз үй іші, кеш: АНАСЫ «әкеңнің зираты жатыр»
   {s: '077', r: () => <Camera z={[1.45, 1.5]} focus={[800, 640]}><HomeNight an={{emo: 'cry', A: {sh: 40, el: 115, ab: 20, hand: 'chest'}}} /></Camera>},
@@ -177,7 +177,7 @@ export const shotsB: ShotDef[] = [
   {s: '082', r: () => <Camera z={[1.0, 1.0]} focus={[960, 560]}><Land t="dawn" id="s82" horizon={620}>
     <Yurt13 x={260} y={720} s={0.5} smoke /><Yurt13 x={470} y={730} s={0.35} band="#2A6A5A" /><Qulpytas x={640} y={740} s={0.5} />
     <path d="M 960 1080 Q 900 800 640 700 M 960 1080 Q 1100 800 1600 660" stroke="#C8A070" strokeWidth={60} fill="none" opacity={0.6} />
-    <Akzhol x={960} y={Y} s={SC} yaw={0} emo="think" A={{sh: 10, el: 20}} />
+    <Akzhol v="akzholK" x={960} y={Y} s={SC} yaw={0} emo="think" A={{sh: 10, el: 20}} />
   </Land></Camera>},
 ];
 export {Abulkhair, Guard14};

@@ -40,7 +40,7 @@ export const shotsC: ShotDef[] = [
     <Zhigit n={1} x={300} y={Y} s={SC} yaw={30} emo="determined" A={{sh: 150, el: 20, hand: 'grip'}} B={{sh: 140, el: 30, hand: 'grip'}} />
     <Camel2 x={1300} y={1000} s={0.62} facing={-1} load="felt" />
     <Ana x={900} y={Y} s={SC} yaw={30} emo="determined" A={{sh: 60, el: 60, hand: 'grip'}} />
-    <Akzhol x={1680} y={Y} s={SC} yaw={-35} emo="determined" A={{sh: 70, el: 40, hand: 'grip'}} />
+    <Akzhol v="akzholK" x={1680} y={Y} s={SC} yaw={-35} emo="determined" A={{sh: 70, el: 40, hand: 'grip'}} />
     {Array.from({length: 6}).map((_, i) => <YurtFrame key={i} x={1200 + i * 120} y={660} s={0.12} raise={0.4} />)}
   </Land></Camera>},
   // 084 уәзір қамалға шауып келеді
@@ -59,19 +59,19 @@ export const shotsC: ShotDef[] = [
   // 087 карта: әлсіреген ұлыс
   {s: '087', r: () => <><HMap zoom={[760, 420, 1.2]} hi={['dk']} pins={['sygnak']} /><Stamp kind="дерек" src="тарихшылардың пікірі" /></>},
   // 088 таң алдында: Ақжол әкесінің құлпытасы алдында
-  {s: '088', r: () => <Camera z={[1.0, 1.08]} focus={[1000, 640]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={35} lookAt={1100} emo="sad" /></Grave></Camera>},
+  {s: '088', r: () => <Camera z={[1.0, 1.08]} focus={[1000, 640]}><Grave><Akzhol v="akzholK" x={850} y={Y} s={SC} pose="kneel" yaw={35} lookAt={1100} emo="sad" /></Grave></Camera>},
   // 089 АҚЖОЛ: «Сені ұятқа қалдырмаймын»
-  {s: '089', r: () => <Camera z={[1.8, 1.85]} focus={[880, 560]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={35} lookAt={1100} emo={[[0, 'cry'], [wf('089', 'ұятқа'), 'determined']]} A={{sh: 20, el: 100, hand: 'grip'}} /></Grave></Camera>},
+  {s: '089', r: () => <Camera z={[1.8, 1.85]} focus={[880, 560]}><Grave><Akzhol v="akzholK" x={850} y={Y} s={SC} pose="kneel" yaw={35} lookAt={1100} emo={[[0, 'cry'], [wf('089', 'ұятқа'), 'determined']]} A={{sh: 20, el: 100, hand: 'grip'}} /></Grave></Camera>},
   // 090 ірі план: бір уыс топырақ қалтаға, кеудеге
-  {s: '090', r: () => <Camera z={[2.2, 2.3]} focus={[880, 640]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={30} emo="moved" A={{sh: [[0, 60], [50, 30]], el: [[0, 30], [50, 120]], ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Grave></Camera>},
+  {s: '090', r: () => <Camera z={[2.2, 2.3]} focus={[880, 640]}><Grave><Akzhol v="akzholK" x={850} y={Y} s={SC} pose="kneel" yaw={30} emo="moved" A={{sh: [[0, 60], [50, 30]], el: [[0, 30], [50, 120]], ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Grave></Camera>},
   // E20 АҚЖОЛ «Һм...» — топырақты кеудесіне қысып басын изейді
-  {s: 'E20', r: () => <Camera z={[2.2, 2.25]} focus={[880, 620]}><Grave><Akzhol x={850} y={Y} s={SC} pose="kneel" yaw={30} emo={{sm: 0.3, bi: 0.7, tear: 0.5, lid: 0.5}} pitch={[[0, 0], [12, 0.18], [30, 0.05]]} A={{sh: 30, el: 120, ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Grave></Camera>},
+  {s: 'E20', r: () => <Camera z={[2.2, 2.25]} focus={[880, 620]}><Grave><Akzhol v="akzholK" x={850} y={Y} s={SC} pose="kneel" yaw={30} emo={{sm: 0.3, bi: 0.7, tear: 0.5, lid: 0.5}} pitch={[[0, 0], [12, 0.18], [30, 0.05]]} A={{sh: 30, el: 120, ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Grave></Camera>},
   // 091 9-сабақ: Ақжол орнынан тұрады
-  {s: '091', r: () => <Camera z={[1.1, 1.04]} focus={[960, 620]}><Grave><Akzhol x={850} y={Y} s={SC} yaw={20} emo="determined" A={{sh: 30, el: 110, ab: 15, hand: 'chest'}} /></Grave></Camera>},
+  {s: '091', r: () => <Camera z={[1.1, 1.04]} focus={[960, 620]}><Grave><Akzhol v="akzholK" x={850} y={Y} s={SC} yaw={20} emo="determined" A={{sh: 30, el: 110, ab: 15, hand: 'chest'}} /></Grave></Camera>},
   // 092 таң шапағындағы ұлы көш; «қазақ — еркін адам»
   {s: '092', r: () => { const f = F(); return <><Land t="dawn" id="s92" horizon={560} sun={[1700, 470]}><Caravan /><Dust x={300} y={620} w={700} k={0.6} />
     <Kosh sp={1} near seed={0} />
-    <Akzhol x={760 + f * 1.9} y={1040} s={0.92} pose="walk" walkSp={0.12} yaw={55} emo="determined" head={[[0, 0], [150, -25], [220, 0]]} />
+    <Akzhol v="akzholK" x={760 + f * 1.9} y={1040} s={0.92} pose="walk" walkSp={0.12} yaw={55} emo="determined" head={[[0, 0], [150, -25], [220, 0]]} />
     <Ana x={560 + f * 1.9} y={1050} s={0.9} pose="walk" walkSp={0.12} yaw={55} emo="calm" phase={10} />
   </Land><KeyWord text="ҚАЗАҚ — ЕРКІН АДАМ" at={wf('092', 'еркін')} dur={150} y={190} size={84} stagger={0} /><Stamp kind="дерек" src="«Тарих-и Рашиди»" y={300} /></>; }},
   // 093 КЕРЕЙ атта, төбеде, қолын көтереді (төменнен)
@@ -97,18 +97,18 @@ export const shotsC: ShotDef[] = [
   // 095 10-сабақ: адамдар бір-біріне қол ұшын береді
   {s: '095', r: () => { const f = F(); const m = f * 1.7; return <Camera z={[1.0, 1.05]} focus={[960, 620]}><Land t="dawn" id="s95" horizon={580}><Caravan />
     <Kosh sp={0.9} seed={3} x0={200} />
-    <Akzhol x={420 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={55} emo="warm" A={{sh: 60, el: 20, hand: 'grip'}} />
+    <Akzhol v="akzholK" x={420 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={55} emo="warm" A={{sh: 60, el: 20, hand: 'grip'}} />
     <Azhe x={600 + m} y={Y} s={SC} pose="walk" yaw={55} walkSp={0.1} emo="moved" phase={4} A={{sh: 20, el: 15, hand: 'grip'}} item={<path d="M 0 -20 L 0 150" stroke="#6A4A2A" strokeWidth={6} strokeLinecap="round" />} />
     <Folk i={310} kind="girl" x={830 + m} y={Y + 15} s={SC} pose="walk" yaw={55} walkSp={0.12} emo="warm" phase={2} />
     <Zhigit n={2} x={1050 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={50} emo="determined" A={{sh: 45, el: 40, hand: 'open'}} lookAt={830 + m} />
     <Zhigit n={3} x={1330 + m} y={Y} s={SC} pose="walk" walkSp={0.1} yaw={55} emo="warm" phase={9} />
   </Land></Camera>; }},
   // 096 Ақжол артына қарайды: Сырдария таң шапағында
-  {s: '096', r: () => <Camera z={[1.4, 1.5]} focus={[1100, 600]}><SyrBank t="dawn" id="s96"><Akzhol x={1250} y={Y} s={SC} yaw={-20} emo="moved" A={{sh: 20, el: 110, ab: 15, hand: 'chest'}} /></SyrBank></Camera>},
+  {s: '096', r: () => <Camera z={[1.4, 1.5]} focus={[1100, 600]}><SyrBank t="dawn" id="s96"><Akzhol v="akzholK" x={1250} y={Y} s={SC} yaw={-20} emo="moved" A={{sh: 20, el: 110, ab: 15, hand: 'chest'}} /></SyrBank></Camera>},
   // 097 көш көкжиекке жылжиды; камера кері шегінеді
   {s: '097', r: () => <Camera z={[1.25, 1.0]} focus={[1100, 600]}><Land t="dawn" id="s97" horizon={600} sun={[1700, 520]}><Caravan sp={1.5} /><Dust x={400} y={640} w={900} k={0.5} /><Kosh sp={1.2} near seed={6} /></Land></Camera>},
   // 098 Ақжол топырақ қалтасын ұстап тұр — ПІКІРГЕ ЖАЗ
-  {s: '098', r: () => <Camera z={[1.5, 1.55]} focus={[960, 560]}><Land t="dawn" id="s98" horizon={620}><Caravan sp={0.5} /><Akzhol x={960} y={Y} s={SC} yaw={10} emo="warm" A={{sh: 40, el: 120, ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Land></Camera>},
+  {s: '098', r: () => <Camera z={[1.5, 1.55]} focus={[960, 560]}><Land t="dawn" id="s98" horizon={620}><Caravan sp={0.5} /><Akzhol v="akzholK" x={960} y={Y} s={SC} yaw={10} emo="warm" A={{sh: 40, el: 120, ab: 15, hand: 'grip'}} item={<g transform="rotate(180)"><Pouch /></g>} /></Land></Camera>},
   // 099 ЖАЗЫЛ — көш панорамасы
   {s: '099', r: () => <Land t="day" id="s99" horizon={560}><Caravan /><Dust x={300} y={620} w={700} k={0.5} /><Kosh sp={1} seed={9} /></Land>},
   // 100 бос ауыл: салықшылар жалғыз қойға қарап тұр
