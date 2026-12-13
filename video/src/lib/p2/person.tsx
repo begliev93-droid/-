@@ -128,7 +128,7 @@ export const Person: React.FC<PersonP> = (p) => {
   if (speak) { e = {...e, bi: e.bi + em * 0.35, bo: e.bo + em * 0.25}; }
   // қабақ қағу
   const per = 95 + Math.floor(h * 90); const bph = (f0 + Math.floor(h * 500)) % per; const bl = typeof p.blink === 'number' ? p.blink : p.blink === false ? 0 : bph < 2 ? bph / 2 : bph < 5 ? 1 - (bph - 2) / 3 : 0;
-  const neckTop: Pt = [6 * sB + (sx * 0.2), shY - 20]; const headC: Pt = [neckTop[0] + 6 * sB, neckTop[1] - hu * 0.9];
+  const neckBase: Pt = [cx(16), shY + 2]; const neckTop: Pt = [cx(12) + (sx * 0.2), shY - 20]; const headC: Pt = [neckTop[0] + 4 * sB, neckTop[1] - hu * 0.9];
   // заттар және сақина
   const skin = F.skin, shade = F.shade;
   const drawArm = (A: ReturnType<typeof armP>, back: boolean, key: string, item?: React.ReactNode) => { const cuff: Pt = [mix(A.e[0], A.w[0], 0.9), mix(A.e[1], A.w[1], 0.9)];
@@ -217,8 +217,10 @@ export const Person: React.FC<PersonP> = (p) => {
         {Lk.knife && <path d={`M ${mix(waL, waR, 0.7)} ${waY + 4} l 6 40 l -6 2 Z`} fill="#4A3424" stroke="#1E140C" strokeWidth={1.4} />}
         {purse}
         {/* мойын */}
-        <path d={segP([neckTop[0] - 2, shY + 2], neckTop, 24 * (kid ? 0.8 : 1) * (bd === 'fat' ? 1.2 : 1), 22 * (kid ? 0.8 : 1))} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />
-        <path d={`M ${neckTop[0] - 10} ${neckTop[1] + 2} L ${neckTop[0] + 12} ${neckTop[1] + 2} L ${neckTop[0] + 10} ${neckTop[1] + 14} L ${neckTop[0] - 10} ${neckTop[1] + 18} Z`} fill={shade} opacity={0.5} />
+        <path d={segP(neckBase, neckTop, 28 * (kid ? 0.8 : 1) * (bd === 'fat' ? 1.2 : 1), 23 * (kid ? 0.8 : 1))} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />
+        <path d={`M ${neckTop[0] - 11} ${neckTop[1] + 2} L ${neckTop[0] + 12} ${neckTop[1] + 2} L ${neckTop[0] + 10} ${neckTop[1] + 14} L ${neckTop[0] - 11} ${neckTop[1] + 18} Z`} fill={shade} opacity={0.5} />
+        {/* жаға мойынды орап тұрады: мойын түбі киімнің ішіне кіреді */}
+        {C.kind !== 'ton' && <path d={`M ${neckBase[0] - 19 * (0.55 + 0.45 * cB)} ${shY - 3} Q ${neckBase[0]} ${shY + 7} ${neckBase[0] + 19 * (0.55 + 0.45 * cB)} ${shY - 3} L ${neckBase[0] + 21 * (0.55 + 0.45 * cB)} ${shY + 3} Q ${neckBase[0]} ${shY + 15} ${neckBase[0] - 21 * (0.55 + 0.45 * cB)} ${shY + 3} Z`} fill={Lk.shirt} stroke={ink(Lk.shirt)} strokeWidth={lw * 0.8} />}
         {C.kind === 'ton' && <path d={spline([[-sw * 0.6 * cB - 6, shY + 4], [cx(18) - 24, shY - 14], [cx(18) + 18, shY - 12], [sw * 0.6 * cB + 6, shY + 4], [cx(18), shY + 14]], true)} fill={C.c2 ?? '#E8DCC0'} stroke={ink(C.c2 ?? '#E8DCC0')} strokeWidth={lw} />}
         <g transform={`translate(${headC[0]},${headC[1]}) rotate(${rollV},0,${hu * 0.9})`}>
           <Face L={F} e={e} v={v} yaw={faceYaw} pitch={pitchV} blink={bl} hu={hu} id={uid + 'f'} hat={Lk.hat} t={t} hatOff={kf(f0, p.hatOff, 0)} />

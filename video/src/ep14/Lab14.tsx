@@ -84,4 +84,9 @@ const V: Record<number, () => React.ReactElement> = {
     <Asan x={1700} y={1075} s={0.95} yaw={-30} lookAt={965} emo="warm" A={{sh: 30, el: 70, hand: 'grip'}} item={<g transform="rotate(150)"><Dombra s={0.7} /></g>} />
   </Land>,
 };
+// 10: мойын/жаға тексеру — әртүрлі yaw, ірі
+V[10] = () => <g><rect width={1920} height={1080} fill="#8FB8C8" /><g transform="translate(-200,-1250) scale(2.2)">
+  {[-80, -45, -15, 0, 20, 50, 80].map((yw, i) => <Akzhol key={i} x={200 + i * 150} y={1010} s={0.9} yaw={yw} emo="calm" />)}</g></g>;
+V[11] = () => <g><rect width={1920} height={1080} fill="#8FB8C8" /><g transform="translate(-200,-1250) scale(2.2)">
+  {[-80, -45, -15, 0, 20, 50, 80].map((yw, i) => <Kerey key={i} x={200 + i * 150} y={1010} s={0.9} yaw={yw} emo="calm" />)}</g></g>;
 export const Lab14: React.FC<{v?: number}> = ({v = 1}) => <AbsoluteFill style={{background: '#000'}}><svg width={1920} height={1080} viewBox="0 0 1920 1080">{(V[v] ?? V[1])()}<Vignette id="lab" k={0.6} /></svg></AbsoluteFill>;
