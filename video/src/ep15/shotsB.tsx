@@ -167,7 +167,7 @@ export const shotsB: ShotDef[] = [
   // 070 көштің артында шаң; жігіттер садақ тартады
   {s: '070', r: () => <Camera z={[1.25, 1.3]} focus={[960, 620]}><Betpaq t="day" id="s70" horizon={600}>
     <Dust x={1550} y={640} w={500} k={1.4} /><Dust x={1450} y={660} w={400} k={1} />
-    {[0, 1, 2].map((i) => <Folk key={i} i={100 + i} kind="man" x={500 + i * 260} y={Y - (i % 2) * 30} s={SC} yaw={45} lookAt={1550} emo="determined" A={{sh: 90, el: 0, hand: 'grip'}} item={<Bow r={-90} draw={Math.min(1, F() / 30)} />} B={{sh: 85, el: 60, hand: 'pinch'}} />)}
+    {[0, 1, 2].map((i) => <Folk key={i} i={100 + i} kind="man" x={500 + i * 260} y={Y - (i % 2) * 30} s={SC} yaw={45} lookAt={1550} emo="determined" A={{sh: 90, el: 0, hand: 'grip'}} item={<Bow r={90} draw={Math.min(1, F() / 30)} />} B={{sh: 90, el: 150, hand: 'pinch'}} />)}
   </Betpaq></Camera>},
   // 071 шаңнан шыққан: арық ат, жүк; ер адам, әйел, үш бала жаяу
   {s: '071', r: () => { const x = run(1700, -1.4); return <Camera z={[1.3, 1.35]} focus={[1200, 640]}><Betpaq t="day" id="s70" horizon={600}>

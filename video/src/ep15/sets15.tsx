@@ -159,8 +159,9 @@ export const Dabyl: React.FC<{x: number; y: number; s?: number; hit?: number}> =
 // ── садақ (қолда, тартылған)
 export const Bow: React.FC<{s?: number; r?: number; draw?: number}> = ({s = 1, r = 0, draw = 0}) => <g transform={`rotate(${r}) scale(${s})`}>
   <path d="M 0 -120 Q 50 -60 10 0 Q 50 60 0 120" stroke="#5A3A1E" strokeWidth={8} fill="none" strokeLinecap="round" />
-  <path d={`M 0 -120 L ${-draw * 60} 0 L 0 120`} stroke="#E8E0CC" strokeWidth={2} fill="none" />
-  {draw > 0 && <path d={`M ${-draw * 60} 0 L 150 0 M 150 0 l -14 -6 l 0 12 Z`} stroke="#6A4A2A" strokeWidth={4} fill="#9AA2AC" />}
+  <path d={`M 0 -120 L ${-draw * 52} -6 L 0 120`} stroke="#E8E0CC" strokeWidth={2} fill="none" />
+  {draw > 0 && <><path d={`M ${-draw * 52} -6 L 88 -2`} stroke="#6A4A2A" strokeWidth={4} /><path d="M 100 -2 l -14 -6 l 0 12 Z" fill="#9AA2AC" stroke="#3A3A3A" strokeWidth={1.5} />
+    <path d={`M ${-draw * 52 + 4} -6 l 12 -6 M ${-draw * 52 + 4} -6 l 12 6`} stroke="#C0392B" strokeWidth={3} /></>}
 </g>;
 // ── қалта (топырақ салынған кішкене қап)
 export const Qalta: React.FC<{s?: number; r?: number; open?: number}> = ({s = 1, r = 0, open = 0}) => <g transform={`rotate(${r}) scale(${s})`}>
