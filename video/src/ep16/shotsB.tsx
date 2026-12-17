@@ -23,7 +23,10 @@ export const CouncilIn: React.FC<{children?: React.ReactNode; id?: string; fire?
 // барымташылар (ай жарығындағы сұлбалар)
 const Raiders: React.FC<{x0: number; y: number; s: number; v?: number; n?: number}> = ({x0, y, s, v = 1, n = 5}) => <g opacity={0.9}>{Array.from({length: n}).map((_, i) => <Ride key={i} who={Bekbolat} x={x0 + i * 140 * s / 0.3 + F() * v} y={y + (i % 2) * 20} s={s} walk={v ? 1 : 0} name={'rd' + i} horse={{coat: '#1A1612', mane: '#0A0806'}} p={{emo: 'stern', yaw: 40}} />)}
   <rect x={0} y={0} width={1920} height={1080} fill="#0A1030" opacity={0} /></g>;
-const bound = {A: {sh: 15, el: 95, ab: 30, hand: 'fist' as const}, B: {sh: 15, el: 95, hand: 'fist' as const}};
+const Watch1: React.FC<React.ComponentProps<typeof Bekbolat>> = (p) => <Folk i={481} kind="man" {...p} />;
+const Watch2: React.FC<React.ComponentProps<typeof Bekbolat>> = (p) => <Folk i={487} kind="man" {...p} />;
+// қолы артына байланған
+const bound = {A: {sh: -25, el: 25, ab: 10, hand: 'fist' as const}, B: {sh: -25, el: 25, hand: 'fist' as const}};
 
 export const shotsB: ShotDef[] = [
   // 037 жігіттер сапта; Жәнібек атта, олардың алдынан өтеді
@@ -51,7 +54,7 @@ export const shotsB: ShotDef[] = [
     <Akzhol x={640} y={1000} s={SC} pose="crouch" yaw={35} lookAt={1300} pitch={-0.05} emo={{bi: 0.6, knit: 0.6, lid: 0.9, sm: -0.2}} A={{sh: 70, el: 60, hand: 'open'}} />
   </Qozy></Camera>},
   // 043 Ақжолдың ірі планы; қолы қанжарына барады
-  {s: '043', r: () => <Camera z={[2.2, 2.25]} focus={[700, 560]}><Qozy id="b42">
+  {s: '043', r: () => <Camera z={[2.2, 2.25]} focus={[700, 700]}><Qozy id="b42">
     <Akzhol x={700} y={1000} s={SC} pose="crouch" yaw={30} lookAt={1400} emo={[[0, 'worried'], [wf('043', 'Немесе'), 'think']]} A={{sh: [[0, 20], [wf('043', 'Жалғыз'), 10]], el: [[0, 30], [wf('043', 'Жалғыз'), 70]], ab: 25, hand: 'grip'}} />
   </Qozy></Camera>},
   // 044 АҚЖОЛ қанжардан қолын алып, атына мінеді
@@ -77,8 +80,8 @@ export const shotsB: ShotDef[] = [
   // 048 екі жақтан шырақты салт аттылар; дабыл
   {s: '048', r: () => { const f = F(); return <Camera z={[1.05, 1.1]} focus={[960, 640]}><NightPlain id="b48" herd={6}>
     <Raiders x0={700} y={720} s={0.24} v={0} n={5} />
-    {[0, 1, 2, 3].map((i) => <Ride key={'l' + i} who={Folk as never} x={run(-200 + i * 90, 3)} y={760 + i * 25} s={0.3} walk={1} name={'gl' + i} horse={{coat: '#3A2A1E'}} p={{emo: 'stern', A: {sh: 90, el: 10, hand: 'hold'}, item: <Lantern s={0.5} />}} />)}
-    {[0, 1, 2, 3].map((i) => <Ride key={'r' + i} who={Folk as never} x={run(2100 - i * 90, -3)} y={760 + i * 25} s={0.3} facing={-1} walk={1} name={'gr' + i} horse={{coat: '#2A2018'}} p={{emo: 'stern', A: {sh: 90, el: 10, hand: 'hold'}, item: <Lantern s={0.5} />}} />)}
+    {[0, 1, 2, 3].map((i) => <Ride key={'l' + i} who={i % 2 ? Watch1 : Watch2} x={run(-200 + i * 90, 3)} y={760 + i * 25} s={0.3} walk={1} name={'gl' + i} horse={{coat: '#3A2A1E'}} p={{emo: 'stern', A: {sh: 90, el: 10, hand: 'hold'}, item: <Lantern s={0.5} />}} />)}
+    {[0, 1, 2, 3].map((i) => <Ride key={'r' + i} who={i % 2 ? Watch2 : Watch1} x={run(2100 - i * 90, -3)} y={760 + i * 25} s={0.3} facing={-1} walk={1} name={'gr' + i} horse={{coat: '#2A2018'}} p={{emo: 'stern', A: {sh: 90, el: 10, hand: 'hold'}, item: <Lantern s={0.5} />}} />)}
     <Dabyl x={960} y={1060} s={1.2} hit={Math.max(0, 1 - (f % 24) / 10)} />
   </NightPlain></Camera>; }},
   // 049 бір ат сүрінеді; жас жігіт шөпке құлайды
@@ -91,16 +94,16 @@ export const shotsB: ShotDef[] = [
   {s: '050', r: () => <><Camera z={[1.3, 1.35]} focus={[960, 620]}><Aul t="dawn" id="b50" n={4} far={6}>
     <Zhanibek x={600} y={Y} s={SC} yaw={30} lookAt={1100} emo="stern" />
     <Folk i={501} kind="man" x={1450} y={Y} s={SC} yaw={-30} lookAt={1100} emo="stern" A={{sh: 50, el: 20, hand: 'grip'}} />
-    <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={600} pitch={0.15} emo="ashamed" {...bound} /><Rope x={1140} y={Y - 300} s={1.1} />
+    <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={600} pitch={0.15} emo="ashamed" {...bound} />
   </Aul></Camera><NameTag name="БЕКБОЛАТ" role="Әбілқайыр ұлысынан (жиынтық бейне)" at={wf('050', 'тұтқынды')} dur={130} align="right" /></>},
   // 051 АҚЖОЛ таңырқап жақындайды: «Бекболат?.. Сен бе?»
   {s: '051', r: () => <Camera z={[1.6, 1.65]} focus={[1000, 560]}><Aul t="dawn" id="b50" n={4} far={6}>
-    <Bekbolat x={1200} y={Y} s={SC} yaw={-30} lookAt={800} pitch={[[0, 0.15], [30, 0]]} emo={[[0, 'ashamed'], [20, 'surprised']]} {...bound} /><Rope x={1190} y={Y - 300} s={1.1} />
+    <Bekbolat x={1200} y={Y} s={SC} yaw={-30} lookAt={800} pitch={[[0, 0.15], [30, 0]]} emo={[[0, 'ashamed'], [20, 'surprised']]} {...bound} />
     <Akzhol x={Math.min(820, run(560, 3))} y={Y} s={SC} pose={F() < 85 ? 'walk' : 'stand'} walkSp={0.1} yaw={30} lookAt={1200} emo={[[0, 'surprised'], [wf('051', 'Біз Сығанақта'), 'warm']]} A={{sh: [[0, 10], [wf('051', 'Біз'), 50]], el: 40, hand: 'palmUp'}} />
   </Aul></Camera>},
   // 052 БЕКБОЛАТ басын төмен салады
   {s: '052', r: () => <Camera z={[2.1, 2.15]} focus={[1150, 520]}><Aul t="dawn" id="b50" n={4} far={6}>
-    <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={800} pitch={[[0, 0], [wf('052', 'Бектер'), 0.25]]} emo={[[0, 'sad'], [wf('052', 'Бектер'), 'ashamed']]} {...bound} /><Rope x={1140} y={Y - 300} s={1.1} />
+    <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={800} pitch={[[0, 0], [wf('052', 'Бектер'), 0.25]]} emo={[[0, 'sad'], [wf('052', 'Бектер'), 'ashamed']]} {...bound} />
   </Aul></Camera>},
   // 053 ҚАРАБАЙ қабағын түйеді
   {s: '053', r: () => <Camera z={[1.9, 1.95]} focus={[820, 540]}><Aul t="dawn" id="b50" n={4} far={6}>
@@ -115,7 +118,7 @@ export const shotsB: ShotDef[] = [
   {s: '055', r: () => <Camera z={[1.55, 1.6]} focus={[1000, 580]}><Aul t="dawn" id="b50" n={4} far={6}>
     <Zhanibek x={560} y={Y} s={SC} yaw={30} lookAt={1000} emo="think" />
     <Akzhol x={Math.max(1000, run(1150, -1.5))} y={Y} s={SC} yaw={-30} lookAt={560} emo="determined" A={{sh: [[0, 10], [30, 50]], el: 40, hand: 'palmUp'}} />
-    <Bekbolat x={1280} y={Y} s={SC} yaw={-30} lookAt={1000} pitch={0.1} emo="sad" {...bound} /><Rope x={1270} y={Y - 300} s={1.1} />
+    <Bekbolat x={1280} y={Y} s={SC} yaw={-30} lookAt={1000} pitch={0.1} emo="sad" {...bound} />
   </Aul></Camera>},
   // 056 4-САБАҚ: Жәнібек ойланып, басын изейді
   {s: '056', r: () => <Camera z={[1.9, 1.95]} focus={[760, 560]}><Aul t="dawn" id="b50" n={4} far={6}>
@@ -125,7 +128,7 @@ export const shotsB: ShotDef[] = [
   {s: '057', r: () => { const f = F(); const free = f > 30; return <Camera z={[1.4, 1.45]} focus={[1000, 600]}><Aul t="dawn" id="b50" n={4} far={6}>
     <Zhanibek x={650} y={Y} s={SC} yaw={30} lookAt={1150} emo="warm" A={{sh: [[0, 20], [wf('057', 'Ауылыңа'), 60]], el: 30, hand: 'palmUp'}} />
     <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={650} pitch={[[0, 0.1], [40, 0]]} emo={[[0, 'surprised'], [wf('057', 'есігіміз'), 'moved']]} {...(free ? {A: {sh: 10, el: 20, hand: 'relax' as const}, B: {sh: 10, el: 20, hand: 'relax' as const}} : bound)} />
-    {!free && <Rope x={1140} y={Y - 300} s={1.1} />}
+    
     <Folk i={571} kind="man" x={1380} y={Y} s={SC} yaw={-30} lookAt={1150} emo="calm" A={{sh: 40, el: 20, hand: 'grip'}} />
     <Horse x={run(1900, -2)} y={990} s={0.62} facing={-1} walk={F() < 120 ? 1 : 0} coat="#1A1612" saddle="kz" bridle head={15} name="bk57" />
   </Aul></Camera>; }},
@@ -183,7 +186,7 @@ export const shotsB: ShotDef[] = [
   // 069 ЖӘНІБЕК орнынан тұрады
   {s: '069', r: () => <Camera z={[1.5, 1.55]} focus={[1300, 600]}><CouncilIn id="b64">
     <Kerey x={1060} y={Y - 30} s={SC * 0.95} pose="sitX" yaw={-30} lookAt={1400} emo="warm" />
-    <Zhanibek x={1400} y={F() < 20 ? Y : Y} s={SC} pose={F() < 15 ? 'sitX' : 'stand'} yaw={-30} lookAt={700} emo="determined" A={{sh: [[0, 20], [25, 60], [wf('069', 'Бәріміз'), 100]], el: [[0, 40], [wf('069', 'Бәріміз'), 10]], hand: 'open'}} />
+    <Zhanibek x={1400} y={F() < 20 ? Y : Y} s={SC} pose={F() < 15 ? 'sitX' : 'stand'} yaw={-30} lookAt={700} emo="determined" B={{sh: [[0, 10], [wf('069', 'Бәріміз'), 75]], el: 10, hand: 'open'}} />
   </CouncilIn></Camera>},
   // 070 Қарабай Жанбайға жақындайды
   {s: '070', r: () => <Camera z={[1.5, 1.55]} focus={[700, 600]}><CouncilIn id="b64">

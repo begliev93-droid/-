@@ -55,7 +55,7 @@ export const shotsC: ShotDef[] = [
   </Spring></Camera>},
   // 081 7-САБАҚ: жаңа көш ауылға кіреді
   {s: '081', r: () => <Camera z={[1.0, 1.05]} focus={[960, 640]}><Aul t="day" id="c81" n={4} far={7}>
-    <NewKosh x0={-1100} v={2.2} s={0.26} y={740} />
+    <NewKosh x0={-1000} v={2.2} s={0.34} y={780} />
     {[0, 1].map((i) => <Folk key={i} i={810 + i} kind={i ? 'woman' : 'oldman'} x={1650 + i * 140} y={Y - 60} s={SC * 0.75} yaw={-30} lookAt={600} emo="warm" A={{sh: 120, el: 20, hand: 'open'}} />)}
   </Aul></Camera>},
   // 082 КАРТА: батыстан Шуға жебелер; ДЕРЕК
@@ -88,19 +88,19 @@ export const shotsC: ShotDef[] = [
   // 087 АНАСЫ ұлының басынан сипайды
   {s: '087', r: () => <Camera z={[1.9, 1.95]} focus={[900, 560]}><Bank t="sunset" id="c86" n={1}>
     <Akzhol x={1020} y={Y} s={SC} yaw={-30} lookAt={780} pitch={0.08} emo="moved" />
-    <Ana x={780} y={Y} s={SC} yaw={30} lookAt={1020} emo={[[0, 'warm'], [wf('087', 'ер'), 'moved']]} A={{sh: [[0, 30], [15, 95], [35, 90], [50, 95]], el: 40, hand: 'open'}} />
+    <Ana x={780} y={Y} s={SC} yaw={30} lookAt={1020} emo={[[0, 'warm'], [wf('087', 'ер'), 'moved']]} B={{sh: [[0, 20], [15, 95], [35, 90], [50, 95]], el: 10, hand: 'open'}} />
   </Bank></Camera>},
   // 088 АҚЖОЛ өзенге қарап тұр
   {s: '088', r: () => <Camera z={[2.0, 2.05]} focus={[960, 540]}><Bank t="sunset" id="c86" n={1}>
-    <Akzhol x={960} y={Y} s={SC} yaw={-140} lookAt={960} pitch={0.05} emo={[[0, 'think'], [wf('088', 'ел'), 'warm']]} />
+    <Akzhol x={960} y={Y} s={SC} yaw={35} lookAt={1600} pitch={0.08} emo={[[0, 'think'], [wf('088', 'ел'), 'warm']]} />
   </Bank></Camera>},
   // 089 АНАСЫ жымияды; көзінде жас
   {s: '089', r: () => <Camera z={[2.1, 2.15]} focus={[860, 520]}><Bank t="sunset" id="c86" n={1}>
-    <Ana x={860} y={Y} s={SC} yaw={30} lookAt={1300} emo={{bi: 0.5, sm: 0.6, lid: 0.3, tear: 0.8}} A={{sh: 30, el: 115, hand: 'chest'}} />
+    <Ana x={860} y={Y} s={SC} yaw={30} lookAt={1300} emo={{bi: 0.5, sm: 0.6, lid: 0.3, tear: 0.8}} A={{sh: 25, el: 90, hand: 'chest'}} />
   </Bank></Camera>},
   // 090 8-САБАҚ: Ақжол мен анасы жағада (арттан)
   {s: '090', r: () => <Camera z={[1.15, 1.25]} focus={[960, 620]}><Bank t="sunset" id="c86" n={1}>
-    <Ana x={880} y={Y} s={SC * 0.9} yaw={-160} lookAt={960} emo="warm" A={{sh: 60, el: 20, hand: 'open'}} /><Akzhol x={1060} y={Y} s={SC * 0.9} yaw={-160} lookAt={960} emo="warm" />
+    <Ana x={880} y={Y} s={SC * 0.9} yaw={-160} lookAt={960} emo="warm" /><Akzhol x={1060} y={Y} s={SC * 0.9} yaw={-160} lookAt={960} emo="warm" />
   </Bank></Camera>},
   // 091 панорама: Шу алқабы, жүздеген үй, түтін, жылқылар
   {s: '091', r: () => { const f = F(); return <Camera z={[1.0, 1.0]} focus={[960 - 80 + f * 0.4, 600]}><Aul t="dawn" id="c91" n={6} far={14}>
@@ -125,12 +125,12 @@ export const shotsC: ShotDef[] = [
   // 096 Төлеу қармақты тартып жатыр; қармақ иіліп кеткен
   {s: '096', r: () => { const f = F(); const b = Math.min(1, f / 60); return <Camera z={[1.6, 1.65]} focus={[960, 620]}><Bank id="c96" n={1}>
     <Toleu x={760} y={Y} s={SC} yaw={30} lookAt={1300} lean={-8} emo={[[0, 'surprised'], [wf('096', 'үлкен'), 'scared']]} A={{sh: 70, el: 20, hand: 'hold'}} B={{sh: 60, el: 30, hand: 'grip'}} item={<Rod s={1.2} r={70} bend={b} line={200} />} />
-    {Math.sin(f * 0.4) > 0.3 && <g transform={`translate(1380,${708 + Math.sin(f * 0.3) * 6})`}><Fish big r={-20} s={0.8} /></g>}
+    {Math.sin(f * 0.4) > 0.3 && <g transform={`translate(1380,${645 + Math.sin(f * 0.3) * 6})`}><Fish big r={-20} s={0.55} /></g>}
   </Bank></Camera>; }},
   // 097 ТӨЛЕУ суға қарай сүйретіледі; Ақжол жүгіріп келеді
   {s: '097', r: () => { const f = F(); const tx = Math.min(1150, run(760, 2.2)); return <Camera z={[1.3, 1.35]} focus={[1000, 620]} shake={[0, 9999]} shakeAmp={2}><Bank id="c96" n={1}>
     <Toleu x={tx} y={Y} s={SC} pose="walk" walkSp={0.35} yaw={30} lookAt={1500} lean={22} emo="scared" A={{sh: 80, el: 10, hand: 'hold'}} B={{sh: 75, el: 15, hand: 'grip'}} item={<Rod s={1.2} r={75} bend={1} line={180} />} />
-    <g transform={`translate(1560,${712 + Math.sin(f * 0.6) * 8})`}><Fish big r={Math.sin(f * 0.5) * 30} s={0.9} /></g>
+    <g transform={`translate(1560,${676 + Math.sin(f * 0.6) * 8})`}><Fish big r={Math.sin(f * 0.5) * 30} s={0.6} /></g>
     <Akzhol x={Math.min(tx - 220, run(-100, 9))} y={Y} s={SC} pose="run" yaw={30} lookAt={tx} emo="laugh" A={{sh: 80, el: 10, hand: 'open'}} />
   </Bank></Camera>; }},
 ];

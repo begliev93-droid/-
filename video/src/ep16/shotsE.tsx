@@ -9,7 +9,8 @@ import {CouncilIn} from './shotsB';
 import {Spring} from './shotsC';
 import {AkzholK as Akzhol, Ana, Zholbasshy, Toleu, Qarabai, Qutlyq, Bekbolat, Zhanbai, Ride, Y, SC} from './common16';
 
-const bound = {A: {sh: 15, el: 95, ab: 30, hand: 'fist' as const}, B: {sh: 15, el: 95, hand: 'fist' as const}};
+// қолы артына байланған
+const bound = {A: {sh: -25, el: 25, ab: 10, hand: 'fist' as const}, B: {sh: -25, el: 25, hand: 'fist' as const}};
 const laughP = (a = 0.06) => Array.from({length: 8}).map((_, k) => [k * 6, k % 2 ? -a : a] as [number, number]);
 
 export const shotsE: ShotDef[] = [
@@ -59,7 +60,7 @@ export const shotsE: ShotDef[] = [
   </NightPlain></Camera>},
   // E12 БЕКБОЛАТ «Ех...» — ауыр күрсінеді
   {s: 'E12', r: () => <Camera z={[2.4, 2.45]} focus={[1150, 520]}><Aul t="dawn" id="b50" n={4} far={6}>
-    <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={800} pitch={[[0, 0.1], [15, 0.25]]} emo="sad" {...bound} /><Rope x={1140} y={Y - 300} s={1.1} />
+    <Bekbolat x={1150} y={Y} s={SC} yaw={-30} lookAt={800} pitch={[[0, 0.1], [15, 0.25]]} emo="sad" {...bound} />
   </Aul></Camera>},
   // E13 БЕКБОЛАТ «А?..» — сенбей таңданады
   {s: 'E13', r: () => <Camera z={[2.4, 2.45]} focus={[1150, 520]}><Aul t="dawn" id="b50" n={4} far={6}>
@@ -89,7 +90,7 @@ export const shotsE: ShotDef[] = [
   // E19 АҚЖОЛ «Ха-ха! Ұста, Төлеу!» — Төлеуді белінен ұстап, күледі
   {s: 'E19', r: () => { const f = F(); return <Camera z={[1.5, 1.55]} focus={[1050, 600]}><Bank id="c96" n={1}>
     <Toleu x={1150} y={Y} s={SC} yaw={30} lookAt={1500} lean={18} emo="scared" A={{sh: 80, el: 10, hand: 'hold'}} B={{sh: 75, el: 15, hand: 'grip'}} item={<Rod s={1.2} r={75} bend={1} line={180} />} />
-    <g transform={`translate(1580,${712 + Math.sin(f * 0.6) * 8})`}><Fish big r={Math.sin(f * 0.5) * 30} s={0.9} /></g>
+    <g transform={`translate(1580,${660 + Math.sin(f * 0.6) * 8})`}><Fish big r={Math.sin(f * 0.5) * 30} s={0.6} /></g>
     <Akzhol x={930} y={Y} s={SC} yaw={30} lookAt={1150} lean={-10} pitch={laughP()} emo="laugh" A={{sh: 70, el: 30, hand: 'grip'}} B={{sh: 60, el: 40, hand: 'grip'}} />
   </Bank></Camera>; }},
 ];
