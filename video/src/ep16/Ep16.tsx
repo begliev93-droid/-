@@ -10,6 +10,7 @@ import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
 import {shotsE} from './shotsE';
 import {ShotFrame} from './h';
+import {Soundtrack16} from './Soundtrack16';
 import {Camel2} from '../ep14/props14';
 import {Aul} from './sets16';
 const ORD = Object.fromEntries(sentences.map((x, i) => [x.id, i]));
@@ -64,5 +65,6 @@ export const Ep16: React.FC<{lang: string}> = ({lang}) => (
     <Sequence from={at('002', 1)} durationInFrames={len('002', 1)} name="пікір 0"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Сен бұл шартқа келісер ме едің?" dur={len('002', 1)} /></Sequence>
     <Sequence from={at('094', 3)} durationInFrames={len('094', 3)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Ескі досыңды кешірер ме едің?" dur={len('094', 3)} /></Sequence>
     <Sequence from={at('095')} durationInFrames={len('095') + 9} name="жазылу"><CallOut text="ЖАЗЫЛ" sub="қоңырауды бас" bell dur={len('095') + 9} /></Sequence>
+    <Soundtrack16 />
   </>
 );
