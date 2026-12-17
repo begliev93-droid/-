@@ -24,7 +24,7 @@ export const shotsE: ShotDef[] = [
   </Bank></Camera>},
   // E03 ҚҰТЛЫҚ «Апырай!» — тапталған шөпті көріп, қолын шайқайды
   {s: 'E03', r: () => <Camera z={[2.3, 2.35]} focus={[1000, 540]}><Meadow id="a16" trampled={1} herd={false}>
-    <Qutlyq x={1000} y={Y} s={SC} yaw={-30} lookAt={600} pitch={[[0, 0], [8, 0.15]]} emo={[[0, 'surprised'], [6, 'angry']]} A={{sh: [[0, 20], [6, 100]], el: 60, hand: 'open'}} />
+    <Qutlyq x={1000} y={Y} s={SC} yaw={-30} lookAt={600} pitch={[[0, 0], [8, 0.15]]} emo={[[0, 'surprised'], [6, 'angry']]} A={{sh: [[0, 20], [6, 75]], el: 15, hand: 'open'}} />
   </Meadow></Camera>},
   // E04 ҚАРАБАЙ «Һм!» — қабағын түйіп, бұрылады
   {s: 'E04', r: () => <Camera z={[2.3, 2.35]} focus={[860, 540]}><Meadow id="a16" trampled={1} herd={false}>
@@ -39,7 +39,7 @@ export const shotsE: ShotDef[] = [
     <Qutlyq x={1050} y={Y} s={SC} yaw={-30} lookAt={600} pitch={laughP(0.08)} emo="laugh" A={{sh: 30, el: 110, ab: 20, hand: 'chest'}} />
   </Aul></Camera>},
   // E07 ТӨЛЕУ «Ыһ... ыһ...» — өкси жылайды
-  {s: 'E07', r: () => <Camera z={[2.4, 2.45]} focus={[880, 600]}><Bank id="a29" n={3}>
+  {s: 'E07', r: () => <Camera z={[2.4, 2.45]} focus={[880, 790]}><Bank id="a29" n={3}>
     <Toleu x={880} y={Y} s={SC} yaw={30} lookAt={1200} pitch={[[0, 0.15], [8, 0.1], [16, 0.17], [24, 0.1], [32, 0.15]]} emo="cry" A={{sh: 40, el: 140, hand: 'fist'}} />
   </Bank></Camera>},
   // E08 ЖОЛБАСШЫ «Һе-һе...» — жымиып күледі
@@ -47,7 +47,7 @@ export const shotsE: ShotDef[] = [
     <Zholbasshy x={1000} y={Y} s={SC} yaw={-30} lookAt={600} pitch={laughP(0.04)} emo="warm" A={{sh: 25, el: 25, hand: 'hold'}} item={<Staff />} />
   </Bank></Camera>},
   // E09 АҚЖОЛ «Һһ...» — тынысын ішіне тартады
-  {s: 'E09', r: () => <Camera z={[2.4, 2.45]} focus={[700, 560]}><Qozy id="b42">
+  {s: 'E09', r: () => <Camera z={[2.4, 2.45]} focus={[700, 760]}><Qozy id="b42">
     <Akzhol x={700} y={1000} s={SC} pose="crouch" yaw={30} lookAt={1400} pitch={[[0, 0], [10, -0.06]]} emo="scared" A={{sh: 30, el: 120, hand: 'chest'}} />
   </Qozy></Camera>},
   // E10 АҚЖОЛ «Шү, жануар!» — атты тебініп, қамшы сілтейді
@@ -84,7 +84,7 @@ export const shotsE: ShotDef[] = [
     <Akzhol x={1020} y={Y} s={SC} yaw={-30} lookAt={700} pitch={[[0, 0], [10, 0.08]]} emo="moved" />
   </Bank></Camera>},
   // E18 ТӨЛЕУ «Ай-ай-ай!» — суға сүйретіледі
-  {s: 'E18', r: () => { const f = F(); return <Camera z={[2.0, 2.05]} focus={[1000, 600]} shake={[0, 9999]} shakeAmp={3}><Bank id="c96" n={1}>
+  {s: 'E18', r: () => { const f = F(); return <Camera z={[2.0, 2.05]} focus={[1040, 800]} shake={[0, 9999]} shakeAmp={3}><Bank id="c96" n={1}>
     <Toleu x={950 + f * 1.5} y={Y} s={SC} pose="walk" walkSp={0.35} yaw={30} lookAt={1500} lean={22} emo="scared" A={{sh: 80, el: 10, hand: 'hold'}} B={{sh: 75, el: 15, hand: 'grip'}} item={<Rod s={1.2} r={75} bend={1} line={180} />} />
   </Bank></Camera>; }},
   // E19 АҚЖОЛ «Ха-ха! Ұста, Төлеу!» — Төлеуді белінен ұстап, күледі
