@@ -1,0 +1,16 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **esenbuga** — Есен-Бұға хан: Moghul khan, measured authoritative voice, slight foreign accent.
+- **kerey** — Керей сұлтан, 50: Wise elder sultan, calm low baritone, just and firm.
+- **abulkhair** — Әбілқайыр хан: Powerful khan, cold contemptuous deep voice.
+- **akzhol** — Ақжол, 18: Young man, 18, sincere; brave, disciplined, warm with his mother.
+- **ana** — Анасы, 40: Kazakh mother, 40, soft warm voice, calm and wise.
+- **toleu** — Төлеу, 8: Little boy, 8, bright lively voice; tearful in 030.
+- **qutlyq** — Құтлық, 60 (моғол малшысы): Old Moghul herder, 60, gruff weathered voice, slight accent; angry first, then friendly and laughing.
+- **qarabai** — Қарабай, 50: Stout elder, thick gruff booming voice, hot-tempered but kind.
+- **zholbasshy** — Жолбасшы қарт: Old guide, dry raspy unhurried voice, kind humor.
+- **zhanibek** — Жәнібек сұлтан, 35: Bold young sultan, energetic baritone, decisive and generous.
+- **bekbolat** — Бекболат, 18: Young man, 18 (different from Akzhol), ashamed and quiet first, joyful later.
+- **shabarman** — Шабарман, 30: Messenger, 30, out of breath, loud announcement.
+- **zhanbai** — Жанбай, 45: Thin elder, sharp higher voice; here worried, then warm.
+- **asan** — Асан қайғы, 70: Old bard-philosopher, slow deep raspy voice.
