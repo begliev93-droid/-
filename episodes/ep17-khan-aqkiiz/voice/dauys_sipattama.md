@@ -1,13 +1,13 @@
 # Дауыс сипаттамасы (EN — генераторға)
 - **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
-- **bekbolat** — Бекболат, 19: Young man, 19 (different from Akzhol), out of breath with urgent news, then sad.
-- **akzhol** — Ақжол, 19: Young man, 19, sincere; angry and torn at first, then forgiving and warm.
-- **qarabai** — Қарабай, 52: Stout elder, thick gruff booming voice, hot-tempered but kind.
-- **ana** — Анасы, 42: Kazakh mother, 42, soft warm voice, calm and wise.
-- **zhanibek** — Жәнібек, 37: Bold sultan, energetic baritone, decisive and generous.
-- **zhanbai** — Жанбай, 47: Thin elder, sharp higher voice, reasonable.
 - **toleu** — Төлеу, 9: Little boy, 9, bright lively voice; shy and kind with the girl, funny at the end.
 - **zholbasshy** — Жолбасшы қарт: Old guide, dry raspy unhurried voice, kind humor.
-- **kerey** — Керей, 52: Wise elder sultan, calm low baritone, just and firm; solemn when proclaimed khan.
-- **salyqshy** — Салықшы, 45: Former tax collector, 45, once harsh; now broken, weak, ashamed, voice trembling, cries at the end.
+- **qarabai** — Қарабай, 52: Stout elder, thick gruff booming voice, hot-tempered but kind.
+- **zhanbai** — Жанбай, 47: Thin elder, sharp higher voice, reasonable.
+- **kerey** — Керей: Wise elder sultan, calm low baritone, just and firm; solemn when proclaimed khan.
+- **zhanibek** — Жәнібек, 37: Bold sultan, energetic baritone, decisive and generous.
 - **asan** — Асан қайғы, 70: Old bard-philosopher, slow deep raspy voice.
+- **bekbolat** — Бекболат, 19: Young man, 19 (different from Akzhol), out of breath with urgent news, then sad.
+- **akzhol** — Ақжол: Young man, 19, sincere; angry and torn at first, then forgiving and warm.
+- **ana** — Анасы, 42: Kazakh mother, 42, soft warm voice, calm and wise.
+- **salyqshy** — Салықшы, 45: Former tax collector, 45, once harsh; now broken, weak, ashamed, voice trembling, cries at the end.
