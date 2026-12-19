@@ -13,7 +13,7 @@ export type Pose2 = 'stand' | 'walk' | 'run' | 'sitX' | 'sitThrone' | 'kneel' | 
 export type Arm = {sh?: KF | number; el?: KF | number; ab?: KF | number; hand?: Hand2};
 export type PersonP = {look: Look2; x: number; y: number; s?: number; name?: string;
   yaw?: KF | number; head?: KF | number; pitch?: KF | number; roll?: KF | number; lookAt?: number;
-  pose?: Pose2; walkSp?: number; phase?: number; lean?: KF | number;
+  pose?: Pose2; walkSp?: number; phase?: number; lean?: KF | number; hinge?: number;
   A?: Arm; B?: Arm; // A — көрерменге жақын қол, B — арғы қол
   emo?: string | Partial<Emo> | [number, string | Partial<Emo>][]; voice?: string; gest?: boolean; blink?: boolean | number; hatOff?: KF | number;
   item?: React.ReactNode; itemB?: React.ReactNode; shadow?: boolean};
@@ -90,6 +90,7 @@ export const Person: React.FC<PersonP> = (p) => {
   if (pose === 'ride') { thN = 52; knN = 62; thF = 46; knF = 58; hipDrop = 60 * legK; }
   if (pose === 'sitX') { hipDrop = (thighL + shinL - 18) * 1.0; }
   if (pose === 'bow') { tilt += 12; }
+  const hg = p.hinge ?? 0; if (hg && pose === 'stand') { thN += hg * 0.5; thF += hg * 0.5; knN += hg; knF += hg; hipDrop += (thighL + shinL) * (1 - Math.cos(rad(hg * 0.5))); }
   const hipY = ankleY - shinL - thighL + hipDrop + bob; const sx = sway * (pose === 'stand' ? 1 : 0.2);
   // кеуде қималары
   const shY = hipY - 118 * torsoK + breathe * 0.4, chY = hipY - 88 * torsoK, waY = hipY - 42 * torsoK;
@@ -192,9 +193,9 @@ export const Person: React.FC<PersonP> = (p) => {
     </defs>
     {(p.shadow ?? true) && <ellipse cx={0} cy={2} rx={pose === 'sitX' ? 95 : 60 * bw} ry={9} fill="rgba(10,6,2,0.22)" />}
     {tilted(<>
-      {drawArm(AB, true, 'ab', p.itemB)}
+      <g transform={`rotate(${hg},0,${hipY})`}>{drawArm(AB, true, 'ab', p.itemB)}</g>
       {pose === 'sitX' ? sitX : <>{legEl(LF, true, 'lf')}{legEl(LN, false, 'ln')}</>}
-      {skirt && <g><path d={skirt} fill={fillOf(coatC)} stroke={ink(coatC)} strokeWidth={lw} strokeLinejoin="round" />
+      {skirt && <g transform={`rotate(${hg * 0.45},0,${hipY})`}><path d={skirt} fill={fillOf(coatC)} stroke={ink(coatC)} strokeWidth={lw} strokeLinejoin="round" />
         <clipPath id={`${uid}sk`}><path d={skirt} /></clipPath>
         <g clipPath={`url(#${uid}sk)`}>
           <rect x={-200} y={waY} width={400} height={-waY} fill={`url(#${uid}sh)`} />
@@ -206,7 +207,7 @@ export const Person: React.FC<PersonP> = (p) => {
         </g>
         {coatOpen && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 20} ${hemY + 4}`} stroke={ink(coatC)} strokeWidth={lw * 0.8} />}
       </g>}
-      <g transform={`translate(${sx * 0.5},0) rotate(${leanN * 0.3 + (pose === 'walk' ? 2 : 0)},0,${hipY})`}>
+      <g transform={`translate(${sx * 0.5},0) rotate(${leanN * 0.3 + (pose === 'walk' ? 2 : 0) + hg},0,${hipY})`}>
         <path d={torso} fill={fillOf(coatC === Lk.shirt && C.kind === 'shirt' ? Lk.shirt : C.kind === 'kamzol' ? Lk.shirt : coatC)} stroke={ink(coatC)} strokeWidth={lw} strokeLinejoin="round" />
         <clipPath id={`${uid}to`}><path d={torso} /></clipPath>
         <g clipPath={`url(#${uid}to)`}>
@@ -238,7 +239,7 @@ export const Person: React.FC<PersonP> = (p) => {
           <Face L={F} e={e} v={v} yaw={faceYaw} pitch={pitchV} blink={bl} hu={hu} id={uid + 'f'} hat={Lk.hat} t={t} hatOff={kf(f0, p.hatOff, 0)} />
         </g>
       </g>
-      {drawArm(AA, false, 'aa', p.item)}
+      <g transform={`rotate(${hg},0,${hipY})`}>{drawArm(AA, false, 'aa', p.item)}</g>
     </>)}
   </g>;
 };

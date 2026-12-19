@@ -23,15 +23,51 @@ export const CouncilScene: React.FC<{id?: string; k?: Record<string, unknown>; z
   <Zhanbai x={1500} y={Y + 10} s={SC} pose="sitX" yaw={-40} lookAt={960} emo="calm" {...ja} />
   {extra}
 </Council>;
-// ақ киіз көтеру: lift 0..1
-export const Raise: React.FC<{lift?: number; id?: string; kerey?: Record<string, unknown>; cheer?: number; holders?: boolean}> = ({lift = 0, id = 'rz', kerey = {}, cheer = 9999, holders = true}) => { const up = lift * 170; const arm = 100 + lift * 65;
+// ақ киіз көтеру: lift 0 — төртеуі еңкейіп бұрыштардан ұстайды (киіз жерде), 1 — бастарынан асыра көтерілген
+const cl = (x: number) => Math.max(0, Math.min(1, x)); const sm = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
+const mixN = (a: number, b: number, t: number) => a + (b - a) * t;
+// қолдың нүктесі — p2 Person геометриясымен бірдей есеп (hinge = белден еңкею)
+const rd = (d: number) => d * Math.PI / 180;
+type Hold = {x: number; y: number; s: number; h: number; bw: number; yaw: number};
+const handPt = (H: Hold, hg: number, sh: number, el: number): [number, number] => {
+  const S = H.s * H.h, dir = H.yaw >= 0 ? 1 : -1, bA = Math.abs(H.yaw), cB = Math.cos(rd(bA)), sB = Math.sin(rd(bA));
+  const hipY = -224 + 212 * (1 - Math.cos(rd(hg * 0.5))), shY = hipY - 118, sw = 46 * H.bw, ab = 6;
+  const one = (side: 'A' | 'B'): [number, number] => { const root: [number, number] = side === 'A' ? [-sw * 0.92 * cB + 4 * sB, shY + 10] : [sw * 0.92 * cB - 4 * sB, shY + 10]; const latX = side === 'A' ? -cB : cB;
+    const dv = (a: number) => ({x: Math.sin(rd(a)) * Math.cos(rd(ab)) * sB + Math.sin(rd(ab)) * latX, y: Math.cos(rd(a)) * Math.cos(rd(ab))});
+    const d1 = dv(sh), d2 = dv(sh + el); const lx = root[0] + d1.x * 84 + d2.x * 88, ly = root[1] + d1.y * 84 + d2.y * 88;
+    const c = Math.cos(rd(hg)), sn = Math.sin(rd(hg)); const rx = lx * c - (ly - hipY) * sn, ry = hipY + lx * sn + (ly - hipY) * c;
+    return [H.x + S * dir * rx, H.y + S * ry]; };
+  const A = one('A'), B = one('B'); return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; };
+const HB: Hold[] = [{x: 600, y: 880, s: 0.95, h: 1.02, bw: 0.9, yaw: 40}, {x: 1330, y: 880, s: 0.95, h: 0.99, bw: 0.9, yaw: -40}];
+const HF: Hold[] = [{x: 500, y: 1065, s: 1.15, h: 1.06, bw: 1.08, yaw: 45}, {x: 1430, y: 1065, s: 1.15, h: 1.0, bw: 1, yaw: -45}];
+// қозғалыс: grab 0→1 — еңкейіп бұрыштан ұстау; lift 0→1 — тіктеліп, бастан асыра көтеру
+const HG = 44; const pose4 = (g: number, p: number) => { const hg = HG * sm(g) * (1 - sm(p / 0.3)); const wa = mixN(8, 16, sm(g)) + (p > 0 ? mixN(0, 160, sm(p)) : 0); return {hg, sh: wa + hg, el: mixN(14, 6, sm(g)) + 8 * p}; };
+const qd = (a: number[], b: number[], m: number[]) => `Q ${2 * m[0] - (a[0] + b[0]) / 2} ${2 * m[1] - (a[1] + b[1]) / 2} ${b[0]} ${b[1]}`;
+export const Felt4: React.FC<{bl: number[]; br: number[]; fl: number[]; fr: number[]; down: number}> = ({bl, br, fl, fr, down}) => {
+  // down 1 = жерде жатыр (ортасы жерге тиеді), 0 = керілген
+  const gB = 905, gF = 1000; const mB = [(bl[0] + br[0]) / 2, mixN((bl[1] + br[1]) / 2 + 22, gB, down)], mF = [(fl[0] + fr[0]) / 2, mixN((fl[1] + fr[1]) / 2 + 30, gF, down)];
+  const mL = [(bl[0] + fl[0]) / 2 - 8, (bl[1] + fl[1]) / 2 + mixN(14, 34, down)], mR = [(br[0] + fr[0]) / 2 + 8, (br[1] + fr[1]) / 2 + mixN(14, 34, down)];
+  const edge = `M ${bl[0]} ${bl[1]} ${qd(bl, br, mB)} ${qd(br, fr, mR)} ${qd(fr, fl, mF)} ${qd(fl, bl, mL)} Z`;
+  const off = (q: number[], d: number) => [q[0], q[1] + d]; const mF2 = off(mF, 18);
+  return <g>
+    <path d={edge} fill="#FBF7EE" stroke="#8A7A5A" strokeWidth={4} />
+    <path d={`M ${fl[0]} ${fl[1]} ${qd(fl, fr, mF)} L ${fr[0] - 2} ${fr[1] + 18} ${qd(off(fr, 18), off(fl, 18), mF2)} Z`} fill="#E8E0CC" stroke="#8A7A5A" strokeWidth={3} />
+    <path d={`M ${fl[0] + 14} ${fl[1] + 9} ${qd([fl[0] + 14, fl[1] + 9], [fr[0] - 14, fr[1] + 9], off(mF, 9))}`} stroke="#B82A2A" strokeWidth={7} fill="none" />
+  </g>; };
+export const Raise: React.FC<{lift?: number; grab?: number; id?: string; kerey?: Record<string, unknown>; cheer?: number; holders?: boolean}> = ({lift = 0, grab = 1, id = 'rz', kerey = {}, cheer = 9999, holders = true}) => {
+  const p = cl(lift), g = p > 0 ? 1 : cl(grab); const P = pose4(g, p), P0 = pose4(1, 0);
+  const at = (H: Hold) => handPt(H, P.hg, P.sh, P.el); const rest = (H: Hold) => handPt(H, P0.hg, P0.sh, P0.el);
+  // жерде жатқан бұрыштар → қолға ілінген бұрыштар (grab 0.75→1)
+  const gk = sm((g - 0.75) / 0.25); const gnd = (H: Hold, i: number) => { const r = rest(H); return [r[0] + (i % 2 ? 25 : -25), i < 2 ? 900 : 1012]; };
+  const [bl, br, fl, fr] = [...HB, ...HF].map((H, i) => { const a = at(H), z = gnd(H, i); return [mixN(z[0], a[0], gk), mixN(z[1], a[1], gk)]; });
+  const down = 1 - sm(p / 0.25); const cy = mixN(952, ((bl[1] + br[1]) / 2 + 22 + (fl[1] + fr[1]) / 2 + 30) / 2, 1 - down);
+  const arm = {sh: P.sh, el: P.el, hand: 'grip' as const}; const up = p > 0.5;
+  const who = (C: typeof Zhanbai, H: Hold, k: string, look: number) => <C key={k} x={H.x} y={H.y} s={H.s} yaw={H.yaw} hinge={P.hg} lookAt={up ? 965 : look} pitch={P.hg / 160 - (up ? 0.12 : 0)} emo={up ? 'joy' : 'determined'} A={arm} B={arm} />;
   return <FeltField id={id} cheer={cheer}>
-    {holders && <><Zhanbai x={600} y={980} s={1.0} yaw={30} lookAt={960} emo="joy" A={{sh: arm, el: 10, hand: 'grip'}} B={{sh: arm, el: 10, hand: 'grip'}} />
-      <Bekbolat x={1330} y={980} s={1.0} yaw={-30} lookAt={960} emo="joy" A={{sh: arm, el: 10, hand: 'grip'}} B={{sh: arm, el: 10, hand: 'grip'}} /></>}
-    <g transform={`translate(0,${-up})`}><AqKiiz x={965} y={860} w={760} d={100} sag={22} />
-      <Kerey x={965} y={850} s={0.85} pose="sitX" yaw={0} lookAt={960} emo="moved" A={{sh: 40, el: 120, ab: 20, hand: 'chest'}} B={{sh: 30, el: 50, hand: 'relax'}} {...kerey} /></g>
-    {holders && <><Qarabai x={590} y={1075} s={1.15} yaw={30} lookAt={960} emo="joy" A={{sh: arm, el: 10, hand: 'grip'}} B={{sh: arm, el: 10, hand: 'grip'}} />
-      <Akzhol x={1340} y={1075} s={1.15} yaw={-30} lookAt={960} emo="joy" A={{sh: arm, el: 10, hand: 'grip'}} B={{sh: arm, el: 10, hand: 'grip'}} /></>}
+    {holders && <>{who(Zhanbai, HB[0], 'zb', 1100)}{who(Bekbolat, HB[1], 'bb', 820)}</>}
+    <Felt4 bl={bl} br={br} fl={fl} fr={fr} down={down} />
+    <Kerey x={965} y={cy + 6} s={0.8} pose="sitX" yaw={0} lookAt={960} emo="moved" A={{sh: 40, el: 120, ab: 20, hand: 'chest'}} B={{sh: 30, el: 50, hand: 'relax'}} {...kerey} />
+    {holders && <>{who(Qarabai, HF[0], 'qb', 1100)}{who(Akzhol, HF[1], 'aj', 820)}</>}
   </FeltField>; };
 
 export const shotsA: ShotDef[] = [
@@ -127,15 +163,15 @@ export const shotsA: ShotDef[] = [
     <Folk i={231} kind="woman" x={600} y={Y} s={SC} yaw={30} lookAt={965} emo="joy" /><Folk i={232} kind="oldman" x={1340} y={Y} s={SC} yaw={-30} lookAt={965} emo="warm" A={{sh: 20, el: 15, hand: 'grip'}} />
   </FeltField></Camera><KeyWord text="ДӘСТҮР БОЙЫНША" at={wf('023', 'дәстүр бойынша')} dur={100} y={190} stagger={0} /><Stamp kind="дерек" src="этнографиялық деректер" /></>; }},
   // 024 төрт адам бұрыштарды ұстайды; есімдер
-  {s: '024', r: () => <><Camera z={[1.15, 1.2]} focus={[960, 760]}><Raise id="r24" /></Camera>
+  {s: '024', r: () => <><Camera z={[1.15, 1.2]} focus={[960, 760]}><Raise id="r24" grab={(F() - 6) / 45} /></Camera>
     <NameTag name="ЖАНБАЙ" role="ақсақал" at={wf('024', 'Жанбай')} dur={70} x={90} y={300} c="#6A8A4A" />
     <NameTag name="ҚАРАБАЙ" role="батыр" at={wf('024', 'Қарабай')} dur={70} x={90} y={860} c="#B85A2A" />
     <NameTag name="БЕКБОЛАТ" role="жаңа келген" at={wf('024', 'Бекболат')} dur={70} x={90} y={300} c="#4A6A8A" align="right" />
     <NameTag name="АҚЖОЛ" role="жастардан" at={wf('024', 'Ақжол')} dur={70} x={90} y={860} c="#E8A13A" align="right" /></>},
   // 025 ҚАРАБАЙ: «Бір, екі, үш!» — Керей көкке көтеріледі
-  {s: '025', r: () => { const t = wf('025', 'үш'); const l = Math.max(0, Math.min(1, (F() - t) / 14)); return <Camera z={[1.15, 1.2]} focus={[960, 700]}><Raise id="r24" lift={l} cheer={t} /></Camera>; }},
+  {s: '025', r: () => { const t = wf('025', 'үш'); const k = Math.max(0, Math.min(1, (F() - t) / 30)); const l = 0.55 * k * k * (3 - 2 * k); return <Camera z={[1.15, 1.2]} focus={[960, 700]}><Raise id="r24" lift={l} cheer={t} /></Camera>; }},
   // 026 КЕРЕЙ киіз үстінде, халыққа қарап
-  {s: '026', r: () => <Camera z={[1.9, 1.95]} focus={[965, 560]}><Raise id="r24" lift={1} cheer={0} kerey={{emo: [[0, 'moved'], [wf('026', 'Бірақ'), 'determined']], A: {sh: [[0, 40], [wf('026', 'Бірақ'), 60]], el: [[0, 120], [wf('026', 'Бірақ'), 40]], ab: 20, hand: 'palmUp'}}} /></Camera>},
+  {s: '026', r: () => <Camera z={[1.7, 1.75]} focus={[965, 430]}><Raise id="r24" lift={1} cheer={0} kerey={{emo: [[0, 'moved'], [wf('026', 'Бірақ'), 'determined']], A: {sh: [[0, 40], [wf('026', 'Бірақ'), 60]], el: [[0, 120], [wf('026', 'Бірақ'), 40]], ab: 20, hand: 'palmUp'}}} /></Camera>},
   // 027 КЕРЕЙ киізден түсіп, бір қарияның қолын алады
   {s: '027', r: () => <Camera z={[1.6, 1.65]} focus={[960, 560]}><FeltField id="f27" cheer={0}>
     <AqKiiz x={600} y={960} w={500} d={80} sag={8} />

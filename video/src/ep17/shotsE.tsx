@@ -30,7 +30,7 @@ export const shotsE: ShotDef[] = [
     <Zhanibek x={1150} y={Y} s={SC} yaw={-30} lookAt={900} pitch={laughP(0.04)} emo="laugh" />
   </Council></Camera>},
   // E05 ҚАРАБАЙ «Ыһ-һ!» — күшеніп көтереді
-  {s: 'E05', r: () => <Camera z={[1.6, 1.65]} focus={[760, 640]}><Raise id="r24" lift={Math.min(1, F() / 12)} cheer={0} /></Camera>},
+  {s: 'E05', r: () => <Camera z={[1.45, 1.5]} focus={[800, 500]}><Raise id="r24" lift={0.55 + 0.45 * Math.min(1, F() / 24)} cheer={0} /></Camera>},
   // E06 ЖӘНІБЕК «Ха-ха! Хан Керей!» — қолын көкке көтереді
   {s: 'E06', r: () => <Camera z={[1.9, 1.95]} focus={[1300, 560]}><FeltField id="r24" cheer={0}>
     <Zhanibek x={1300} y={Y} s={SC} yaw={-25} lookAt={960} pitch={-0.1} emo="laugh" A={{sh: [[0, 60], [10, 165]], el: 10, hand: 'fist'}} />
