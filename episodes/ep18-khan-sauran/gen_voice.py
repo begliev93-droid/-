@@ -7,13 +7,13 @@ K = {'НАРРАТОР':'narrator','АҚЖОЛ':'akzhol','АНАСЫ':'ana','К�
      'ҚАРАБАЙ':'qarabai','БЕКБОЛАТ':'bekbolat','ШЕЙХ':'sheikh','ШАЙБАНИ':'shaybani','ЕРЕНШІ':'erenshi','ШЕБЕР':'sheber','АЙША':'aisha'}
 VD = {  # голос: (кейіпкер, сипаттама, EN)
  'narrator':('Нарратор','ep12–17-дегімен БІРДЕЙ (арнаның дауысы)','Calm, warm, dramatic male storyteller, deep baritone, measured pace.'),
- 'akzhol':('Ақжол, ≈33–36','ep18-дегі ДАУЫС, тағы сәл есейген: салмақты ер адам; Айшамен ұялып сөйлейді, анасымен жылы','Same voice as before, now a mature man about 34: steady, warm, a little lower; shy and tender with Aisha.'),
- 'ana':('Анасы, ≈56–60','ep18-дегі ДАУЫС, сәл егде: жұмсақ, дана; немересіне өте нәзік','Kazakh mother now about 58, same soft warm voice slightly older; wise, very tender to her newborn grandson.'),
+ 'akzhol':('Ақжол, ≈33–36','ep17-дегі ДАУЫС, тағы сәл есейген: салмақты ер адам; Айшамен ұялып сөйлейді, анасымен жылы','Same voice as before, now a mature man about 34: steady, warm, a little lower; shy and tender with Aisha.'),
+ 'ana':('Анасы, ≈56–60','ep17-дегі ДАУЫС, сәл егде: жұмсақ, дана; немересіне өте нәзік','Kazakh mother now about 58, same soft warm voice slightly older; wise, very tender to her newborn grandson.'),
  'kerey':('Керей, қарт хан','ep14–17-дегі ДАУЫС, бірақ ҚАРТАЙҒАН: сабырлы, дана, баяу','Same wise khan, now an old man: calm, slower, deep and gentle.'),
  'zhanibek':('Жәнібек, қарт','ep14–17-дегі ДАУЫС, қартайған: кеңесте нық; ұлы өлгенде — қайғылы, үні дірілдейді','Same bold sultan, now older; firm in council, then broken with grief, voice trembling.'),
  'toleu':('Төлеу, ≈20','ЕНДІ БОЗБАЛА: жігерлі, асығыс, әзілқой; жеңілгенде ренжіген; соңында құдықта шыңғырады','Young man about 20, eager, impulsive, funny; frustrated after defeat, sad at the grave, panicked and comic at the end.'),
  'qarabai':('Қарабай, ≈54','ep15–17-дегімен БІРДЕЙ, сәл қартайған: жуан, қызба, ақкөңіл','Stout elder, thick gruff booming voice, hot-tempered but kind, a bit older.'),
- 'bekbolat':('Бекболат, ≈27','ep18-дегі ДАУЫС: ойлы, байсалды жігіт','Thoughtful man about 27, calm and reflective.'),
+ 'bekbolat':('Бекболат, ≈27','ep17-дегі ДАУЫС: ойлы, байсалды жігіт','Thoughtful man about 27, calm and reflective.'),
  'sheikh':('Шейх (АҢЫЗ)','ЖАҢА: қарт дінбасы, асықпайтын, жұмсақ, мағыналы','Old Sufi sheikh, slow, soft, meaningful voice, gentle authority.'),
  'shaybani':('Мұхаммед Шайбани, 19','ЖАҢА: жас, тәкаппар, суық, ақылды; жымиып сөйлейді','Young prince of 19, proud, cold and clever, speaks with a slight smirk.'),
  'erenshi':('Еренші сұлтан, ≈30','ЖАҢА: Жәнібектің үлкен ұлы; нық, әмірлі, әділ қолбасшы','Sultan about 30, commanding, firm and just battlefield voice.'),
