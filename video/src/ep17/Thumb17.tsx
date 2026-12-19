@@ -20,7 +20,7 @@ const zoom = (s: number, cx: number, cy: number) => `translate(960,540) scale(${
 export const Thumb17: React.FC<{v: 'A' | 'B' | 'C'}> = ({v}) => { loadFonts();
   return <AbsoluteFill style={{backgroundColor: '#000'}}><svg width={1920} height={1080} viewBox="0 0 1920 1080">
     {v === 'A' && <g>
-      <g transform={zoom(1.75, 1180, 470)}><Raise id="ta" lift={1} cheer={0} kerey={{emo: 'determined', lookAt: 1600, A: {sh: 60, el: 40, ab: 20, hand: 'palmUp'}}} /></g>
+      <g transform={zoom(1.75, 760, 420)}><Raise id="ta" lift={1} cheer={0} kerey={{emo: 'determined', lookAt: 1600, A: {sh: 60, el: 40, ab: 20, hand: 'palmUp'}}} /></g>
       <T lines={['ХАН', 'БОЛАСЫҢ', 'БА?!']} accent={2} x={60} y0={40} maxW={620} />
       <Badge />
       <Vignette id="tav" k={1.1} />
@@ -35,11 +35,11 @@ export const Thumb17: React.FC<{v: 'A' | 'B' | 'C'}> = ({v}) => { loadFonts();
       <Vignette id="tbv" k={1.2} />
     </g>}
     {v === 'C' && <g>
-      <g transform={zoom(1.3, 1060, 560)}><FeltField id="tc" t="sunset" crowd={false}>
+      <g transform={zoom(1.45, 1000, 520)}><FeltField id="tc" t="sunset" crowd={false}>
         <HayStack x={1600} y={960} s={0.7} />
         <Qarabai x={760} y={1010} s={1.15} yaw={30} lookAt={1100} pitch={-0.2} emo="laugh" A={{sh: 160, el: 10, hand: 'open'}} B={{sh: 150, el: 15, hand: 'open'}} />
         <Bekbolat x={1360} y={1010} s={1.1} yaw={-30} lookAt={1100} pitch={-0.2} emo="laugh" A={{sh: 160, el: 10, hand: 'open'}} B={{sh: 150, el: 15, hand: 'open'}} />
-        <Toleu x={1080} y={560} s={1.0} pose="sitX" yaw={0} emo="scared" A={{sh: 165, el: 10, hand: 'open'}} B={{sh: 165, el: 10, hand: 'open'}} />
+        <Toleu x={1080} y={560} s={1.15} pose="sitX" yaw={0} emo="scared" A={{sh: 165, el: 10, hand: 'open'}} B={{sh: 165, el: 10, hand: 'open'}} />
       </FeltField></g>
       <T lines={['ТЫМ', 'ЖОҒАРЫ!']} accent={1} x={60} y0={40} maxW={560} />
       <Badge />

@@ -169,7 +169,7 @@ export const shotsA: ShotDef[] = [
     <NameTag name="БЕКБОЛАТ" role="жаңа келген" at={wf('024', 'Бекболат')} dur={70} x={90} y={300} c="#4A6A8A" align="right" />
     <NameTag name="АҚЖОЛ" role="жастардан" at={wf('024', 'Ақжол')} dur={70} x={90} y={860} c="#E8A13A" align="right" /></>},
   // 025 ҚАРАБАЙ: «Бір, екі, үш!» — Керей көкке көтеріледі
-  {s: '025', r: () => { const t = wf('025', 'үш'); const k = Math.max(0, Math.min(1, (F() - t) / 30)); const l = 0.55 * k * k * (3 - 2 * k); return <Camera z={[1.15, 1.2]} focus={[960, 700]}><Raise id="r24" lift={l} cheer={t} /></Camera>; }},
+  {s: '025', r: () => { const t = wf('025', 'үш'); const k = Math.max(0, Math.min(1, (F() - t) / 30)); const l = 0.12 * k * k * (3 - 2 * k); return <Camera z={[1.15, 1.2]} focus={[960, 700]}><Raise id="r24" lift={l} cheer={t} /></Camera>; }},
   // 026 КЕРЕЙ киіз үстінде, халыққа қарап
   {s: '026', r: () => <Camera z={[1.7, 1.75]} focus={[965, 430]}><Raise id="r24" lift={1} cheer={0} kerey={{emo: [[0, 'moved'], [wf('026', 'Бірақ'), 'determined']], A: {sh: [[0, 40], [wf('026', 'Бірақ'), 60]], el: [[0, 120], [wf('026', 'Бірақ'), 40]], ab: 20, hand: 'palmUp'}}} /></Camera>},
   // 027 КЕРЕЙ киізден түсіп, бір қарияның қолын алады
