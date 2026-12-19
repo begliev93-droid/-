@@ -64,7 +64,7 @@ const MUSIC: Seg[] = [
 ];
 // ❌ жұрт шуы жоқ: тек жеке дыбыстар
 const SFX: Fx[] = [
-  bed(Q('q12_river'), 0, at('004'), 0.2),
+  bed(Q('q12_river'), 0, at('004'), 0.12),
   {src: X('s7_whinny'), from: endOf('001', -0.3), dur: 60, vol: 0.15},
   bed(X('s8_hooves'), at('006'), endOf('006'), 0.18, 20),
   {src: Q('q16_flag'), from: at('007', 1.0), dur: 90, vol: 0.18},
@@ -73,8 +73,7 @@ const SFX: Fx[] = [
   bed(Q('q17_fire'), at('016'), at('022'), 0.12),
   // ақ киіз
   bed(X('s13_birds'), at('023'), at('029'), 0.1),
-  {src: Z('x1_felt'), from: endOf('025', -0.1), dur: 42, vol: 0.25},
-  {src: Z('x1_felt'), from: endOf('E05', -0.1), dur: 36, vol: 0.18},
+  {src: Z('x1_felt'), from: endOf('E05', -0.1), dur: 30, vol: 0.12},
   {src: Q('q9_camel'), from: at('029', 0.5), dur: 75, vol: 0.18},
   // 1468 хабар
   bed(Q('q1_gallop'), at('032'), endOf('032', -0.5), 0.3, 20),

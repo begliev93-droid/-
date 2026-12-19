@@ -23,12 +23,12 @@ const Stick: React.FC = () => <path d="M 0 -30 L 0 230" stroke="#6A4A2A" strokeW
 // ауыл ортасы (күндіз): Керей ордасының алды
 const AulDay: React.FC<{id?: string; children?: React.ReactNode; t?: 'day' | 'dawn' | 'sunset'}> = ({id = 'ad', children, t = 'day'}) => <Aul t={t} id={id} n={4} far={10}>{children}</Aul>;
 // босқындар жолы (ауылдың батыс шеті, таң)
-const Edge: React.FC<{id?: string; children?: React.ReactNode; kosh?: boolean}> = ({id = 'eg', children, kosh = true}) => <Aul t="dawn" id={id} n={2} far={6}>
+export const Edge: React.FC<{id?: string; children?: React.ReactNode; kosh?: boolean}> = ({id = 'eg', children, kosh = true}) => <Aul t="dawn" id={id} n={2} far={6}>
   {kosh && <HungryKosh x0={80} v={0.3} s={0.42} y={800} n={5} />}
   {children}
 </Aul>;
 // салықшы мен қызы
-const SalyqPair: React.FC<{x: number; s?: number; sal?: Record<string, unknown>; qyz?: Record<string, unknown>}> = ({x, s = SC, sal = {}, qyz = {}}) => <>
+export const SalyqPair: React.FC<{x: number; s?: number; sal?: Record<string, unknown>; qyz?: Record<string, unknown>}> = ({x, s = SC, sal = {}, qyz = {}}) => <>
   <Qyz x={x - 150 * s / SC} y={Y} s={s} yaw={30} lookAt={x - 600} emo="worried" A={{sh: 50, el: 20, hand: 'grip'}} {...qyz} />
   <Salyqshy x={x} y={Y} s={s} yaw={-30} lookAt={x - 600} emo="ashamed" pitch={0.12} B={{sh: 40, el: 20, hand: 'grip'}} {...sal} />
 </>;
