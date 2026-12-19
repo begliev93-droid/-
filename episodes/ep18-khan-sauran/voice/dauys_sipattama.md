@@ -1,0 +1,14 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **toleu** — Төлеу, ≈20: Young man about 20, eager, impulsive, funny; frustrated after defeat, sad at the grave, panicked and comic at the end.
+- **akzhol** — Ақжол, ≈33–36: Same voice as before, now a mature man about 34: steady, warm, a little lower; shy and tender with Aisha.
+- **qarabai** — Қарабай, ≈54: Stout elder, thick gruff booming voice, hot-tempered but kind, a bit older.
+- **kerey** — Керей, қарт хан: Same wise khan, now an old man: calm, slower, deep and gentle.
+- **bekbolat** — Бекболат, ≈27: Thoughtful man about 27, calm and reflective.
+- **ana** — Анасы, ≈56–60: Kazakh mother now about 58, same soft warm voice slightly older; wise, very tender to her newborn grandson.
+- **sheikh** — Шейх (АҢЫЗ): Old Sufi sheikh, slow, soft, meaningful voice, gentle authority.
+- **shaybani** — Мұхаммед Шайбани, 19: Young prince of 19, proud, cold and clever, speaks with a slight smirk.
+- **zhanibek** — Жәнібек, қарт: Same bold sultan, now older; firm in council, then broken with grief, voice trembling.
+- **erenshi** — Еренші сұлтан, ≈30: Sultan about 30, commanding, firm and just battlefield voice.
+- **sheber** — Кәрізші шебер, қарт: Old master of underground water channels, kind, slow, humorous grandfatherly voice.
+- **aisha** — Айша, ≈24: Young woman about 24, soft, warm, slightly playful city girl.
