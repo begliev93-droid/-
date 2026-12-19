@@ -22,7 +22,7 @@ export const Stamp: React.FC<{kind: 'дерек' | 'аңыз'; src?: string; at?
 
 // ── тарихи карта (схема, XV ғ.): Арал, Сырдария, Қаратау, Бетпақдала, Шу, Талас, Балқаш, Ыстықкөл
 type MapP = {route?: number; hi?: ('dk' | 'mog' | 'chu' | 'syr' | 'bet')[]; arrows?: [number, number, number, number, string][]; pins?: string[]; zoom?: [number, number, number]; many?: number; oirat?: number; battle?: boolean};
-const PIN: Record<string, [number, number, string]> = {sygnak: [700, 640, 'Сығанақ'], turk: [860, 730, 'Түркістан'], kozy: [1290, 640, 'Қозыбасы ?'], chu: [1330, 600, 'Шу'], talas: [1200, 700, 'Талас'], aral: [330, 420, 'Арал'], balkhash: [1420, 330, 'Балқаш']};
+const PIN: Record<string, [number, number, string]> = {sygnak: [700, 640, 'Сығанақ'], turk: [860, 730, 'Түркістан'], kozy: [1290, 640, 'Қозыбасы ?'], chu: [1330, 600, 'Шу'], talas: [1200, 700, 'Талас'], aral: [330, 420, 'Арал'], balkhash: [1420, 330, 'Балқаш'], sauran: [785, 688, 'Сауран'], otyrar: [1010, 822, 'Отырар'], sozaq: [995, 610, 'Созақ']};
 export const HMap: React.FC<MapP> = ({route = 0, hi = [], arrows = [], pins = [], zoom = [960, 540, 1], many = 0, oirat = 0, battle}) => { const f = useCurrentFrame(); const [zx, zy, zs] = zoom;
   const routeD = 'M 700 640 Q 760 560 880 540 Q 1000 520 1090 560 Q 1180 600 1290 630';
   return <g>

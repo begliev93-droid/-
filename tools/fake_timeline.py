@@ -3,11 +3,19 @@
 import sys, json, re, math, importlib.util, os
 d, ep = sys.argv[1], sys.argv[2]; ta = sys.argv[3] if len(sys.argv) > 3 else '008'
 spec = importlib.util.spec_from_file_location('lines', f'{d}/lines.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-S, t = [], 0.3
+# эмоциялар (audio/emo.json бар болса) — реплика ретінде қосылады (build_lines сияқты)
+emo = json.load(open(f'{d}/audio/emo.json')) if os.path.exists(f'{d}/audio/emo.json') else {}
+items = []
 for i, (v, txt, *_) in enumerate(m.L):
-    n = f'{i+1:03d}'; dur = len(txt) / (13.5 if v == 'НАРРАТОР' else 14.5) + 0.3
+    n = f'{i+1:03d}'
+    items += [(e, x['voice'], x['text']) for e, x in emo.items() if x.get('before') == n]
+    items.append((n, v, txt))
+    items += [(e, x['voice'], x['text']) for e, x in emo.items() if x.get('after') == n]
+S, t = [], 0.3
+for i, (n, v, txt) in enumerate(items):
+    dur = max(1.0, len(txt) / (13.5 if v == 'НАРРАТОР' else 14.5) + 0.3)
     S.append({'id': n, 'voice': v, 'start': round(t, 3), 'end': round(t + dur, 3), 'chapter': m.CH.get(n), 'text': txt})
-    t += dur + (0.6 if v != (m.L[i+1][0] if i + 1 < len(m.L) else v) else 0.4)
+    t += dur + (0.6 if v != (items[i+1][1] if i + 1 < len(items) else v) else 0.4)
     if n == ta: t += 4.0
 tot = t + 2
 out = f'video/src/{ep}'
