@@ -26,7 +26,7 @@ const Dast: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 900}) => 
 </g>;
 // бесікті үй іші (072–073, 077–079)
 const Home: React.FC<{children?: React.ReactNode; rock?: number; awake?: number; smile?: number; dagger?: boolean; id?: string}> = ({children, rock = 0.6, awake = 0, smile = 0, dagger, id = 'hm'}) => <AyazIn id={id}>
-  <Besik x={960} y={1000} s={1.0} rock={rock} dagger={dagger ? <g transform="rotate(90)"><Dagger sheath s={1.1} /></g> : undefined}><Swaddle x={10} y={0} s={1.0} awake={awake} smile={smile} /></Besik>
+  <Besik x={960} y={1000} s={1.0} rock={rock} dagger={dagger ? <g transform="rotate(90)"><Dagger sheath s={1.1} /></g> : undefined}><Swaddle x={50} y={-4} s={0.9} awake={awake} smile={smile} /></Besik>
   {children}
 </AyazIn>;
 // кәріз құдығы, шығыр (082–083, E18–E19)

@@ -202,17 +202,24 @@ export const Swaddle: React.FC<{x?: number; y?: number; s?: number; awake?: numb
     {/* қолдары көрпенің үстінде */}
     <circle cx={-66 + hx} cy={-196 - br} r={11} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={2.5} />
     <circle cx={-14 - hx} cy={-200 - br} r={11} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={2.5} />
-    {/* басы: жастықта, бетін көрерменге бұрып */}
-    <g transform="translate(-128,-182)">
-      <circle cx={0} cy={0} r={38} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={3} />
-      <path d="M -38 -6 Q -36 -46 0 -46 Q 36 -46 38 -6 Q 22 -26 0 -26 Q -22 -26 -38 -6 Z" fill="#B82A2A" stroke="#6A1414" strokeWidth={2} />
-      <circle cx={0} cy={-46} r={6} fill="#F2C860" stroke="#8A6A14" strokeWidth={1.5} />
-      <circle cx={-18} cy={10} r={7} fill="#F0A090" opacity={0.6} /><circle cx={18} cy={10} r={7} fill="#F0A090" opacity={0.6} />
-      {awake > 0.5 ? <><circle cx={-11} cy={0} r={4.5} fill="#2A1A0E" /><circle cx={11} cy={0} r={4.5} fill="#2A1A0E" /><circle cx={-10} cy={-1.5} r={1.4} fill="#FFF" /><circle cx={12} cy={-1.5} r={1.4} fill="#FFF" /></>
-        : <><path d="M -17 0 q 6 4 12 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" /><path d="M 5 0 q 6 4 12 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" /></>}
-      <path d="M -2 6 q 2 3 4 0" stroke="#B8806A" strokeWidth={2} fill="none" />
-      <path d={smile > 0 ? 'M -7 16 q 7 7 14 0' : 'M -5 17 q 5 2 10 0'} stroke="#9A4A40" strokeWidth={2.5} fill="none" />
+    {/* басы: жастықта, шалқасынан — беті аспанға қарап (профиль): төбесі солға, иегі оңға, мойны көрпенің астына кіреді */}
+    <g transform="translate(-118,-176)">
+      <path d="M 18 22 Q 34 30 44 14 L 30 36 Z" fill="#E8C0A0" />
+      <ellipse cx={0} cy={0} rx={40} ry={34} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={3} />
+      {/* тақия — төбесінде (сол жақта), жастыққа тиіп */}
+      <path d="M -40 6 Q -46 -30 -14 -36 Q -2 -38 4 -34 Q -18 -20 -22 10 Q -32 18 -40 6 Z" fill="#B82A2A" stroke="#6A1414" strokeWidth={2} />
+      <circle cx={-34} cy={-24} r={5} fill="#F2C860" stroke="#8A6A14" strokeWidth={1.5} />
+      {/* құлақ */}
+      <path d="M -6 4 q 8 -8 14 2 q -4 10 -14 4" fill="#E0B090" stroke="#9A6A4A" strokeWidth={2} />
+      {/* бет сызығы: маңдай → мұрын → ерін → иек (жоғары қарап) */}
+      <path d="M 2 -33 Q 12 -36 16 -38 Q 20 -44 24 -38 Q 28 -34 30 -32 Q 33 -30 31 -28 Q 35 -26 33 -22 Q 40 -16 38 -6" stroke="#9A6A4A" strokeWidth={2.5} fill="#E8C0A0" />
+      {awake > 0.5 ? <><ellipse cx={10} cy={-26} rx={4} ry={3} fill="#2A1A0E" /><circle cx={11} cy={-27} r={1.2} fill="#FFF" /></>
+        : <path d="M 5 -26 q 5 -4 10 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" />}
+      <path d={smile > 0 ? 'M 30 -26 q 4 2 4 6' : 'M 31 -25 q 2 1 2 3'} stroke="#9A4A40" strokeWidth={2.5} fill="none" />
+      <circle cx={14} cy={-14} r={7} fill="#F0A090" opacity={0.55} />
     </g>
+    {/* көрпенің шеті иекті жауып тұр — бас пен дене біртұтас */}
+    <path d={`M -86 -140 Q -84 ${-172 - br} -70 ${-184 - br} Q -60 ${-176 - br} -60 -140 Z`} fill="#F4EEE2" stroke="#A89A80" strokeWidth={2.5} />
   </g>; };
 
 export const Turkestan: React.FC<{t?: TOD; id?: string; children?: React.ReactNode; snow?: boolean}> = ({t = 'day', id = 'tk', children, snow}) => { const f = useCurrentFrame(); const ink = '#4A3420';
