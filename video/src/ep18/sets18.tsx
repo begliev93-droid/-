@@ -185,20 +185,36 @@ export const KarizCut: React.FC<{children?: React.ReactNode; id?: string; water?
 export const karizG = (x: number) => x < 1600 ? 380 + x * 0.27 : 380 + 1600 * 0.27 + (x - 1600) * 0.03;
 export const karizT = (x: number) => 700 + x * 0.072;
 
-// ── бесіктегі сәби: жөргекке оралған, тек беті көрінеді (blink 0..1 — көзін ашады)
-export const Swaddle: React.FC<{x?: number; y?: number; s?: number; awake?: number; smile?: number}> = ({x = 0, y = 0, s = 1, awake = 0, smile = 0}) => { const f = useCurrentFrame(); const br = Math.sin(f * 0.15) * 2;
+// ── бесіктегі сәби: бесікте шалқасынан жатыр — басы (жастықта), денесі көрпенің астында, екі таңғыш, қолдары көрпенің үстінде
+export const Swaddle: React.FC<{x?: number; y?: number; s?: number; awake?: number; smile?: number}> = ({x = 0, y = 0, s = 1, awake = 0, smile = 0}) => { const f = useCurrentFrame(); const br = Math.sin(f * 0.15) * 2.5; const hx = Math.sin(f * 0.07) * 3;
   return <g transform={`translate(${x},${y}) scale(${s})`}>
-    <path d={`M -150 -40 Q -150 ${-90 - br} -60 ${-96 - br} L 120 -96 Q 160 -90 160 -40 Z`} fill="#F2EEE4" stroke="#A89A80" strokeWidth={3} />
-    <path d={`M -100 -94 Q -40 -70 20 -94 M 40 -95 Q 90 -74 130 -92`} stroke="#C8302A" strokeWidth={4} fill="none" opacity={0.7} />
-    <circle cx={-110} cy={-98} r={36} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={3} />
-    <path d="M -146 -104 Q -140 -146 -100 -140 Q -76 -134 -76 -110 Q -90 -126 -120 -124 Q -140 -122 -146 -104 Z" fill="#B82A2A" stroke="#6A1414" strokeWidth={2} />
-    <circle cx={-128} cy={-90} r={7} fill="#F0A090" opacity={0.6} /><circle cx={-92} cy={-90} r={7} fill="#F0A090" opacity={0.6} />
-    {awake > 0.5 ? <><circle cx={-120} cy={-100} r={4} fill="#2A1A0E" /><circle cx={-100} cy={-100} r={4} fill="#2A1A0E" /></>
-      : <><path d="M -126 -100 q 6 4 12 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" /><path d="M -106 -100 q 6 4 12 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" /></>}
-    <path d={smile > 0 ? 'M -116 -84 q 6 6 12 0' : 'M -114 -84 q 4 2 8 0'} stroke="#9A4A40" strokeWidth={2.5} fill="none" />
+    {/* бесіктің іші (қараңғы ойық) */}
+    <path d="M -186 -138 Q 0 -168 186 -138 L 186 -128 Q 0 -150 -186 -128 Z" fill="#3A2010" />
+    {/* жастық */}
+    <ellipse cx={-130} cy={-150} rx={54} ry={20} fill="#E8E0F0" stroke="#8A7A9A" strokeWidth={3} />
+    {/* дене: жөргек + көрпе (аяғы оң жақта, кеудесі тыныс алады) */}
+    <path d={`M -96 -140 Q -92 ${-196 - br} -40 ${-200 - br} Q 40 -204 100 -188 Q 150 -176 162 -150 Q 164 -138 150 -136 L -96 -136 Z`} fill="#F4EEE2" stroke="#A89A80" strokeWidth={3} />
+    <path d={`M -70 -138 Q -64 ${-190 - br} -10 ${-194 - br} Q 60 -196 110 -184 Q 150 -172 156 -146 L 150 -136 L -70 -136 Z`} fill="#B8302A" stroke="#6A1410" strokeWidth={3} />
+    {[-30, 30, 90].map((ox, i) => <path key={i} d={`M ${ox - 16} -168 q 16 -14 32 0 q -16 14 -32 0 Z`} fill="none" stroke="#F2C860" strokeWidth={3} />)}
+    {/* таңғыштар */}
+    <path d={`M -40 -128 L -40 ${-196 - br} M 92 -128 L 92 -188`} stroke="#5A3A1E" strokeWidth={10} strokeLinecap="round" />
+    <path d={`M -40 -128 L -40 ${-196 - br} M 92 -128 L 92 -188`} stroke="#D8A050" strokeWidth={4} strokeLinecap="round" />
+    {/* қолдары көрпенің үстінде */}
+    <circle cx={-66 + hx} cy={-196 - br} r={11} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={2.5} />
+    <circle cx={-14 - hx} cy={-200 - br} r={11} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={2.5} />
+    {/* басы: жастықта, бетін көрерменге бұрып */}
+    <g transform="translate(-128,-182)">
+      <circle cx={0} cy={0} r={38} fill="#E8C0A0" stroke="#9A6A4A" strokeWidth={3} />
+      <path d="M -38 -6 Q -36 -46 0 -46 Q 36 -46 38 -6 Q 22 -26 0 -26 Q -22 -26 -38 -6 Z" fill="#B82A2A" stroke="#6A1414" strokeWidth={2} />
+      <circle cx={0} cy={-46} r={6} fill="#F2C860" stroke="#8A6A14" strokeWidth={1.5} />
+      <circle cx={-18} cy={10} r={7} fill="#F0A090" opacity={0.6} /><circle cx={18} cy={10} r={7} fill="#F0A090" opacity={0.6} />
+      {awake > 0.5 ? <><circle cx={-11} cy={0} r={4.5} fill="#2A1A0E" /><circle cx={11} cy={0} r={4.5} fill="#2A1A0E" /><circle cx={-10} cy={-1.5} r={1.4} fill="#FFF" /><circle cx={12} cy={-1.5} r={1.4} fill="#FFF" /></>
+        : <><path d="M -17 0 q 6 4 12 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" /><path d="M 5 0 q 6 4 12 0" stroke="#5A3A24" strokeWidth={2.5} fill="none" /></>}
+      <path d="M -2 6 q 2 3 4 0" stroke="#B8806A" strokeWidth={2} fill="none" />
+      <path d={smile > 0 ? 'M -7 16 q 7 7 14 0' : 'M -5 17 q 5 2 10 0'} stroke="#9A4A40" strokeWidth={2.5} fill="none" />
+    </g>
   </g>; };
 
-// ── Түркістан: Қожа Ахмет Ясауи кесенесі (Темір тұсында салынған, порталы аяқталмаған — сыртынан ағаш бөренелер шығып тұр)
 export const Turkestan: React.FC<{t?: TOD; id?: string; children?: React.ReactNode; snow?: boolean}> = ({t = 'day', id = 'tk', children, snow}) => { const f = useCurrentFrame(); const ink = '#4A3420';
   return <Land t={t} id={id} horizon={720} mount={false}>
     <g transform="translate(960,700)">

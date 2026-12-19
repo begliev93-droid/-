@@ -10,7 +10,8 @@ import {Sepia} from '../ep15/sets15';
 import {Aul} from '../ep16/sets16';
 import {AyazIn, Land, Yurt13} from '../ep13/sets';
 import {SauranOut, SauranFar, Garden, KarizLine, WinterAul, SnowFall, Staff, Qumyra, Kese, Besik, Swaddle, MudHouse} from './sets18';
-import {Akzhol, Ana, Toleu, Buryndyq, Shaybani, Musa, Sheber, Aisha, Folk, Y, SC} from './common18';
+import {Raise} from '../ep17/shotsA';
+import {Akzhol, Ana, Toleu, Buryndyq, Erenshi, Bekbolat, Qarabai, Shaybani, Musa, Sheber, Aisha, Folk, Y, SC} from './common18';
 
 const sm = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
 // қазақы дастарқан (жерге жайылған): бауырсақ, ет, кесе
@@ -25,7 +26,7 @@ const Dast: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 900}) => 
 </g>;
 // бесікті үй іші (072–073, 077–079)
 const Home: React.FC<{children?: React.ReactNode; rock?: number; awake?: number; smile?: number; dagger?: boolean; id?: string}> = ({children, rock = 0.6, awake = 0, smile = 0, dagger, id = 'hm'}) => <AyazIn id={id}>
-  <Besik x={960} y={1000} s={1.0} rock={rock} dagger={dagger ? <g transform="rotate(90)"><Dagger sheath s={1.1} /></g> : undefined}><Swaddle x={40} y={-10} s={1.0} awake={awake} smile={smile} /></Besik>
+  <Besik x={960} y={1000} s={1.0} rock={rock} dagger={dagger ? <g transform="rotate(90)"><Dagger sheath s={1.1} /></g> : undefined}><Swaddle x={10} y={0} s={1.0} awake={awake} smile={smile} /></Besik>
   {children}
 </AyazIn>;
 // кәріз құдығы, шығыр (082–083, E18–E19)
@@ -116,11 +117,8 @@ export const shotsC: ShotDef[] = [
     {[0, 1, 2].map((i) => <Folk key={i} i={742 + i} kind={(['oldman', 'woman', 'man'] as const)[i]} x={300 + i * 150} y={Y - 20} s={1.0} yaw={20} lookAt={1200} pitch={0.2} emo="sad" />)}
   </Land></Camera></Sepia><Stamp kind="дерек" src="1473–1474-тен ерте емес (болжам)" /></>; }},
   // 075 сепия: Бұрындық ақ киізде
-  {s: '075', r: () => <><Sepia id="sp75"><Camera z={[1.1, 1.15]} focus={[960, 600]}><Aul t="day" id="a75" n={3} far={8}>
-    <g transform={`translate(0,${-sm(F() / 80) * 120})`}><AqKiiz x={960} y={860} w={560} d={80} />
-      <Buryndyq x={960} y={830} s={0.95} pose="sitX" yaw={0} lookAt={960} emo="determined" /></g>
-    {[0, 1, 2, 3, 4, 5].map((i) => <Folk key={i} i={750 + i} kind={(['man', 'oldman', 'man', 'boy', 'man', 'oldman'] as const)[i]} x={420 + i * 216} y={Y + (i % 2) * 20} s={1.0} yaw={i < 3 ? 20 : -20} lookAt={960} emo="joy" A={{sh: i % 2 ? 150 : 120, el: 20, hand: 'grip'}} B={{sh: i % 2 ? 140 : 130, el: 20, hand: 'grip'}} />)}
-  </Aul></Camera></Sepia><NameTag name="БҰРЫНДЫҚ ХАН" role="Керейдің ұлы" at={wf('075', 'Бұрындық')} dur={90} c="#2E5AA0" /><Stamp kind="дерек" src="Керейдің өлген жылы — даулы" /></>},
+  {s: '075', r: () => { const l = 0.55 + 0.45 * sm(F() / 70); return <><Sepia id="sp75"><Camera z={[1.15, 1.2]} focus={[960, 640]}><Raise id="r75" lift={l} cheer={0} center={Buryndyq} four={[Erenshi, Bekbolat, Qarabai, Akzhol]} kerey={{emo: [[0, 'moved'], [40, 'determined']], A: {sh: 40, el: 120, ab: 20, hand: 'chest'}}} /></Camera></Sepia>
+    <NameTag name="БҰРЫНДЫҚ ХАН" role="Керейдің ұлы" at={wf('075', 'Бұрындық')} dur={90} c="#2E5AA0" /><Stamp kind="дерек" src="Керейдің өлген жылы — даулы" /></>; }},
   // 076 сепия: ноғай Мұса мен Шайбани дастарқанда
   {s: '076', r: () => <><Sepia id="sp76"><Camera z={[1.3, 1.35]} focus={[960, 640]}><Aul t="sunset" id="a76" n={2} far={6}>
     <Dast x={960} y={950} w={520} />

@@ -54,7 +54,7 @@ export const Felt4: React.FC<{bl: number[]; br: number[]; fl: number[]; fr: numb
     <path d={`M ${fl[0]} ${fl[1]} ${qd(fl, fr, mF)} L ${fr[0] - 2} ${fr[1] + 18} ${qd(off(fr, 18), off(fl, 18), mF2)} Z`} fill="#E8E0CC" stroke="#8A7A5A" strokeWidth={3} />
     <path d={`M ${fl[0] + 14} ${fl[1] + 9} ${qd([fl[0] + 14, fl[1] + 9], [fr[0] - 14, fr[1] + 9], off(mF, 9))}`} stroke="#B82A2A" strokeWidth={7} fill="none" />
   </g>; };
-export const Raise: React.FC<{lift?: number; grab?: number; id?: string; kerey?: Record<string, unknown>; cheer?: number; holders?: boolean}> = ({lift = 0, grab = 1, id = 'rz', kerey = {}, cheer = 9999, holders = true}) => {
+export const Raise: React.FC<{lift?: number; grab?: number; id?: string; kerey?: Record<string, unknown>; cheer?: number; holders?: boolean; center?: typeof Zhanbai; four?: (typeof Zhanbai)[]}> = ({lift = 0, grab = 1, id = 'rz', kerey = {}, cheer = 9999, holders = true, center = Kerey, four = [Zhanbai, Bekbolat, Qarabai, Akzhol]}) => {
   const p = cl(lift), g = p > 0 ? 1 : cl(grab); const P = pose4(g, p), P0 = pose4(1, 0);
   const at = (H: Hold) => handPt(H, P.hg, P.sh, P.el); const rest = (H: Hold) => handPt(H, P0.hg, P0.sh, P0.el);
   // жерде жатқан бұрыштар → қолға ілінген бұрыштар (grab 0.75→1)
@@ -64,10 +64,10 @@ export const Raise: React.FC<{lift?: number; grab?: number; id?: string; kerey?:
   const arm = {sh: P.sh, el: P.el, hand: 'grip' as const}; const up = p > 0.5;
   const who = (C: typeof Zhanbai, H: Hold, k: string, look: number) => <C key={k} x={H.x} y={H.y} s={H.s} yaw={H.yaw} hinge={P.hg} lookAt={up ? 965 : look} pitch={P.hg / 160 - (up ? 0.12 : 0)} emo={up ? 'joy' : 'determined'} A={arm} B={arm} />;
   return <FeltField id={id} cheer={cheer}>
-    {holders && <>{who(Zhanbai, HB[0], 'zb', 1100)}{who(Bekbolat, HB[1], 'bb', 820)}</>}
+    {holders && <>{who(four[0], HB[0], 'zb', 1100)}{who(four[1], HB[1], 'bb', 820)}</>}
     <Felt4 bl={bl} br={br} fl={fl} fr={fr} down={down} />
-    <Kerey x={965} y={cy + 6} s={0.8} pose="sitX" yaw={0} lookAt={960} emo="moved" A={{sh: 40, el: 120, ab: 20, hand: 'chest'}} B={{sh: 30, el: 50, hand: 'relax'}} {...kerey} />
-    {holders && <>{who(Qarabai, HF[0], 'qb', 1100)}{who(Akzhol, HF[1], 'aj', 820)}</>}
+    {React.createElement(center, {x: 965, y: cy + 6, s: 0.8, pose: 'sitX', yaw: 0, lookAt: 960, emo: 'moved', A: {sh: 40, el: 120, ab: 20, hand: 'chest'}, B: {sh: 30, el: 50, hand: 'relax'}, ...kerey})}
+    {holders && <>{who(four[2], HF[0], 'qb', 1100)}{who(four[3], HF[1], 'aj', 820)}</>}
   </FeltField>; };
 
 export const shotsA: ShotDef[] = [
