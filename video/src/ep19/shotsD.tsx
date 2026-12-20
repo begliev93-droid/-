@@ -25,7 +25,7 @@ const Steppe: React.FC<{id?: string; t?: 'day' | 'sunset'; children?: React.Reac
   {[0, 1, 2, 3, 4].map((i) => <Yurt13 key={i} x={180 + i * 380} y={640 + (i % 2) * 10} s={0.3} smoke={i % 2 === 0} />)}
   {children}
 </Land>;
-const Raise: React.FC<{children?: React.ReactNode; cheer?: number}> = ({children, cheer = 99999}) => <Steppe id="rs">
+export const Raise: React.FC<{children?: React.ReactNode; cheer?: number}> = ({children, cheer = 99999}) => <Steppe id="rs">
   <Crowd n={14} x0={120} x1={1800} y0={760} y1={840} s0={0.5} s1={0.62} yaw={0} lookAt={960} seed={5} cheer={cheer} />
   {children}
 </Steppe>;
