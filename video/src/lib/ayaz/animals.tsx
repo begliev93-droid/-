@@ -15,7 +15,7 @@ const seg = (p1: Pt, p2: Pt, w1: number, w2: number) => {
 const SW = 3;
 
 export type HorseP = {x: number; y: number; s?: number; facing?: 1 | -1; coat?: string; dark?: string; mane?: string; blaze?: boolean; socks?: boolean;
-  walk?: number; head?: number; snort?: number; saddle?: 'kz' | 'none'; bridle?: boolean; reins?: 'down' | 'up' | 'none'; name?: string; eyeClosed?: boolean; tailSwish?: number; phase?: number};
+  walk?: number; head?: number; snort?: number; saddle?: 'kz' | 'none'; bridle?: boolean; reins?: 'down' | 'up' | 'none'; name?: string; eyeClosed?: boolean; tailSwish?: number; phase?: number; felt?: number};
 // ат (оңға қарайды). Шоқтығы ≈ 370 px (s=1), адам ≈ 440 px.
 export const Horse: React.FC<HorseP> = (p) => {
   const f = useCurrentFrame() + (p.phase ?? 0); const h = hash(p.name ?? 'horse');
@@ -32,7 +32,10 @@ export const Horse: React.FC<HorseP> = (p) => {
     {segs.map(([a, b, w1, w2], i) => <path key={'f' + i} d={seg(a, b, w1, w2)} fill={sock !== undefined && i >= sock ? '#EEE8DC' : c} />)}
     {joints.map(([q, r], i) => <circle key={'fj' + i} cx={q[0]} cy={q[1]} r={r} fill={c} />)}
     <path d={seg(segs[0][0], segs[0][1], segs[0][2] * 0.4, segs[0][3] * 0.3)} fill="#000" opacity={0.07} />
-    <g transform={`translate(${hoof[0]},${hoof[1]}) rotate(${hr})`}><path d="M -12 -8 L 12 -8 L 18 10 L -14 10 Z" fill="#2B2420" stroke={INK} strokeWidth={SW} strokeLinejoin="round" /></g></g>;
+    <g transform={`translate(${hoof[0]},${hoof[1]}) rotate(${hr})`}><path d="M -12 -8 L 12 -8 L 18 10 L -14 10 Z" fill="#2B2420" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+      {(p.felt ?? 0) > 0 && <g opacity={Math.min(1, (p.felt ?? 0) * 1.6)}><path d={`M -20 14 Q -24 ${-10 - 34 * (p.felt ?? 0)} -14 ${-14 - 36 * (p.felt ?? 0)} L 16 ${-14 - 36 * (p.felt ?? 0)} Q 26 ${-10 - 34 * (p.felt ?? 0)} 24 14 Q 2 20 -20 14 Z`} fill="#D9CBA8" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+        <path d="M -16 4 Q 2 8 20 4" stroke="#B8A880" strokeWidth={2} fill="none" />
+        {(p.felt ?? 0) > 0.7 && <path d={`M -18 ${-6 - 30 * (p.felt ?? 0)} Q 2 ${-2 - 30 * (p.felt ?? 0)} 22 ${-6 - 30 * (p.felt ?? 0)}`} stroke="#6A4A2A" strokeWidth={4} fill="none" />}</g>}</g></g>;
   // алдыңғы аяқ: иық → шынтақ → тізе → жіліншік → ширатылу → бақай
   const front = (x: number, A: {sw: number; fl: number}, far: boolean) => { const top: Pt = [x + 10, -300]; const el: Pt = [x + A.sw * 0.6, -215]; const kn = end(el, A.sw, 90); const fe = end(kn, A.sw - A.fl, 86); const pa = A.sw - A.fl * 1.2 + 28; const ho = end(fe, pa, 26);
     return <Leg c={far ? dark : coat} segs={[[top, el, 80, 54], [el, kn, 52, 28], [kn, fe, 22, 19], [fe, ho, 19, 18]]} joints={[[kn, 15], [fe, 12]]} hoof={ho} hr={-(pa - 28) * 0.6} sock={p.socks && !far ? 2 : undefined} />; };

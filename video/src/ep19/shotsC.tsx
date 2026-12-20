@@ -71,10 +71,9 @@ export const shotsC: ShotDef[] = [
     <Toleu60 x={640} y={Y} s={SC} yaw={20} lookAt={1300} emo="scared" A={{sh: 160, el: 30, hand: 'grip'}} B={{sh: 150, el: 40, hand: 'open'}} item={<g transform="translate(0,-40)"><Staff /></g>} />
   </Hill></Camera>},
   // 046 СЫРЫМ атқа қарғып мінеді
-  {s: '046', r: () => { const k = sm(F() / 18); return <><Camera z={[1.3, 1.35]} focus={[1000, 620]}><Hill id="h46" raid>
-    <Horse x={1100} y={1020} s={0.6} facing={1} head={-15} coat="#4A2E1E" saddle="kz" bridle reins="up" name="sy" tailSwish={1} snort={1} />
-    <Syrym35 x={900 + k * 180} y={Y - k * 185} s={SC * (1 - k * 0.0)} pose={k > 0.9 ? 'ride' : 'run'} yaw={70} lookAt={1600} emo="determined" A={{sh: 110, el: 30, hand: 'grip'}} shadow={k < 0.5} />
-  </Hill></Camera><NameTag name="СЫРЫМ" role="≈ 35 жаста, жүзбасы" at={8} dur={60} c="#2E4A6A" />{COLD}</>; }},
+  {s: '046', r: () => <><Camera z={[1.3, 1.35]} focus={[1000, 620]}><Hill id="h46" raid>
+    <Ride who={Syrym35} x={980 + F() * 5} y={1030} s={0.62} facing={1} walk={3.2} name="sy" horse={{coat: '#4A2E1E', head: -15, snort: 1}} p={{emo: 'determined', lookAt: 1700, lean: 14, A: {sh: 82, el: 8, hand: 'point'}, B: {sh: 40, el: 50, hand: 'grip'}}} />
+  </Hill></Camera><NameTag name="СЫРЫМ" role="≈ 35 жаста, жүзбасы" at={8} dur={60} c="#2E4A6A" />{COLD}</>},
   // 047 АҚЖОЛ ұлының тізгінінен ұстайды
   {s: '047', r: () => <><Camera z={[1.2, 1.25]} focus={[900, 600]}><Hill id="h47">
     <Ride who={Syrym35} x={1150} y={1020} s={0.6} facing={1} name="sy" horse={{coat: '#4A2E1E', head: -20, snort: 1}} p={{emo: [[0, 'angry'], [wf('047', 'Қасым'), 'surprised']], lookAt: 600}} />
@@ -119,10 +118,10 @@ export const shotsC: ShotDef[] = [
     <Bekbolat65 x={1640} y={Y - 50} s={SC * 0.9} yaw={-35} lookAt={960} emo="calm" />
   </Council></Camera>{COLD}</>},
   // 054 тұяққа киіз орау: ірі план + жауынгерлер
-  {s: '054', r: () => { const w = sm((F() - 20) / 70); return <><Camera z={[1.0, 1.06]} focus={[960, 600]}><SnowSteppe id="s54" t="day" snow={0.3} drift={0.3} hills={false}>
-    <HoofFelt x={760} y={1020} s={1.4} wrap={w} coat="#4A2E1E" />
-    <Warrior i={5} winter x={1150} y={Y} s={SC * 1.1} pose="kneel" yaw={-35} lookAt={760} pitch={0.35} emo="determined" A={{sh: [[0, 70], [15, 85], [30, 70], [45, 85], [60, 70]], el: 40, hand: 'grip'}} B={{sh: 60, el: 50, hand: 'grip'}} />
-    <QasymW x={1600} y={Y - 40} s={SC * 0.9} yaw={-30} lookAt={900} emo="stern" A={{sh: [[0, 20], [wf('054', 'Қар'), 60]], el: 70, hand: 'point'}} />
+  {s: '054', r: () => { const w = sm((F() - 20) / 70); return <><Camera z={[1.45, 1.5]} focus={[900, 760]}><SnowSteppe id="s54" t="day" snow={0.3} drift={0.3} hills={false}>
+    <Horse x={760} y={1010} s={0.78} facing={1} head={35} coat="#4A2E1E" saddle="kz" bridle reins="down" name="hf" tailSwish={1} felt={w} />
+    <Warrior i={5} winter x={470} y={Y} s={SC * 1.1} pose="kneel" yaw={35} lookAt={640} pitch={0.45} hinge={28} emo="determined" A={{sh: [[0, 25], [15, 35], [30, 25], [45, 35], [60, 25]], el: 15, hand: 'grip'}} B={{sh: 30, el: 20, hand: 'grip'}} />
+    <QasymW x={1340} y={Y} s={SC} yaw={-30} lookAt={700} emo="stern" A={{sh: [[0, 20], [wf('054', 'Қар'), 55]], el: 10, hand: 'point'}} />
   </SnowSteppe></Camera>
     <KeyWord text="ТҰЯҚҚА — КИІЗ" at={wf('054', 'киіз')} dur={80} y={170} size={70} stagger={0} />{COLD}</>; }},
   // 055 ҚАСЫМ Сырымның иығына қолын салады
