@@ -1,6 +1,6 @@
 // «Қазақ хандығы. 5-бөлім: Сауран»
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, getInputProps} from 'remotion';
 import {Episode, ShotDef} from '../lib/Episode';
 import {lerp} from '../lib/util';
 import {sentences, FPS, TOTAL_FRAMES} from './sentences';
@@ -78,6 +78,6 @@ export const Ep18: React.FC<{lang: string}> = ({lang}) => (
     <Sequence from={at('002', 1)} durationInFrames={len('002', 1)} name="пікір 0"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Күшпен бе, ақылмен бе?" dur={len('002', 1)} /></Sequence>
     <Sequence from={at('080', 2)} durationInFrames={len('080', 2)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Қылыш па, келісім бе, сауда ма?" dur={len('080', 2)} /></Sequence>
     <Sequence from={at('081')} durationInFrames={len('081') + 9} name="жазылу"><CallOut text="ЖАЗЫЛ" sub="қоңырауды бас" bell dur={len('081') + 9} /></Sequence>
-    <Soundtrack18 />
+    {!(getInputProps() as {noAudio?: boolean}).noAudio && <Soundtrack18 />}
   </>
 );
