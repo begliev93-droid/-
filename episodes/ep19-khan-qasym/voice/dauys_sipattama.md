@@ -1,0 +1,14 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **toleu** — Төлеу, ≈30 → 61: Same funny character, now a mature man (30s at first, then around 60): still playful and excitable, voice a bit older and raspier.
+- **akzhol** — Ақжол, ≈43 → 74: Same voice, aging from 43 to 74: steady and warm, later an old wise man, slower and deeper.
+- **buryndyq** — Бұрындық хан: Khan, son of the old khan: confident and slightly proud at first, later old, sad and honest.
+- **qasym** — Қасым сұлтан → хан, ≈35 → 60: Main hero: commander, firm, calm and humble; close to his warriors; short clear orders; noble but not pompous.
+- **bekbolat** — Бекболат, ≈37 → 65: Same thoughtful man, now older; calm, later joyful as an elder.
+- **ana** — Анасы, ≈68: Same mother, now very old and weak: slow, warm, almost whispering last words.
+- **syrym_bala** — Сырым, 7 жас: A 7-year-old boy, soft and earnest.
+- **shaybani** — Шайбани, ≈50: Same proud prince, now a powerful ruler about 50: cold, arrogant, mocking.
+- **syrym** — Сырым, ≈27 → 38: Young warrior, son of Akzhol: hot-headed and eager at first, later a disciplined commander, warm with his own son.
+- **kopes** — Бұхаралық көпес: Middle-aged Bukhara merchant, apologetic and uneasy.
+- **aisha** — Айша, ≈60 → 65: Same woman, now about 60: soft, practical, warm laugh.
+- **ruzbihan** — Ибн Рузбихан, тарихшы: Learned court historian, observant, quietly amazed, as if dictating his notes.
