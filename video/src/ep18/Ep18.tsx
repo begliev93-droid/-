@@ -9,6 +9,7 @@ import {shotsA} from './shotsA';
 import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
 import {ShotFrame} from './h';
+import {Soundtrack18} from './Soundtrack18';
 import {SauranFar} from './sets18';
 import {Land} from '../ep13/sets';
 const ORD = Object.fromEntries(sentences.map((x, i) => [x.id, i]));
@@ -77,5 +78,6 @@ export const Ep18: React.FC<{lang: string}> = ({lang}) => (
     <Sequence from={at('002', 1)} durationInFrames={len('002', 1)} name="пікір 0"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Күшпен бе, ақылмен бе?" dur={len('002', 1)} /></Sequence>
     <Sequence from={at('080', 2)} durationInFrames={len('080', 2)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Қылыш па, келісім бе, сауда ма?" dur={len('080', 2)} /></Sequence>
     <Sequence from={at('081')} durationInFrames={len('081') + 9} name="жазылу"><CallOut text="ЖАЗЫЛ" sub="қоңырауды бас" bell dur={len('081') + 9} /></Sequence>
+    <Soundtrack18 />
   </>
 );
