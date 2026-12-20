@@ -5,6 +5,7 @@ import {Episode, ShotDef} from '../lib/Episode';
 import {lerp} from '../lib/util';
 import {sentences, FPS, TOTAL_FRAMES} from './sentences';
 import env from './env.json';
+import {Soundtrack19} from './Soundtrack19';
 import {shotsA} from './shotsA';
 import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
@@ -83,6 +84,7 @@ export const Ep19: React.FC<{lang: string}> = ({lang}) => (
     <Sequence from={at('002', 1)} durationInFrames={len('002', 1)} name="пікір 0"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Қылышсыз соғысты қалай жеңесің?" dur={len('002', 1)} /></Sequence>
     <Sequence from={at('082', 2)} durationInFrames={len('082', 2)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="Соғыс па, жаңа жол ма, шеберлер ме?" dur={len('082', 2)} /></Sequence>
     <Sequence from={at('083')} durationInFrames={len('083') + 9} name="жазылу"><CallOut text="ЖАЗЫЛ" sub="қоңырауды бас" bell dur={len('083') + 9} /></Sequence>
+    {!(getInputProps() as {noAudio?: boolean}).noAudio && <Soundtrack19 />}
     <Sequence from={at('003', 0.3)} durationInFrames={len('003', 0.3) + 6} name="маусым"><Badge dur={len('003', 0.3) + 6} /></Sequence>
   </>
 );
