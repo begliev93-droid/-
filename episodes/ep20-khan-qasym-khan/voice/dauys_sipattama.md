@@ -1,0 +1,13 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **toleu** — Төлеу, 61 → 70: Same funny character, now 61–70: playful, excitable old craftsman, slightly raspy.
+- **akzhol** — Ақжол, 75 → 84: Same voice, now a very old wise man (75–84): slow, warm, deep; deeply moved in the final scene.
+- **qasym** — Қасым хан, ≈67: Same hero, now an old khan about 67: calm, just, humble and warm; firm when giving rules.
+- **syrym** — Сырым, 39 → 47: Same warrior, now a mature commander (around 40): composed, warm with his son.
+- **esen** — Есен, 11 → 20: Son of Syrym: an 11-year-old boy at first (pouty, curious), at the end a young man of about 20 (quiet, moved).
+- **aisha** — Айша, 66 → 75: Same woman, now a grandmother (66–75): soft, tender, almost whispering.
+- **kattabek** — Қаттабек, Сайрам әкімі: Middle-aged city governor: polite, diplomatic, respectful.
+- **haidar** — Мұхаммед Хайдар, 14 жас: A 14-year-old youth: amazed, curious, boldly asks questions.
+- **said** — Сұлтан Саид хан, ≈26: Young khan about 26: courteous, cheerful, respectful guest.
+- **kuandyq** — Қуандық (көрші), ≈50: Neighbour around 50: hot-tempered and defensive, then humble and apologetic.
+- **bi** — Би, ≈80: Old judge about 80: slow, weighty, fair and calm.
