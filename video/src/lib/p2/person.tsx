@@ -7,8 +7,9 @@ import {hash} from '../util';
 
 export type Hand2 = 'relax' | 'open' | 'fist' | 'point' | 'palmUp' | 'grip' | 'pinch' | 'chest' | 'hold';
 export type Coat2 = {kind: 'shapan' | 'shekpen' | 'ton' | 'shirt' | 'dress' | 'kamzol'; c: string; c2?: string; trim?: string; orn?: string; len?: number; stripes?: string[]; patch?: boolean; mail?: boolean; open?: boolean; sleeve?: 'long' | 'rolled'};
-export type Look2 = {face: FaceLook; hat?: HatL; h?: number; head?: number; build?: 'slim' | 'normal' | 'stout' | 'fat' | 'broad';
-  coat: Coat2; shirt: string; pants: string; boots: string; barefoot?: boolean; belt?: string; buckle?: string; sash?: string; rings?: string; purse?: string; knife?: boolean; child?: boolean; female?: boolean};
+export type Look2 = {face: FaceLook; hat?: HatL; h?: number; head?: number; build?: 'slim' | 'normal' | 'stout' | 'fat' | 'broad' | 'hero';
+  coat: Coat2; shirt: string; pants: string; boots: string; barefoot?: boolean; belt?: string; buckle?: string; sash?: string; rings?: string; purse?: string; knife?: boolean; child?: boolean; female?: boolean;
+  gear?: {sabre?: string; quiver?: boolean; plates?: string; pauldron?: boolean}}; // 2-маусым: қылыш қынымен, қорамсақ, қаптал сауыт
 export type Pose2 = 'stand' | 'walk' | 'run' | 'sitX' | 'sitThrone' | 'kneel' | 'crouch' | 'bow' | 'ride';
 export type Arm = {sh?: KF | number; el?: KF | number; ab?: KF | number; hand?: Hand2};
 export type PersonP = {look: Look2; x: number; y: number; s?: number; name?: string;
@@ -75,7 +76,8 @@ export const Person: React.FC<PersonP> = (p) => {
   const breathe = Math.sin(t * 0.11 + h * 7) * 1.3; const sway = fbm(t / 70, h * 3) * 3.5; const leanN = fbm(t / 90, h * 5 + 1) * 2;
   const speak = v.speaking ? 1 : 0; const em = v.emph;
   // дене өлшемі
-  const bd = Lk.build ?? 'normal'; const bw = {slim: 0.9, normal: 1, stout: 1.08, fat: 1.15, broad: 1.12}[bd]; const belly = {slim: 0, normal: 0, stout: 10, fat: 22, broad: 2}[bd];
+  const bd = Lk.build ?? 'normal'; const bw = {slim: 0.9, normal: 1, stout: 1.08, fat: 1.15, broad: 1.12, hero: 1.26}[bd]; const belly = {slim: 0, normal: 0, stout: 10, fat: 22, broad: 2, hero: 0}[bd];
+  const armK = {slim: 0.94, normal: 1, stout: 1.05, fat: 1.1, broad: 1.08, hero: 1.24}[bd]; const waK = bd === 'hero' ? 0.8 : 1; const GR = Lk.gear;
   const headH = 94 * (Lk.head ?? 1) * (kid ? 1.1 : 1); const hu = headH / 2;
   const legK = kid ? 0.62 : 1; const torsoK = kid ? 0.7 : 1;
   const thighL = 104 * legK, shinL = 108 * legK, ankleY = -12;
@@ -96,7 +98,7 @@ export const Person: React.FC<PersonP> = (p) => {
   const shY = hipY - 118 * torsoK + breathe * 0.4, chY = hipY - 88 * torsoK, waY = hipY - 42 * torsoK;
   const sw = (kid ? 34 : 46) * bw * (Lk.female ? 0.86 : 1);
   const slice = (hw: number, df: number, db: number) => [-Math.hypot(hw * cB, db * sB), Math.hypot(hw * cB, df * sB)];
-  const [shL, shR] = slice(sw, 20, 20), [chL, chR] = slice(sw * 0.97, 26 + belly * 0.3, 22), [waL, waR] = slice(sw * 0.8 + belly * 0.5, 22 + belly, 20), [hiL, hiR] = slice(sw * 0.86 + belly * 0.4, 24 + belly * 0.6, 28);
+  const [shL, shR] = slice(sw, 20, 20), [chL, chR] = slice(sw * 0.97, 26 + belly * 0.3, 22), [waL, waR] = slice(sw * 0.8 * waK + belly * 0.5, 22 + belly, 20), [hiL, hiR] = slice(sw * 0.86 * (bd === 'hero' ? 0.86 : 1) + belly * 0.4, 24 + belly * 0.6, 28);
   const cx = (df: number) => df * sB; // алдыңғы орта сызық
   // иық буындары
   const shN: Pt = [-sw * 0.92 * cB + 4 * sB, shY + 10], shFp: Pt = [sw * 0.92 * cB - 4 * sB, shY + 10];
@@ -144,9 +146,10 @@ export const Person: React.FC<PersonP> = (p) => {
   // заттар және сақина
   const skin = F.skin, shade = F.shade;
   const drawArm = (A: ReturnType<typeof armP>, back: boolean, key: string, item?: React.ReactNode) => { const cuff: Pt = [mix(A.e[0], A.w[0], 0.9), mix(A.e[1], A.w[1], 0.9)];
-    const sl = [segP(A.root, A.e, 30 * bw, 25), segP(A.e, C.sleeve === 'rolled' ? cuff : A.w, 25, C.kind === 'shapan' || C.kind === 'ton' ? 30 : 22)];
+    const sl = [segP(A.root, A.e, 30 * bw * (bd === 'hero' ? 1.12 : 1), 25 * armK), segP(A.e, C.sleeve === 'rolled' ? cuff : A.w, 25 * armK, (C.kind === 'shapan' || C.kind === 'ton' ? 30 : 22) * armK)];
     return <g key={key}>
-      {C.sleeve === 'rolled' && <path d={segP(cuff, A.w, 17, 15)} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />}
+      {GR?.pauldron && !back && <path d={segP(A.root, [mix(A.root[0], A.e[0], 0.42), mix(A.root[1], A.e[1], 0.42)], 44 * bw, 34 * armK)} fill={`url(#${uid}lam)`} stroke="#1E1A16" strokeWidth={lw} />}
+      {C.sleeve === 'rolled' && <path d={segP(cuff, A.w, 17 * armK, 15 * armK)} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />}
       {sl.map((d, i) => <path key={i} d={d} fill={fillOf(sleeveC)} stroke={ink(sleeveC)} strokeWidth={lw} strokeLinejoin="round" />)}
       {back && sl.map((d, i) => <path key={'s' + i} d={d} fill="#0A0604" opacity={0.18} />)}
       {C.trim && C.kind !== 'shirt' && <path d={segP(A.w, [mix(A.w[0], A.e[0], 0.1), mix(A.w[1], A.e[1], 0.1)], 30, 30)} fill={`url(#${uid}orn)`} stroke={ink(C.trim)} strokeWidth={lw * 0.7} />}
@@ -186,6 +189,7 @@ export const Person: React.FC<PersonP> = (p) => {
   return <g transform={`translate(${p.x + sx * 0.0},${p.y}) scale(${S * dir},${S})`}>
     <defs>
       <OrnBand id={`${uid}orn`} c={C.trim ?? coatC} orn={C.orn} />
+      {(GR?.plates || GR?.pauldron) && <pattern id={`${uid}lam`} width={13} height={15} patternUnits="userSpaceOnUse"><rect width={13} height={15} fill={GR?.plates ?? '#7A8088'} /><rect x={1} y={1} width={11} height={12} rx={3} fill={lighten(GR?.plates ?? '#7A8088', 0.18)} stroke={darken(GR?.plates ?? '#7A8088', 0.5)} strokeWidth={1.2} /><circle cx={6.5} cy={4} r={1.3} fill="#D8B860" /><path d="M 0 14.5 L 13 14.5" stroke="#5A2A1A" strokeWidth={1.6} /></pattern>}
       {C.mail && <defs><pattern id={`${uid}ml`} width={9} height={8} patternUnits="userSpaceOnUse"><circle cx={4.5} cy={4} r={3.2} fill="none" stroke="#C8D0D8" strokeWidth={1.3} opacity={0.75} /><circle cx={0} cy={0} r={3.2} fill="none" stroke="#5A626C" strokeWidth={1.1} opacity={0.6} /></pattern></defs>}
       {C.stripes && <pattern id={`${uid}str`} width={C.stripes.length * 7} height={40} patternUnits="userSpaceOnUse">{C.stripes.map((c, i) => <rect key={i} x={i * 7} width={7} height={40} fill={c} />)}</pattern>}
       <linearGradient id={`${uid}sh`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.0} /><stop offset="0.55" stopColor="#000" stopOpacity={0.0} /><stop offset="1" stopColor="#000" stopOpacity={0.22} /></linearGradient>
@@ -195,6 +199,8 @@ export const Person: React.FC<PersonP> = (p) => {
     {tilted(<>
       <g transform={`rotate(${hg},0,${hipY})`}>{drawArm(AB, true, 'ab', p.itemB)}</g>
       {pose === 'sitX' ? sitX : <>{legEl(LF, true, 'lf')}{legEl(LN, false, 'ln')}</>}
+      {GR?.quiver && <g transform={`translate(${hiL + 6},${waY + 4}) rotate(-28)`}><path d="M -14 0 L 14 0 L 12 120 Q 0 132 -12 120 Z" fill="#6A3A1E" stroke="#2A160A" strokeWidth={lw} /><path d="M -14 18 L 14 18 M -13 84 L 13 84" stroke="#C8A04A" strokeWidth={3} />
+        {[-8, -2, 4, 10].map((dx, i) => <g key={i}><path d={`M ${dx} 0 L ${dx - 2} -56`} stroke="#8A6A3A" strokeWidth={2.4} /><path d={`M ${dx - 2} -56 l -5 -16 l 5 6 l 5 -6 Z`} fill={i % 2 ? '#E8E0CC' : '#3A3430'} stroke="#1E1A16" strokeWidth={0.8} /></g>)}</g>}
       {skirt && <g transform={`rotate(${hg * 0.45},0,${hipY})`}><path d={skirt} fill={fillOf(coatC)} stroke={ink(coatC)} strokeWidth={lw} strokeLinejoin="round" />
         <clipPath id={`${uid}sk`}><path d={skirt} /></clipPath>
         <g clipPath={`url(#${uid}sk)`}>
@@ -220,6 +226,8 @@ export const Person: React.FC<PersonP> = (p) => {
           {C.trim && coatOpen && <path d={`M ${cx(18) - 15} ${shY - 6} L ${cx(22) + 1} ${shY + 34} L ${fc} ${waY + 4}`} stroke={`url(#${uid}orn)`} strokeWidth={9} fill="none" />}
           {C.kind === 'ton' && <path d={`M ${cx(18) - 22} ${shY - 8} Q ${cx(20) - 6} ${shY + 40} ${fc - 2} ${waY + 4} L ${fc + 10} ${waY + 4} Q ${cx(22) + 10} ${shY + 30} ${cx(18) + 14} ${shY - 8} Z`} fill={C.c2 ?? '#E8DCC0'} stroke={ink(C.c2 ?? '#E8DCC0')} strokeWidth={lw * 0.7} />}
           {C.mail && <rect x={-120} y={shY - 10} width={240} height={hipY - shY + 20} fill={`url(#${uid}ml)`} />}
+          {GR?.plates && <rect x={-120} y={shY + 8} width={240} height={waY - shY - 4} fill={`url(#${uid}lam)`} />}
+          {bd === 'hero' && <g fill="none" stroke="#000" opacity={0.16} strokeWidth={3}><path d={`M ${cx(26) - 6} ${chY - 8} Q ${cx(10)} ${chY + 14} ${chL * 0.7} ${chY - 2}`} /><path d={`M ${cx(26) + 2} ${chY - 6} Q ${cx(30) + 18} ${chY + 12} ${chR * 0.8} ${chY - 6}`} /></g>}
           {C.patch && <rect x={chL + 14} y={chY} width={16} height={14} fill={darken(coatC, 0.15)} stroke={lighten(coatC, 0.4)} strokeWidth={1.2} strokeDasharray="3 2" />}
           {C.kind === 'shirt' && <path d={`M ${cx(22)} ${shY + 30} L ${cx(22)} ${waY}`} stroke={darken(Lk.shirt, 0.35)} strokeWidth={1.4} />}
         </g>
@@ -229,8 +237,11 @@ export const Person: React.FC<PersonP> = (p) => {
         {Lk.sash && <path d={`M ${waL - 2} ${waY - 12} L ${waR + 2} ${waY - 12} L ${waR + 2} ${waY + 10} L ${waL - 2} ${waY + 10} Z M ${fc} ${waY} l 6 36 l -10 4 Z`} fill={Lk.sash} stroke={ink(Lk.sash)} strokeWidth={lw * 0.8} />}
         {Lk.knife && <path d={`M ${mix(waL, waR, 0.7)} ${waY + 4} l 6 40 l -6 2 Z`} fill="#4A3424" stroke="#1E140C" strokeWidth={1.4} />}
         {purse}
+        {GR?.sabre && <g transform={`translate(${mix(waL, waR, 0.55)},${waY + 6}) rotate(${30 - kf(f0, p.lean, 0) * 0.5})`}><path d="M -5 0 Q 0 110 -14 196 L -2 200 Q 14 110 7 0 Z" fill={GR.sabre} stroke="#140C08" strokeWidth={lw} />
+          {[18, 92, 186].map((yy, i) => <path key={i} d={`M -7 ${yy} L 9 ${yy - 2}`} stroke="#D8B860" strokeWidth={5} strokeLinecap="round" />)}
+          <path d="M -12 -4 L 14 -6" stroke="#C8A04A" strokeWidth={6} strokeLinecap="round" /><path d="M 1 -6 Q -2 -30 6 -46" stroke="#3A2418" strokeWidth={8} strokeLinecap="round" fill="none" /><circle cx={7} cy={-48} r={5} fill="#C8A04A" stroke="#140C08" strokeWidth={1.2} /></g>}
         {/* мойын */}
-        <path d={segP(neckBase, neckTop, 28 * (kid ? 0.8 : 1) * (bd === 'fat' ? 1.2 : 1), 23 * (kid ? 0.8 : 1))} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />
+        <path d={segP(neckBase, neckTop, 28 * (kid ? 0.8 : 1) * (bd === 'fat' ? 1.2 : bd === 'hero' ? 1.22 : 1), 23 * (kid ? 0.8 : 1) * (bd === 'hero' ? 1.15 : 1))} fill={skin} stroke={darken(skin, 0.7)} strokeWidth={lw} />
         <path d={`M ${neckTop[0] - 11} ${neckTop[1] + 2} L ${neckTop[0] + 12} ${neckTop[1] + 2} L ${neckTop[0] + 10} ${neckTop[1] + 14} L ${neckTop[0] - 11} ${neckTop[1] + 18} Z`} fill={shade} opacity={0.5} />
         {/* жаға мойынды орап тұрады: мойын түбі киімнің ішіне кіреді */}
         {C.kind !== 'ton' && <path d={`M ${neckBase[0] - 19 * (0.55 + 0.45 * cB)} ${shY - 3} Q ${neckBase[0]} ${shY + 7} ${neckBase[0] + 19 * (0.55 + 0.45 * cB)} ${shY - 3} L ${neckBase[0] + 21 * (0.55 + 0.45 * cB)} ${shY + 3} Q ${neckBase[0]} ${shY + 15} ${neckBase[0] - 21 * (0.55 + 0.45 * cB)} ${shY + 3} Z`} fill={Lk.shirt} stroke={ink(Lk.shirt)} strokeWidth={lw * 0.8} />}

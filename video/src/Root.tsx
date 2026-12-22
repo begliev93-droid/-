@@ -47,7 +47,10 @@ import {Ep18} from './ep18/Ep18';
 import {Lab17} from './ep17/Lab17';
 import {Lab18} from './ep18/Lab18';
 import {Lab19} from './ep19/Lab19';
+import {Lab20} from './ep20/Lab20';
 import {Ep19} from './ep19/Ep19';
+import {Ep20} from './ep20/Ep20';
+import {TOTAL_FRAMES as T20} from './ep20/sentences';
 import {TOTAL_FRAMES as T19} from './ep19/sentences';
 import {TOTAL_FRAMES as T17} from './ep17/sentences';
 import {TOTAL_FRAMES as T18} from './ep18/sentences';
@@ -97,9 +100,11 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Ep16" component={Ep16} durationInFrames={T16} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Lab17" component={Lab17} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab18" component={Lab18} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
+  <Composition id="Lab20" component={Lab20} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab19" component={Lab19} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Ep17" component={Ep17} durationInFrames={T17} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep19" component={Ep19} durationInFrames={T19} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
+  <Composition id="Ep20" component={Ep20} durationInFrames={T20} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep18" component={Ep18} durationInFrames={T18} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Lab14" component={Lab14} durationInFrames={120} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="LabCast" component={LabCast} durationInFrames={120} fps={30} width={1920} height={1080} defaultProps={{v: 0}} />
