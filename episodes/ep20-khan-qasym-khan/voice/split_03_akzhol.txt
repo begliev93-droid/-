@@ -1,0 +1,12 @@
+# 03_akzhol: 11 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+005	   0.00–   6.31	 6.31 с	[wise, calm, measured elder voice] Сабыр ет, Төлеу. Ел қайда
+013	   6.31–  11.17	 4.86 с	[wise, calm, measured elder voice] Әжең дұрыс айтады. Бүгін 	кесу 6.31: -67 дБ
+020	  11.17–  17.76	 6.59 с	[wise, calm, measured elder voice] Ұлым, бұл қақпаны садақ е	кесу 11.17: -68 дБ
+041	  17.76–  25.00	 7.24 с	[wise, calm, measured elder voice] Оның шетіне жеткен жан жо	кесу 17.76: -67 дБ
+055	  25.00–  32.05	 7.05 с	[wise, calm, measured elder voice] Көрдің бе, Есен? Би жеңге	кесу 25.00: -68 дБ
+065	  32.05–  37.04	 4.99 с	[gentle, tender, affectionate] Айша, қарашы. Есеніміз күрек 	кесу 32.05: -67 дБ
+E12	  37.04–  37.80	 0.76 с	[warm chuckle] Хе-хе...	кесу 37.04: -69 дБ
+070	  37.80–  43.29	 5.49 с	[wise, calm, measured elder voice] Хан кетті, бірақ оның жол	кесу 37.80: -65 дБ
+076	  43.29–  51.97	 8.68 с	[sacred, deeply moved, solemn whisper-weight] Есен, мынау — 	кесу 43.29: -159 дБ
+078	  51.97–  62.61	10.64 с	[sacred, deeply moved, solemn whisper-weight] Саған. Бірақ ұ	кесу 51.97: -68 дБ
+E16	  62.61–  63.37	 0.76 с	[moved hum] Һм...	кесу 62.61: -69 дБ

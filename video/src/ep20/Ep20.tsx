@@ -10,6 +10,7 @@ import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
 import {shotsD} from './shotsD';
 import {shotsE} from './shotsE';
+import {Soundtrack20} from './Soundtrack20';
 import {ShotFrame} from './h';
 import {Jailau} from './sets20';
 import {Yurt20, Tu20, Light20} from '../lib/s2/world';
@@ -80,6 +81,7 @@ const wordAt = (id: string, w: string) => { const se = S[id]; const k = se.text.
 export const Ep20: React.FC<{lang: string}> = ({lang}) => (
   <>
     <Episode shots={shots} sentences={sentences} fps={FPS} total={TOTAL_FRAMES} audio="ep20/voice.mp3" chapters={{}} lang={lang} env={env as number[]} />
+    {!(getInputProps() as {noAudio?: boolean}).noAudio && <Soundtrack20 />}
     {CH.map(([id, t]) => <Sequence key={id} from={at(id, 0.2)} durationInFrames={75} name={'бөлім ' + t}><ChapterTag text={t} /></Sequence>)}
     {LESSONS.map(([id, text, sub], i) => <Sequence key={i} from={LFROM[i]} durationInFrames={LDUR} name={`сабақ ${i + 1}`}><Plate n={i + 1} text={text} sub={sub} dur={LDUR} /></Sequence>)}
     <Sequence from={TITLE_FROM} durationInFrames={TITLE_DUR} name="Заставка"><Title /></Sequence>

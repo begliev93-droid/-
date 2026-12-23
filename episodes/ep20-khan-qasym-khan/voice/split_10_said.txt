@@ -1,0 +1,5 @@
+# 10_said: 4 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+025	   0.00–   6.62	 6.62 с	[curious, intriguing, slight pause before question] Қасым ағ
+031	   6.62–  11.88	 5.26 с	[cheerful, bright, smiling energy] Сіздің байлығыңыздың өзі 	кесу 6.62: -72 дБ
+E04	  11.88–  12.90	 1.02 с	[warm laugh] Ха-ха-ха!	кесу 11.88: -27 дБ ⚠
+037	  12.90–  17.55	 4.65 с	[respectful, polite, diplomatic warmth] Келістік, аға. Сізді	кесу 12.90: -72 дБ
