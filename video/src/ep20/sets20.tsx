@@ -193,3 +193,39 @@ export const BrickWall: React.FC<{k: number; x?: number; y?: number}> = ({k, x =
 export const Throne: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => <g transform={`translate(${x},${y}) scale(${s})`}><rect x={-160} y={-120} width={320} height={120} fill="#7A3A1E" stroke="#2A1208" strokeWidth={4} /><rect x={-140} y={-420} width={280} height={300} rx={20} fill="#8A4A26" stroke="#2A1208" strokeWidth={4} />
   <rect x={-110} y={-390} width={220} height={240} rx={14} fill="#6A1E2A" stroke="#D9AE4A" strokeWidth={6} /><Oyu x={0} y={-280} s={2} c="#D9AE4A" /><path d="M -170 -120 L -170 -260 L -140 -260 M 170 -120 L 170 -260 L 140 -260" stroke="#D9AE4A" strokeWidth={10} fill="none" /></g>;
 export {Sheep};
+
+// ══ КІТАП20: «Тарих-и Рашиди» — парсы тілінде (Дулати кітабын парсыша жазған), араб әрпі, оңнан солға.
+// write 0..1 — жолдар оң беттен басталып, әр жол оңнан солға жазылады; pen — қамыс қалам ұшы жазылып жатқан нүктеде.
+const RIGHT_PAGE: [string, boolean][] = [['بسم الله الرحمن الرحیم', true], ['ذکر قاسم خان', true], ['قاسم خان پسر جانی بیک خان بود', false], ['بعد از جوجی خان در دشت قبچاق', false], ['هیچ خانی چون او نبوده است', false], ['خلق او از هزار هزار زیاده بود', false], ['و سپاه او بسیار بود', false]];
+const LEFT_PAGE: [string, boolean][] = [['سلطان سعید خان به نزد او آمد', false], ['قاسم خان گفت ما مردم صحرا نشینیم', false], ['مال ما اسب است', false], ['گوشت او طعام ما و شیر او شراب ما', false], ['و پوست او لباس ماست', false], ['و دو اسب داشت که دوست میداشت', false], ['تمام شد', true]];
+export const ReedPen: React.FC<{s?: number}> = ({s = 1}) => <g transform={`scale(${s})`}>
+  {/* ұшы (0,0): қамыс сабы жоғары-оңға қарай */}
+  <g transform="rotate(-50)"><path d="M 0 0 L 14 -3 L 150 -5 L 152 5 L 14 3 Z" fill="#C9A66B" stroke="#5A3A1E" strokeWidth={1.6} />
+    {[40, 80, 120].map((k) => <path key={k} d={`M ${k} -5 L ${k} 5`} stroke="#8A6A3A" strokeWidth={2} />)}
+    <path d="M 0 0 L 14 -3 L 14 3 Z" fill="#1A120C" /><path d="M 2 0 L 22 0" stroke="#1A120C" strokeWidth={1} opacity={0.6} /></g></g>;
+export const Kitab20: React.FC<{x: number; y: number; s?: number; write?: number; pen?: boolean}> = ({x, y, s = 1, write = 1, pen = true}) => { const f = useCurrentFrame(); const ink = '#3A2414';
+  const all = [...RIGHT_PAGE.map((l, i) => ({t: l[0], red: l[1], side: 1, i})), ...LEFT_PAGE.map((l, i) => ({t: l[0], red: l[1], side: -1, i}))];
+  const N = all.length; const pos = Math.max(0, Math.min(1, write)) * N; let tip: [number, number] | null = null;
+  const X0 = 22, X1 = 196, LH = 28, Y0 = -132; // бет ішіндегі мәтін аймағы
+  const lines = all.map((l, n) => { const k = Math.max(0, Math.min(1, pos - n)); if (k <= 0) return null;
+    const right = l.side > 0 ? X1 : -X0, left = l.side > 0 ? X0 : -X1; const head = l.red && l.i < 2; const w = head ? (X1 - X0) * (l.i === 0 ? 0.8 : 0.5) : (X1 - X0);
+    const r0 = head ? (right + left) / 2 + w / 2 : right; const yy = Y0 + l.i * LH; const rev = w * k;
+    if (k < 1) tip = [r0 - rev, yy - 2];
+    return <g key={n}><clipPath id={`kc${n}`}><rect x={r0 - rev - 2} y={yy - 26} width={rev + 4} height={34} /></clipPath>
+      <text x={r0} y={yy} direction="rtl" textAnchor="start" fontFamily="Amiri" fontWeight={head ? 700 : 400} fontSize={head ? 21 : 19} fill={l.red ? '#9A2A1A' : '#2A1A10'} textLength={w} lengthAdjust="spacingAndGlyphs" clipPath={`url(#kc${n})`}>{l.t}</text></g>; });
+  const done = pos >= N; const t = tip as [number, number] | null;
+  return <g transform={`translate(${x},${y}) scale(${s})`}>
+    <ellipse cx={0} cy={74} rx={250} ry={20} fill="rgba(0,0,0,0.3)" />
+    <path d="M -232 -192 Q -116 -212 0 -186 Q 116 -212 232 -192 L 232 64 Q 116 44 0 70 Q -116 44 -232 64 Z" fill="#6A3A1E" stroke={ink} strokeWidth={4} />
+    <path d="M -218 -182 Q -104 -198 0 -176 L 0 60 Q -104 38 -218 54 Z" fill="#F2E4C2" stroke="#A8865A" strokeWidth={2} />
+    <path d="M 218 -182 Q 104 -198 0 -176 L 0 60 Q 104 38 218 54 Z" fill="#EFDDB6" stroke="#A8865A" strokeWidth={2} />
+    {/* бет жиегіндегі алтын-қызыл жақтау (жазба кітаптағыдай) */}
+    <rect x={X0 - 8} y={Y0 - 30} width={X1 - X0 + 16} height={LH * 7 + 14} fill="none" stroke="#B8863A" strokeWidth={1.6} />
+    <rect x={-X1 - 8} y={Y0 - 30} width={X1 - X0 + 16} height={LH * 7 + 14} fill="none" stroke="#B8863A" strokeWidth={1.6} />
+    <path d="M 0 -176 L 0 60" stroke="#8A6A44" strokeWidth={3} />
+    {lines}
+    {/* сия сауыт */}
+    <g transform="translate(270,10)"><path d="M -22 0 Q -28 -32 -13 -38 L 13 -38 Q 28 -32 22 0 Z" fill="#2A3A5A" stroke="#0E1424" strokeWidth={2} /><rect x={-11} y={-46} width={22} height={10} fill="#1A1A2A" /></g>
+    {pen && (t && !done ? <g transform={`translate(${t[0] + Math.sin(f * 0.9) * 1.5},${t[1] + Math.sin(f * 1.7) * 2.5})`}><ReedPen s={0.9} /></g>
+      : <g transform="translate(250,-10)"><ReedPen s={0.9} /></g>)}
+  </g>; };

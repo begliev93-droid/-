@@ -20,12 +20,11 @@ const S = Object.fromEntries(sentences.map((x) => [x.id, x]));
 // бөлім атаулары: сол жақ төменгі бұрышта
 const CH: [string, string][] = [['006', 'Хан ордасы'], ['015', 'Сайрам'], ['022', 'Жылқы туралы сөз'], ['039', 'Миллион адам?'], ['045', 'Қасқа жол'], ['059', 'Шебер мен шәкірт'], ['067', 'Ханның қазасы'], ['075', 'Аманат']];
 // жыл плашкасы: оқиға айтылған кадрда, сол жақ жоғарғы бұрышта
-const YEARS: [string, string][] = [['004', '1512'], ['E01', '1512'], ['005', '1512'], ['006', '1512'], ['015', '1513'], ['016', '1513'], ['022', '1513, жаз соңы'], ['023', '1513, жаз соңы'], ['039', '1510-жж.'], ['045', '1510-жж.'], ['046', '1510-жж.'], ['059', '1516'], ['067', '1518 / 1521'], ['075', '1521, күз']];
-const YearPlate: React.FC<{text: string; dur: number; fade?: [boolean, boolean]}> = ({text, dur, fade = [true, true]}) => { const f = useCurrentFrame(); const k = Math.min(1, fade[0] ? f / 10 : 1, fade[1] ? (dur - f) / 10 : 1); const w = text.length * 44 + 240;
+const YEARS: [string, string][] = [['004', '1512 жыл'], ['E01', '1512 жыл'], ['005', '1512 жыл'], ['006', '1512 жыл'], ['015', '1513 жыл'], ['016', '1513 жыл'], ['022', '1513 жыл, жаз соңы'], ['023', '1513 жыл, жаз соңы'], ['039', '1510-жж.'], ['045', '1510-жж.'], ['046', '1510-жж.'], ['059', '1516 жыл'], ['067', '1518 / 1521 жж.'], ['075', '1521 жыл, күз']];
+const YearPlate: React.FC<{text: string; dur: number; fade?: [boolean, boolean]}> = ({text, dur, fade = [true, true]}) => { const f = useCurrentFrame(); const k = Math.min(1, fade[0] ? f / 10 : 1, fade[1] ? (dur - f) / 10 : 1); const w = text.length * 44 + 90;
   return <AbsoluteFill><svg width={1920} height={1080} viewBox="0 0 1920 1080"><g opacity={k} transform={`translate(${50 - (1 - k) * 40},110)`}>
     <rect x={0} y={0} width={w} height={104} rx={18} fill="#16100C" opacity={0.86} /><rect x={0} y={0} width={12} height={104} rx={5} fill="#E8A13A" />
-    <text x={36} y={74} fontFamily="Rubik" fontWeight={900} fontSize={72} fill="#F2C860">{text}</text>
-    <text x={w - 26} y={74} textAnchor="end" fontFamily="Rubik" fontWeight={700} fontSize={36} fill="#FFF6E4">ЖЫЛ</text></g></svg></AbsoluteFill>; };
+    <text x={36} y={74} fontFamily="Rubik" fontWeight={900} fontSize={72} fill="#F2C860">{text}</text></g></svg></AbsoluteFill>; };
 const ChapterTag: React.FC<{text: string}> = ({text}) => { const f = useCurrentFrame(); const k = Math.min(1, f / 12, (75 - f) / 12);
   return <AbsoluteFill><svg width={1920} height={1080} viewBox="0 0 1920 1080"><g opacity={k} transform={`translate(${70 - (1 - k) * 40},960)`}>
     <rect x={0} y={-50} width={text.length * 30 + 80} height={84} rx={14} fill="#16100C" opacity={0.85} /><rect x={0} y={-50} width={10} height={84} rx={4} fill="#E8A13A" />

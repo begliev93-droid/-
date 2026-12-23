@@ -5,11 +5,9 @@ import {Camera} from '../lib/Camera';
 import {NameTag, KeyWord} from '../lib/p2/overlay';
 import {F, D, wf} from './h';
 import {GAIT_V} from '../lib/s2/horse';
-import {Jailau, Herd, YurtIn20, Dastarkhan, Saba, Phone} from './sets20';
-import {Manuscript} from '../ep19/sets19';
-import {Qalam} from '../ep19/sets19';
+import {Jailau, Herd, YurtIn20, Dastarkhan, Saba, Phone, Kitab20} from './sets20';
 import {Sheep} from '../lib/ayaz/animals';
-import {Qasym, Akzhol75, Aisha66, Toleu61, Esen11, Said, Haidar, Warrior20, Folk, Ride20, Horse20, Light20, Y, SC, Staff} from './common20';
+import {Qasym, Akzhol75, Aisha66, Toleu61, Esen11, Said, Haidar, Warrior20, Folk, Ride20, Horse20, Light20, Yurt20, Y, SC, Staff} from './common20';
 import {sm} from './shotsA';
 
 const LT = (t: any = 'gold', sun: [number, number] = [1500, 250], haze = 0.25, vig = 0.45) => <Light20 id="lt" t={t} sun={sun} haze={haze} vig={vig} />;
@@ -91,8 +89,7 @@ export const shotsB: ShotDef[] = [
   </Chu></Camera>{LT()}</> },
   // 032 қолжазба, қамыс қалам
   {s: '032', r: () => <><Camera z={[1.25, 1.4]} focus={[960, 600]}><YurtIn20 id="y32" night lamp={[1320, 760]} chest={false}>
-    <Manuscript x={900} y={720} s={1.6} mini="none" write={sm(F() / (D() * 0.8))} />
-    <g transform={`translate(${1060 + Math.sin(F() * 0.3) * 30},${620 + (F() % 20)})`}><Qalam /></g>
+    <Kitab20 x={900} y={720} s={1.6} write={sm(F() / (D() * 0.85))} />
   </YurtIn20></Camera>{LT('night', [1320, 700], 0, 0.6)}<KeyWord text="«Тарих-и Рашиди»" at={10} /></> },
   // 033 3-сабақ: үйір күн астында шабады
   {s: '033', r: () => <><Camera z={[1.0, 1.06]} focus={[960, 620]}><Jailau t="gold" id="h33" horizon={600} mount="alatau" rays={1}>
@@ -135,7 +132,7 @@ export const shotsB: ShotDef[] = [
   {s: '038', r: () => <><Camera z={[1.5, 1.6]} focus={[960, 860]}><Feast><Dastarkhan x={960} y={1010} w={1000} /></Feast></Camera>{LT('gold', [960, 700], 0, 0.55)}</> },
   // 039 қолжазба + «1 000 000?»
   {s: '039', r: () => <><Camera z={[1.25, 1.35]} focus={[960, 600]}><YurtIn20 id="y39" night lamp={[1320, 760]} chest={false}>
-    <Manuscript x={900} y={720} s={1.6} mini="none" write={1} /></YurtIn20></Camera>{LT('night', [1320, 700], 0, 0.6)}<KeyWord text="1 000 000?" at={wf('039', 'миллион')} /></> },
+    <Kitab20 x={900} y={720} s={1.6} write={1} /></YurtIn20></Camera>{LT('night', [1320, 700], 0, 0.6)}<KeyWord text="1 000 000?" at={wf('039', 'миллион')} /></> },
   // 040 Есен тастарды қатарлап санайды
   {s: '040', r: () => { const n = Math.min(12, Math.floor(F() / 8)); return <><Camera z={[1.35, 1.4]} focus={[900, 720]}><Chu>
     <Esen11 x={760} y={Y - 30} s={SC} pose="crouch" yaw={40} lookAt={1000} pitch={0.3} emo="think" A={{sh: [[0, 60], [8, 80], [16, 60]], el: 30, hand: 'pinch'}} />
@@ -156,10 +153,19 @@ export const shotsB: ShotDef[] = [
     <Toleu61 x={960} y={Y} s={SC} yaw={[[0, 40], [30, -40], [60, 30]] as any} lookAt={F() < 30 ? 1400 : 500} emo={[[0, 'surprised'], [40, 'flustered']]} A={{sh: [[0, 30], [20, 160]], el: [[0, 30], [20, 140]], hand: 'open'}} />
   </Chu></Camera>{LT()}</> },
   // 043 ауылдар, үйірлер, көштер — биіктен
-  {s: '043', r: () => <><Camera z={[1.0, 1.12]} focus={[960, 600]}><Jailau t="gold" id="h43" horizon={380} mount="alatau" camp="none" fore={false}>
-    {Array.from({length: 22}).map((_, i) => { const x = (i * 271) % 1920, y = 480 + ((i * 137) % 520); const s = 0.12 + (y - 480) / 520 * 0.2; return <g key={i}>{i % 3 === 0 ? <Herd x0={x} y0={y} n={4} s={s * 0.7} gait="graze" seed={i} spread={200} depth={20} /> : null}</g>; })}
-    {[[200, 470], [600, 520], [1100, 480], [1500, 560], [380, 700], [900, 660], [1400, 760], [1750, 640], [700, 860]].map(([x, y], i) => <g key={i}>{[0, 1, 2].map((k) => <g key={k} transform={`translate(${x + k * 50 * (y / 600)},${y + (k % 2) * 8}) scale(${0.12 + (y - 400) / 2400})`}><path d="M -180 0 L -180 -130 Q 0 -280 180 -130 L 180 0 Z" fill="#F2ECDC" stroke="#6A5A4A" strokeWidth={8} /><rect x={-180} y={-120} width={360} height={24} fill="#B8302A" /></g>)}</g>)}
-  </Jailau></Camera>{LT('gold', [1500, 250], 0.5)}</> },
+  {s: '043', r: () => { const f = F(); return <><Camera z={[1.0, 1.08]} focus={[960, 600]}><Jailau t="gold" id="h43" horizon={520} mount="alatau" camp="none" fore={false}>
+    {/* алыста: шағын ауылдар мен жайылған үйірлер */}
+    {[[120, 556], [430, 548], [760, 560], [1180, 552], [1520, 558], [1820, 550]].map(([x, y], i) => <g key={'fa' + i}>{[0, 1, 2].map((k) => <Yurt20 key={k} x={x + k * 46} y={y + (k % 2) * 4} s={0.16} band={['#B8302A', '#2A5A8A', '#3A6A3A'][(i + k) % 3]} smoke={k === 1} />)}</g>)}
+    <Herd x0={500} y0={575} n={14} s={0.1} gait="graze" seed={11} spread={700} depth={20} />
+    <Herd x0={1400} y0={580} n={16} s={0.1} gait="graze" seed={12} spread={800} depth={24} />
+    <Herd x0={960} y0={600} n={12} s={0.14} gait="walk" seed={13} spread={1600} depth={30} wrap={2400} />
+    <Herd x0={960} y0={640} n={18} s={0.16} gait="graze" seed={14} spread={1900} depth={40} />
+    {/* орта жоспар: үлкен, әдемі ақ үйлер мен хан ордасы */}
+    {([[180, 760, 0.7, false, '#2A5A8A'], [560, 740, 0.78, false, '#B8302A'], [1000, 750, 1.0, true, '#B8302A'], [1440, 740, 0.78, false, '#3A6A3A'], [1800, 760, 0.7, false, '#2A5A8A']] as [number, number, number, boolean, string][]).map(([x, y, sc, orda, band], i) => <Yurt20 key={'y' + i} x={x} y={y} s={sc} orda={orda} band={band} smoke flag={orda ? '#3A8A4A' : undefined} />)}
+    {/* үйлердің маңында жайылған жылқылар, алдында баяу өтетін үйір */}
+    <Herd x0={960} y0={800} n={9} s={0.26} gait="graze" seed={23} spread={1900} depth={50} />
+    <Herd x0={960} y0={900} n={7} s={0.36} gait="walk" dir={-1} seed={33} spread={2300} depth={90} wrap={2800} dust />
+  </Jailau></Camera>{LT('gold', [1500, 250], 0.4)}</>; }},
   // 044 5-сабақ: телефонда «1 000 000»
   {s: '044', r: () => <><svg width={1920} height={1080}><defs><radialGradient id="p44"><stop offset="0" stopColor="#3A4A6A" /><stop offset="1" stopColor="#0A0E18" /></radialGradient></defs><rect width={1920} height={1080} fill="url(#p44)" /></svg>
     <g transform={`translate(960,${600}) scale(${1.2 + F() * 0.001})`}><Phone text="1 000 000" sub="көрді · ұнатты" /></g>

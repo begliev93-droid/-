@@ -5,8 +5,7 @@ import {Camera} from '../lib/Camera';
 import {NameTag} from '../lib/p2/overlay';
 import {F, D, wf} from './h';
 import {GAIT_V} from '../lib/s2/horse';
-import {Jailau, Herd, Caravan20, SairamFar, SairamGate, YurtIn20, Coin, Carpet, Phone, OldPhoto, BrickWall} from './sets20';
-import {Manuscript} from '../ep19/sets19';
+import {Jailau, Herd, Caravan20, SairamFar, SairamGate, YurtIn20, Coin, Carpet, Phone, OldPhoto, BrickWall, Kitab20} from './sets20';
 import {Qasym, Akzhol75, Aisha66, Toleu61, Syrym39, Esen11, Kattabek, Warrior20, Elder20, Folk, Ride20, Light20, Map20, Y, SC, Staff, Whip, Spade, Key, Pouch, Asyq, Yurt20} from './common20';
 
 export const sm = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
@@ -37,7 +36,7 @@ export const shotsA: ShotDef[] = [
         <Herd x0={500} y0={860} n={5} s={0.52} gait="gallop" seed={9} spread={1600} wrap={2800} dust /></Jailau></Camera>{LT('gold', [1500, 250], 0.4)}</g></>; }},
   // 002 қолжазба ашылады: «оның сөзін бір жігіт жазып қалдырды»
   {s: '002', r: () => <><Camera z={[1.25, 1.4]} focus={[960, 600]}><YurtIn20 id="y2" night lamp={[1320, 760]} chest={false}>
-    <Manuscript x={900} y={720} s={1.6} mini="none" write={sm(F() / (D() * 0.8))} /></YurtIn20></Camera>{LT('night', [1320, 700], 0, 0.6)}</> },
+    <Kitab20 x={900} y={720} s={1.6} write={sm(F() / (D() * 0.85))} /></YurtIn20></Camera>{LT('night', [1320, 700], 0, 0.6)}</> },
   // 003 Қасым хан ақ боз атта, таң; бейдж
   {s: '003', r: () => <><Camera z={[1.05, 1.18]} focus={[900, 640]}><Jailau t="dawn" id="j3" horizon={640} mount="alatau" rays={1} camp="orda" campX={420} pan={F() * GAIT_V.walk * 0.88}>
     <Ride20 who={Qasym} x={900} y={960} s={0.88} gait="walk" name="q3" horse={{coat: '#E2DCD0', points: 'self', dapple: true, mane: '#F2EEE6', blaze: 'none'}} p={{emo: 'calm', lookAt: 1400}} />
