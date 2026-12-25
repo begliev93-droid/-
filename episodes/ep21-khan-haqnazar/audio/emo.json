@@ -1,0 +1,110 @@
+{
+ "E01": {
+  "after": "004",
+  "voice": "ЕСЕН",
+  "text": "Ойпырмай!",
+  "tag": "alarmed gasp"
+ },
+ "E02": {
+  "after": "014",
+  "voice": "ТАХИР ХАН",
+  "text": "Һы!",
+  "tag": "angry huff"
+ },
+ "E03": {
+  "after": "015",
+  "voice": "СЫРЫМ",
+  "text": "Аһ...",
+  "tag": "heavy sigh"
+ },
+ "E04": {
+  "after": "018",
+  "voice": "ҰЛЖАН",
+  "text": "Ох...",
+  "tag": "worried sigh"
+ },
+ "E05": {
+  "after": "020",
+  "voice": "ТӨЛЕУ",
+  "text": "Хе-хе!",
+  "tag": "chuckle"
+ },
+ "E06": {
+  "after": "028",
+  "voice": "ЖОМАРТ-БАЛА",
+  "text": "Хи-хи!",
+  "tag": "giggle"
+ },
+ "E07": {
+  "after": "031",
+  "voice": "ТӨЛЕУ",
+  "text": "Ха-ха!",
+  "tag": "hearty laugh"
+ },
+ "E08": {
+  "after": "036",
+  "voice": "СЫРЫМ",
+  "text": "Һм...",
+  "tag": "moved hum"
+ },
+ "E09": {
+  "after": "040",
+  "voice": "ХАҚНАЗАР",
+  "text": "Ха-ха!",
+  "tag": "warm laugh"
+ },
+ "E10": {
+  "after": "045",
+  "voice": "ЖОМАРТ",
+  "text": "Һы!",
+  "tag": "angry huff"
+ },
+ "E11": {
+  "after": "051",
+  "voice": "БАҚАЙ",
+  "text": "Хе-хе!",
+  "tag": "chuckle"
+ },
+ "E12": {
+  "after": "052",
+  "voice": "НОҒАЙ МЫРЗА",
+  "text": "Ха-ха-ха!",
+  "tag": "hearty laugh"
+ },
+ "E13": {
+  "after": "054",
+  "voice": "ЖОМАРТ",
+  "text": "Һа-а-ай!",
+  "tag": "battle cry"
+ },
+ "E14": {
+  "after": "057",
+  "voice": "ЖОМАРТ",
+  "text": "Һух...",
+  "tag": "catching breath"
+ },
+ "E15": {
+  "after": "060",
+  "voice": "ҰЛЖАН",
+  "text": "Аһ...",
+  "tag": "relieved sigh"
+ },
+ "E16": {
+  "after": "072",
+  "voice": "ЖОМАРТ",
+  "text": "Ох...",
+  "tag": "grief sob"
+ },
+ "E17": {
+  "after": "079",
+  "voice": "ЕСЕН",
+  "text": "Һм...",
+  "tag": "moved hum"
+ },
+ "E18": {
+  "after": "084",
+  "voice": "БАҚАЙ",
+  "text": "Ха-ха!",
+  "tag": "hearty laugh"
+ }
+}
