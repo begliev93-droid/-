@@ -1,0 +1,13 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **esen** — Есен, 21 → 79: Same voice as the young Esen, ageing across the episode: young man (21), father (36–60), then an old man of 79, deeply moved in the final scene.
+- **syrym** — Сырым, 49 → 65: Same commander, now 49–65: composed, wise father; moved to tears once.
+- **akzhol** — Ақжол, 85: Same voice, very old (85) and frail, lying in bed: slow, warm, almost whispering — his last advice.
+- **tahir** — Тахир хан: New: harsh, hot-tempered khan; commanding, shouting orders.
+- **ulzhan** — Ұлжан, Есеннің әйелі: New: Esen's wife — a worried young mother at first, later a gentle grandmother over 70.
+- **toleu** — Төлеу, 74 → 86: Same funny old kariz master, now 74–86: stubborn, playful, raspy.
+- **zhomart_bala** — Жомарт-бала, 13: New: a 13-year-old boy, bold and a little indignant.
+- **haqnazar** — Хақназар хан: New: young then ageing khan — calm, wise, warm, firm when deciding.
+- **nogai** — Ноғай мырзасы: New: middle-aged Nogai noble — polite, solemn when swearing an oath, later laughing.
+- **zhomart** — Жомарт, 26 → 56: New: young warrior (26) to mature soldier (56); hot-headed, later grieving and deeply moved.
+- **bakai** — Бақай, Төлеудің немересі: New: Töleu's grandson, young kariz digger — cheerful joker like his grandfather.

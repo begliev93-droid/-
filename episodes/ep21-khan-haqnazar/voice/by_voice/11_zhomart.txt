@@ -1,0 +1,25 @@
+[defensive, heated, arguing tone] Хан ием, бұлар жиырма бес жыл бұрын біздің ауылдарды шапқан! Оларға қалай сенеміз?
+
+[angry huff] Һы!
+
+[humble, apologetic, sincere reconciliation] Онда қолымды ал, мырза. Бірақ сөзіңнен тайма.
+
+[firm, authoritative, fair and composed] Жігіттер, жау көп деп абдырамаңдар! Жерді білген жеңеді — сайға тосамыз!
+
+[battle cry] Һа-а-ай!
+
+[concerned, slightly tense, uneasy] Хан ием, неге қумадық? Жау әлсіреп тұр еді!
+
+[catching breath] Һух...
+
+[concerned, slightly tense, uneasy] Хан ием, Мәскеу елшісі бізге жетпей қалды — хабары да, хаты да жолда үзілді.
+
+[concerned, slightly tense, uneasy] Хан ием, барма! Кеше ғана жау болған адам бүгін неге бітім сұрайды?
+
+[somber, quiet grief, slow pace] Мен айттым ғой... Неге тыңдамады?
+
+[grief sob] Ох...
+
+[concerned, slightly tense, uneasy] Әке, мен оны лайықты ұстай аламын ба? Хан да қателесті, мен де қателесемін...
+
+[sacred, deeply moved, solemn whisper-weight] Сөз беремін, әке. Бұл қанжар менде де, ұлымда да шырақ болады.
