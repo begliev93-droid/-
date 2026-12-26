@@ -203,8 +203,9 @@ export const ReedPen: React.FC<{s?: number}> = ({s = 1}) => <g transform={`scale
   <g transform="rotate(-50)"><path d="M 0 0 L 14 -3 L 150 -5 L 152 5 L 14 3 Z" fill="#C9A66B" stroke="#5A3A1E" strokeWidth={1.6} />
     {[40, 80, 120].map((k) => <path key={k} d={`M ${k} -5 L ${k} 5`} stroke="#8A6A3A" strokeWidth={2} />)}
     <path d="M 0 0 L 14 -3 L 14 3 Z" fill="#1A120C" /><path d="M 2 0 L 22 0" stroke="#1A120C" strokeWidth={1} opacity={0.6} /></g></g>;
-export const Kitab20: React.FC<{x: number; y: number; s?: number; write?: number; pen?: boolean}> = ({x, y, s = 1, write = 1, pen = true}) => { const f = useCurrentFrame(); const ink = '#3A2414';
-  const all = [...RIGHT_PAGE.map((l, i) => ({t: l[0], red: l[1], side: 1, i})), ...LEFT_PAGE.map((l, i) => ({t: l[0], red: l[1], side: -1, i}))];
+export const Kitab20: React.FC<{x: number; y: number; s?: number; write?: number; pen?: boolean; pages?: {r: [string, boolean][]; l: [string, boolean][]}}> = ({x, y, s = 1, write = 1, pen = true, pages}) => { const f = useCurrentFrame(); const ink = '#3A2414';
+  const RP = pages?.r ?? RIGHT_PAGE, LP = pages?.l ?? LEFT_PAGE;
+  const all = [...RP.map((l, i) => ({t: l[0], red: l[1], side: 1, i})), ...LP.map((l, i) => ({t: l[0], red: l[1], side: -1, i}))];
   const N = all.length; const pos = Math.max(0, Math.min(1, write)) * N; let tip: [number, number] | null = null;
   const X0 = 22, X1 = 196, LH = 28, Y0 = -132; // бет ішіндегі мәтін аймағы
   const lines = all.map((l, n) => { const k = Math.max(0, Math.min(1, pos - n)); if (k <= 0) return null;

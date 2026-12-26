@@ -13,6 +13,7 @@ const seg = (p1: Pt, p2: Pt, w1: number, w2: number) => { const dx = p2[0] - p1[
   return `M ${a[0]} ${a[1]} L ${b[0]} ${b[1]} A ${w2 / 2} ${w2 / 2} 0 0 0 ${c[0]} ${c[1]} L ${d[0]} ${d[1]} A ${w1 / 2} ${w1 / 2} 0 0 0 ${a[0]} ${a[1]} Z`; };
 const sm = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const INK = '#1E140E';
+const rnd2 = (x: number) => { const v = Math.sin(x * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };
 
 export type Gait = 'stand' | 'walk' | 'trot' | 'gallop' | 'graze';
 // жер бетіндегі жылдамдық (px/кадр, s=1) — аяқ сырғымауы үшін
@@ -27,7 +28,7 @@ const G = {
 export type Tack = {saddle?: boolean; blanket?: string; orn?: string; silver?: boolean; breast?: boolean; crupper?: boolean; stirrup?: boolean};
 export type Horse20P = {x: number; y: number; s?: number; facing?: 1 | -1; gait?: Gait; speed?: number; coat?: string; mane?: string; points?: 'black' | 'self';
   blaze?: 'star' | 'blaze' | 'none'; socks?: number; dapple?: boolean; head?: number; ears?: number; snort?: number; tack?: Tack | false; bridle?: boolean; reins?: 'up' | 'down' | 'none';
-  name?: string; phase?: number; tail?: number; eyeClosed?: boolean; felt?: number; shadow?: boolean; dust?: boolean};
+  name?: string; phase?: number; tail?: number; pinto?: number; eyeClosed?: boolean; felt?: number; shadow?: boolean; dust?: boolean};
 
 // салт-ер үстіндегі отыратын нүкте (жергілікті координат)
 export const SEAT: Pt = [-6, -420];
@@ -93,6 +94,7 @@ export const Horse20: React.FC<Horse20P> = (p) => {
     <defs>
       <linearGradient id={`${uid}c`} x1="0" y1="-410" x2="0" y2="-205" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={lighten(coat, 0.22)} /><stop offset="0.45" stopColor={coat} /><stop offset="1" stopColor={darken(coat, 0.3)} /></linearGradient>
       <radialGradient id={`${uid}m`} cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#FFF" stopOpacity={0.22} /><stop offset="1" stopColor="#FFF" stopOpacity={0} /></radialGradient>
+      <clipPath id={`${uid}pb`}><path d={body} /></clipPath>
       {p.dapple && <pattern id={`${uid}d`} width={46} height={40} patternUnits="userSpaceOnUse"><circle cx={12} cy={10} r={9} fill="#FFF" opacity={0.13} /><circle cx={34} cy={30} r={11} fill="#FFF" opacity={0.11} /></pattern>}
     </defs>
     {(p.shadow ?? true) && <ellipse cx={0} cy={4} rx={250 + bob * 2} ry={16} fill="rgba(20,12,6,0.26)" />}
@@ -103,6 +105,7 @@ export const Horse20: React.FC<Horse20P> = (p) => {
       {hind(-176, L(2, false), false)}
       <path d={body} fill={`url(#${uid}c)`} stroke={INK} strokeWidth={3} />
       {p.dapple && <path d={body} fill={`url(#${uid}d)`} />}
+      {(p.pinto ?? 0) > 0 && <g clipPath={`url(#${uid}pb)`}>{[[-150, -300, 90, 70], [10, -250, 80, 50], [120, -340, 60, 50], [-60, -380, 50, 30], [-230, -250, 50, 50]].slice(0, 2 + Math.round((p.pinto ?? 0) * 3)).map(([a, b, rx, ry], i) => <path key={i} d={`M ${a - rx} ${b} Q ${a - rx * 0.6} ${b - ry * 1.1} ${a + rx * 0.2} ${b - ry} Q ${a + rx * 1.1} ${b - ry * 0.5} ${a + rx} ${b + ry * 0.3} Q ${a + rx * 0.3} ${b + ry * 1.2} ${a - rx * 0.5} ${b + ry * 0.8} Q ${a - rx * 1.2} ${b + ry * 0.4} ${a - rx} ${b} Z`} fill="#F2EEE6" stroke={INK} strokeWidth={1.2} transform={`rotate(${(rnd2(h + i) - 0.5) * 40},${a},${b})`} />)}</g>}
       {/* бұлшықет: иық, сауыр, қабырға */}
       <ellipse cx={-170} cy={-330} rx={78} ry={62} fill={`url(#${uid}m)`} /><ellipse cx={170} cy={-316} rx={62} ry={66} fill={`url(#${uid}m)`} />
       <path d="M 120 -392 Q 92 -320 128 -250" stroke="#000" strokeWidth={5} opacity={0.12} fill="none" /><path d="M -110 -384 Q -96 -330 -132 -246" stroke="#000" strokeWidth={5} opacity={0.12} fill="none" />
