@@ -1,5 +1,6 @@
 // ep21 сахналары: 3D сахна көмекшілері (адам, ат, салт атты, киіз үй, ошақ, оба), төбеден түсірілім, сепия, көлеңке
 import React from 'react';
+import {Besik, Swaddle} from '../ep18/sets18';
 import {useCurrentFrame} from 'remotion';
 import {rnd} from '../lib/util';
 import {darken} from '../lib/p2/face';
@@ -57,14 +58,9 @@ export const Dolly: React.FC<{k: number; dx?: number; z?: [number, number]; fy?:
   const Z = z[0] + (z[1] - z[0]) * k; const o = (k - 0.5) * dx; const L = (par: number, el: React.ReactNode) => <g transform={`translate(960,${fy}) scale(${Z + (par - 1) * 0.04 * (Z - 1) * 10}) translate(${-960 - o * par},${-fy})`}>{el}</g>;
   return <>{L(0.45, back)}{mid && L(1, mid)}{front && L(1.7, front)}</>; };
 // бесік (ағаш, иілген доғалар), ішінде сәби
-export const Cradle: React.FC<{x: number; y: number; s?: number; rock?: number}> = ({x, y, s = 1, rock = 0}) => { const f = useCurrentFrame(); const a = Math.sin(f * 0.12) * 7 * rock;
-  return <g transform={`translate(${x},${y}) scale(${s})`}><g transform={`rotate(${a},0,-20)`}>
-    <path d="M -170 -20 Q 0 40 170 -20" stroke="#6A3A1E" strokeWidth={14} fill="none" /><rect x={-150} y={-120} width={300} height={90} rx={14} fill="#8A4A26" stroke="#2A1208" strokeWidth={4} />
-    {[-110, -50, 10, 70].map((xx) => <path key={xx} d={`M ${xx} -118 l 30 0 l 0 84 l -30 0 Z`} fill="none" stroke="#D9AE4A" strokeWidth={3} />)}
-    <path d="M -130 -120 Q -130 -200 0 -205 Q 130 -200 130 -120" stroke="#5A2A12" strokeWidth={10} fill="none" />
-    <path d="M -120 -124 L 120 -124 Q 110 -160 0 -160 Q -110 -160 -120 -124 Z" fill="#B82A2A" /><path d="M -110 -140 Q 0 -150 110 -140" stroke="#F2C860" strokeWidth={4} fill="none" />
-    <circle cx={-80} cy={-140} r={24} fill="#E0B090" stroke="#6A4A30" strokeWidth={2} /><path d="M -92 -142 q 5 3 9 0 M -76 -142 q 5 3 9 0" stroke="#3A2414" strokeWidth={2} fill="none" />
-  </g></g>; };
+// бесік — ep18-дегі иесі мақұлдаған нұсқа: сәби бесікте ШАЛҚАСЫНАН жатыр, бесік жабумен қымталған (Besik + Swaddle)
+export const Cradle: React.FC<{x: number; y: number; s?: number; rock?: number; awake?: number; smile?: number}> = ({x, y, s = 1, rock = 0, awake = 1, smile = 0}) =>
+  <Besik x={x} y={y} s={s * 0.8} rock={rock}><Swaddle x={50} y={-4} s={0.9} awake={awake} smile={smile} /></Besik>;
 // жаз/қыс табиғаты әр түрлі: көп киіз үйлі ауыл (3D)
 export const aul3 = (cx: number, cz: number, n: number, R: number, seed = 1, opt: {smoke?: boolean; orda?: boolean; nogai?: boolean} = {}): O3[] => Array.from({length: n}).map((_, i) => {
   const a = (i / n) * Math.PI * 2 + rnd(seed + i) * 0.5; const r = R * (0.6 + rnd(seed + i * 3) * 0.5);

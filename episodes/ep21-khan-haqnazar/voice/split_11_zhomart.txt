@@ -1,0 +1,14 @@
+# 11_zhomart: 13 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+045	   0.00–   4.90	 4.90 с	[defensive, heated, arguing tone] Хан ием, бұлар жиырма бес 
+E10	   4.90–   5.90	 1.00 с	[angry huff] Һы!	кесу 4.90: -47 дБ
+048	   5.90–   9.40	 3.50 с	[humble, apologetic, sincere reconciliation] Онда қолымды ал	кесу 5.90: -41 дБ
+054	   9.40–  14.44	 5.04 с	[firm, authoritative, fair and composed] Жігіттер, жау көп д	кесу 9.40: -69 дБ
+E13	  14.44–  15.62	 1.18 с	[battle cry] Һа-а-ай!	кесу 14.44: -51 дБ
+057	  15.62–  19.20	 3.58 с	[concerned, slightly tense, uneasy] Хан ием, неге қумадық? Ж	кесу 15.62: -71 дБ
+E14	  19.20–  19.95	 0.75 с	[catching breath] Һух...	кесу 19.20: -61 дБ
+064	  19.95–  25.03	 5.08 с	[concerned, slightly tense, uneasy] Хан ием, Мәскеу елшісі б	кесу 19.95: -73 дБ
+069	  25.03–  30.25	 5.22 с	[concerned, slightly tense, uneasy] Хан ием, барма! Кеше ған	кесу 25.03: -74 дБ
+072	  30.25–  33.55	 3.30 с	[somber, quiet grief, slow pace] Мен айттым ғой... Неге тыңд	кесу 30.25: -45 дБ
+E16	  33.55–  34.70	 1.15 с	[grief sob] Ох...	кесу 33.55: -46 дБ
+078	  34.70–  40.19	 5.49 с	[concerned, slightly tense, uneasy] Әке, мен оны лайықты ұст	кесу 34.70: -71 дБ
+080	  40.19–  45.37	 5.18 с	[sacred, deeply moved, solemn whisper-weight] Сөз беремін, ә	кесу 40.19: -72 дБ

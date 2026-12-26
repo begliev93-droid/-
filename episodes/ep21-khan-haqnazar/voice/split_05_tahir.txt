@@ -1,0 +1,4 @@
+# 05_tahir: 3 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+014	   0.00–   5.17	 5.17 с	[defensive, heated, arguing tone] Кім көшемін десе, малын та
+E02	   5.17–   5.69	 0.52 с	[angry huff] Һы!	кесу 5.17: -34 дБ
+016	   5.69–  10.11	 4.42 с	[defensive, heated, arguing tone] Сен маған ақыл үйретпе, жү	кесу 5.69: -77 дБ

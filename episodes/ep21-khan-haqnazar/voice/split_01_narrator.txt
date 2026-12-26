@@ -1,78 +1,39 @@
-# 01_narrator: 38 бөлік, ASR сөздері 541, теңестіру 0.91
-## шекаралар: алдыңғы→келесі | сөз соңы | келесі сөз басы | кесу | деңгей (дБ, шыңнан) | тыныштық (мс)
-001→002	11.52	12.24	11.59	-69.2	90
-002→003	17.72	17.84	17.67	-70.1	140
-003→006	24.76	26.34	24.67	-71.2	70
-006→011	32.9	32.96	32.79	-66.0	20	⚠ ҚЫСҚА
-011→012	38.26	38.52	38.27	-74.3	30	⚠ ҚЫСҚА
-012→013	45.04	46.3	45.57	-17.8	110	⚠ ТЫНЫШ ЕМЕС
-013→017	54.44	56.12	54.59	-68.5	260
-017→021	64.18	64.32	64.14	-69.0	170
-021→022	74.62	74.62	74.64	-69.7	170
-022→025	82.86	83.04	82.85	-69.6	230
-025→026	89.12	90.64	89.01	-70.6	30	⚠ ҚЫСҚА
-026→027	100.78	101.88	100.96	-161.4	70
-027→032	107.02	107.46	107.19	-70.3	230
-032→033	118.1	118.36	118.06	-69.8	160
-033→034	123.56	125.24	123.64	-70.1	190
-034→039	132.26	132.26	132.23	-69.9	160
-039→041	139.36	139.54	139.34	-71.3	100
-041→042	145.48	145.58	145.42	-70.1	150
-042→043	152.3	152.3	152.38	-44.2	70
-043→049	163.06	163.08	162.94	-54.2	10	⚠ ҚЫСҚА
-049→050	170.22	170.5	170.4	-70.4	70
-050→053	180.46	180.6	180.4	-69.6	130
-053→056	189.36	189.72	189.55	-68.1	80
-056→059	196.4	196.5	196.36	-72.1	40
-059→062	201.56	203.24	201.55	-161.0	40
-062→063	209.92	210.22	210.05	-69.2	260
-063→066	217.56	217.76	217.52	-69.2	160
-066→067	223.58	224.44	223.74	-70.9	80
-067→068	233.74	234.92	233.78	-69.4	110
-068→071	238.3	238.48	238.24	-68.9	130
-071→074	245.86	245.94	245.83	-70.1	140
-074→075	252.64	253.0	252.79	-69.5	200
-075→076	258.94	258.94	258.87	-69.9	100
-076→082	264.02	264.26	263.98	-69.2	190
-082→084	270.1	270.38	270.22	-69.8	260
-084→085	279.56	279.56	279.53	-69.8	140
-085→086	288.54	288.76	288.61	-71.1	90
-## бөліктер
+# 01_narrator: 38 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
 001	   0.00–  11.59	11.59 с	[curious, intriguing, slight pause before question] Ойлап кө
-002	  11.59–  17.67	 6.08 с	[curious, intriguing, slight pause before question] Бес жүз 
-003	  17.67–  24.67	 7.00 с	[majestic, dignified, epic documentary tone] Бүгін біз қазақ
-006	  24.67–  32.79	 8.12 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз
-011	  32.79–  38.27	 5.48 с	[somber, quiet grief, slow pace] Сол қыста Ақжол дүниеден өт
-012	  38.27–  45.57	 7.30 с	[reflective, thoughtful, quiet emphasis] Шу көп болғанда тур
-013	  45.57–  54.59	 9.02 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз
-017	  54.59–  64.14	 9.55 с	[somber, quiet grief, slow pace] Бір мың бес жүз жиырма бесі
-021	  64.14–  74.64	10.50 с	[warm, steady storytelling, clear pace] Деректерге қарағанда
-022	  74.64–  82.85	 8.21 с	[somber, quiet grief, slow pace] Бір мың бес жүз отыз үшінші
-025	  82.85–  89.01	 6.16 с	[reflective, thoughtful, quiet emphasis] Тәртіпті қорқыныш е
-026	  89.01– 100.96	11.95 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз
-027	 100.96– 107.19	 6.23 с	[curious, intriguing, slight pause before question] Иә, жиыр
-032	 107.19– 118.06	10.87 с	[warm, steady storytelling, clear pace] Шын мәнінде қазақтар
-033	 118.06– 123.64	 5.58 с	[reflective, thoughtful, quiet emphasis] Сен туралы басқалар
-034	 123.64– 132.23	 8.59 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз
-039	 132.23– 139.34	 7.11 с	[warm, steady storytelling, clear pace] Сырымның ауылы Хақна
-041	 139.34– 145.42	 6.08 с	[reflective, thoughtful, quiet emphasis] Шашыраған нәрсе бір
-042	 145.42– 152.38	 6.96 с	[warm, steady storytelling, clear pace] Хақназар жас кезінде
-043	 152.38– 162.94	10.56 с	[majestic, dignified, epic documentary tone] Ноғай ордасы іш
-049	 162.94– 170.40	 7.46 с	[reflective, thoughtful, quiet emphasis] Кеше жау болған ада
-050	 170.40– 180.40	10.00 с	[warm, steady storytelling, clear pace] Бұл күнге Сырым да, 
-053	 180.40– 189.55	 9.15 с	[majestic, dignified, epic documentary tone] Хақназар елдің 
-056	 189.55– 196.36	 6.81 с	[majestic, dignified, epic documentary tone] Шайқас ұзаққа с
-059	 196.36– 201.55	 5.19 с	[reflective, thoughtful, quiet emphasis] Ашуға ерген адам ма
-062	 201.55– 210.05	 8.50 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз
-063	 210.05– 217.52	 7.47 с	[somber, quiet grief, slow pace] Бірақ елші жолда Көшімнің ж
-066	 217.52– 223.74	 6.22 с	[reflective, thoughtful, quiet emphasis] Маңызды сөз бір жол
-067	 223.74– 233.78	10.04 с	[warm, steady storytelling, clear pace] Жетпісінші жылдардың
-068	 233.78– 238.24	 4.46 с	[curious, intriguing, slight pause before question] Бір мың 
-071	 238.24– 245.83	 7.59 с	[somber, quiet grief, slow pace] Деректер бойынша, Хақназар 
-074	 245.83– 252.79	 6.96 с	[majestic, dignified, epic documentary tone] Хақназар елді қ
-075	 252.79– 258.87	 6.08 с	[reflective, thoughtful, quiet emphasis] Жақсылыққа сен, бір
-076	 258.87– 263.98	 5.11 с	[warm, steady storytelling, clear pace] Сол жылдың күзінде с
-082	 263.98– 270.22	 6.24 с	[reflective, thoughtful, quiet emphasis] Аманат зат емес, со
-084	 270.22– 279.53	 9.31 с	[reflective, thoughtful, quiet emphasis] «Олардан із қалмады
-085	 279.53– 288.61	 9.08 с	[uplifting, friendly, energetic call-to-action] Ал сен ше? Б
-086	 288.61– 294.64	 6.03 с	[uplifting, friendly, energetic call-to-action] Әңгіме ұнаса
+002	  11.59–  17.67	 6.08 с	[curious, intriguing, slight pause before question] Бес жүз 	кесу 11.59: -69 дБ
+003	  17.67–  24.67	 7.00 с	[majestic, dignified, epic documentary tone] Бүгін біз қазақ	кесу 17.67: -71 дБ
+006	  24.67–  32.79	 8.12 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз	кесу 24.67: -72 дБ
+011	  32.79–  38.27	 5.48 с	[somber, quiet grief, slow pace] Сол қыста Ақжол дүниеден өт	кесу 32.79: -67 дБ
+012	  38.27–  44.50	 6.23 с	[reflective, thoughtful, quiet emphasis] Шу көп болғанда тур	кесу 38.27: -77 дБ
+013	  44.50–  54.59	10.09 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз	кесу 44.50: -35 дБ
+017	  54.59–  64.14	 9.55 с	[somber, quiet grief, slow pace] Бір мың бес жүз жиырма бесі	кесу 54.59: -69 дБ
+021	  64.14–  74.64	10.50 с	[warm, steady storytelling, clear pace] Деректерге қарағанда	кесу 64.14: -69 дБ
+022	  74.64–  82.85	 8.21 с	[somber, quiet grief, slow pace] Бір мың бес жүз отыз үшінші	кесу 74.64: -70 дБ
+025	  82.85–  89.01	 6.16 с	[reflective, thoughtful, quiet emphasis] Тәртіпті қорқыныш е	кесу 82.85: -70 дБ
+026	  89.01– 100.96	11.95 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз	кесу 89.01: -69 дБ
+027	 100.96– 107.19	 6.23 с	[curious, intriguing, slight pause before question] Иә, жиыр	кесу 100.96: -161 дБ
+032	 107.19– 118.06	10.87 с	[warm, steady storytelling, clear pace] Шын мәнінде қазақтар	кесу 107.19: -71 дБ
+033	 118.06– 123.64	 5.58 с	[reflective, thoughtful, quiet emphasis] Сен туралы басқалар	кесу 118.06: -70 дБ
+034	 123.64– 132.23	 8.59 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз	кесу 123.64: -70 дБ
+039	 132.23– 139.34	 7.11 с	[warm, steady storytelling, clear pace] Сырымның ауылы Хақна	кесу 132.23: -70 дБ
+041	 139.34– 145.42	 6.08 с	[reflective, thoughtful, quiet emphasis] Шашыраған нәрсе бір	кесу 139.34: -72 дБ
+042	 145.42– 152.38	 6.96 с	[warm, steady storytelling, clear pace] Хақназар жас кезінде	кесу 145.42: -70 дБ
+043	 152.38– 162.94	10.56 с	[majestic, dignified, epic documentary tone] Ноғай ордасы іш	кесу 152.38: -45 дБ
+049	 162.94– 170.40	 7.46 с	[reflective, thoughtful, quiet emphasis] Кеше жау болған ада	кесу 162.94: -53 дБ
+050	 170.40– 180.40	10.00 с	[warm, steady storytelling, clear pace] Бұл күнге Сырым да, 	кесу 170.40: -71 дБ
+053	 180.40– 189.55	 9.15 с	[majestic, dignified, epic documentary tone] Хақназар елдің 	кесу 180.40: -70 дБ
+056	 189.55– 196.36	 6.81 с	[majestic, dignified, epic documentary tone] Шайқас ұзаққа с	кесу 189.55: -68 дБ
+059	 196.36– 201.55	 5.19 с	[reflective, thoughtful, quiet emphasis] Ашуға ерген адам ма	кесу 196.36: -74 дБ
+062	 201.55– 210.05	 8.50 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз	кесу 201.55: -161 дБ
+063	 210.05– 217.52	 7.47 с	[somber, quiet grief, slow pace] Бірақ елші жолда Көшімнің ж	кесу 210.05: -69 дБ
+066	 217.52– 223.74	 6.22 с	[reflective, thoughtful, quiet emphasis] Маңызды сөз бір жол	кесу 217.52: -69 дБ
+067	 223.74– 233.78	10.04 с	[warm, steady storytelling, clear pace] Жетпісінші жылдардың	кесу 223.74: -72 дБ
+068	 233.78– 238.24	 4.46 с	[curious, intriguing, slight pause before question] Бір мың 	кесу 233.78: -69 дБ
+071	 238.24– 245.83	 7.59 с	[somber, quiet grief, slow pace] Деректер бойынша, Хақназар 	кесу 238.24: -69 дБ
+074	 245.83– 252.79	 6.96 с	[majestic, dignified, epic documentary tone] Хақназар елді қ	кесу 245.83: -70 дБ
+075	 252.79– 258.87	 6.08 с	[reflective, thoughtful, quiet emphasis] Жақсылыққа сен, бір	кесу 252.79: -69 дБ
+076	 258.87– 263.98	 5.11 с	[warm, steady storytelling, clear pace] Сол жылдың күзінде с	кесу 258.87: -69 дБ
+082	 263.98– 270.22	 6.24 с	[reflective, thoughtful, quiet emphasis] Аманат зат емес, со	кесу 263.98: -69 дБ
+084	 270.22– 279.53	 9.31 с	[reflective, thoughtful, quiet emphasis] «Олардан із қалмады	кесу 270.22: -71 дБ
+085	 279.53– 288.61	 9.08 с	[uplifting, friendly, energetic call-to-action] Ал сен ше? Б	кесу 279.53: -69 дБ
+086	 288.61– 294.64	 6.03 с	[uplifting, friendly, energetic call-to-action] Әңгіме ұнаса	кесу 288.61: -71 дБ

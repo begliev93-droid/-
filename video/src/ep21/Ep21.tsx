@@ -5,6 +5,7 @@ import {Episode, ShotDef} from '../lib/Episode';
 import {lerp} from '../lib/util';
 import {sentences, FPS, TOTAL_FRAMES} from './sentences';
 import env from './env.json';
+import {Soundtrack21} from './Soundtrack21';
 import {shotsA} from './shotsA';
 import {shotsB} from './shotsB';
 import {shotsC} from './shotsC';
@@ -79,7 +80,7 @@ const wordAt = (id: string, w: string) => { const se = S[id]; const k = se.text.
 export const Ep21: React.FC<{lang: string}> = ({lang}) => (
   <>
     <Episode shots={shots} sentences={sentences} fps={FPS} total={TOTAL_FRAMES} audio="ep21/voice.mp3" chapters={{}} lang={lang} env={env as number[]} />
-    {false && !(getInputProps() as {noAudio?: boolean}).noAudio}
+    {!(getInputProps() as {noAudio?: boolean}).noAudio && <Soundtrack21 />}
     {CH.map(([id, t]) => <Sequence key={id} from={at(id, 0.2)} durationInFrames={75} name={'бөлім ' + t}><ChapterTag text={t} /></Sequence>)}
     {LESSONS.map(([id, text, sub], i) => <Sequence key={i} from={LFROM[i]} durationInFrames={LDUR} name={`сабақ ${i + 1}`}><Plate n={i + 1} text={text} sub={sub} dur={LDUR} /></Sequence>)}
     <Sequence from={TITLE_FROM} durationInFrames={TITLE_DUR} name="Заставка"><Title /></Sequence>
