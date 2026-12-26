@@ -1,0 +1,110 @@
+{
+ "E01": {
+  "after": "004",
+  "voice": "ЕРБОЛ",
+  "text": "Апырай!",
+  "tag": "alarmed gasp"
+ },
+ "E02": {
+  "after": "011",
+  "voice": "ШЫҒАЙ ХАН",
+  "text": "Ух...",
+  "tag": "tired old sigh"
+ },
+ "E03": {
+  "after": "017",
+  "voice": "ТӘУЕКЕЛ",
+  "text": "Һы!",
+  "tag": "angry huff"
+ },
+ "E04": {
+  "after": "020",
+  "voice": "ШЫҒАЙ ХАН",
+  "text": "Һм...",
+  "tag": "thoughtful hum"
+ },
+ "E05": {
+  "after": "024",
+  "voice": "АБДОЛЛА ХАН",
+  "text": "Ха-ха!",
+  "tag": "warm laugh"
+ },
+ "E06": {
+  "after": "029",
+  "voice": "ЕРБОЛ",
+  "text": "Апырай-ай!",
+  "tag": "amazed gasp"
+ },
+ "E07": {
+  "after": "037",
+  "voice": "ЕСІМ",
+  "text": "Хе-хе!",
+  "tag": "chuckle"
+ },
+ "E08": {
+  "after": "039",
+  "voice": "ЕСЕН",
+  "text": "Һм...",
+  "tag": "moved hum"
+ },
+ "E09": {
+  "after": "041",
+  "voice": "ЕРБОЛ",
+  "text": "Ха-ха!",
+  "tag": "joyful laugh"
+ },
+ "E10": {
+  "after": "044",
+  "voice": "ҰЛЖАН",
+  "text": "Аһ...",
+  "tag": "sad sigh"
+ },
+ "E11": {
+  "after": "048",
+  "voice": "БАҚАЙ",
+  "text": "Хе-хе!",
+  "tag": "chuckle"
+ },
+ "E12": {
+  "after": "054",
+  "voice": "ТӘУЕКЕЛ",
+  "text": "Һа-а-ай!",
+  "tag": "battle cry"
+ },
+ "E13": {
+  "after": "057",
+  "voice": "ЕРБОЛ",
+  "text": "Һух...",
+  "tag": "catching breath"
+ },
+ "E14": {
+  "after": "060",
+  "voice": "ТӘУЕКЕЛ",
+  "text": "Уф...",
+  "tag": "tired exhale"
+ },
+ "E15": {
+  "after": "065",
+  "voice": "ШЫҒАЙ ХАН",
+  "text": "Аһ...",
+  "tag": "weak sigh"
+ },
+ "E16": {
+  "after": "066",
+  "voice": "ТӘУЕКЕЛ",
+  "text": "Ох...",
+  "tag": "grief sob"
+ },
+ "E17": {
+  "after": "076",
+  "voice": "ЖОМАРТ",
+  "text": "Һм...",
+  "tag": "moved hum"
+ },
+ "E18": {
+  "after": "079",
+  "voice": "БАҚАЙ",
+  "text": "Ха-ха!",
+  "tag": "hearty laugh"
+ }
+}
