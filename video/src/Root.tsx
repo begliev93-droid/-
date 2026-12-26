@@ -53,9 +53,12 @@ import {Lab20} from './ep20/Lab20';
 import {Lab21} from './ep21/Lab21';
 import {Lab22B} from './lab22/Lab22B';
 import {Lab22A} from './lab22/Lab22A';
+import {LabCast22} from './ep22/LabCast22';
 import {Ep19} from './ep19/Ep19';
 import {Ep20} from './ep20/Ep20';
 import {Ep21} from './ep21/Ep21';
+import {Ep22} from './ep22/Ep22';
+import {TOTAL_FRAMES as T22} from './ep22/sentences';
 import {TOTAL_FRAMES as T21} from './ep21/sentences';
 import {TOTAL_FRAMES as T20} from './ep20/sentences';
 import {TOTAL_FRAMES as T19} from './ep19/sentences';
@@ -110,11 +113,13 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Lab21" component={Lab21} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab22B" component={Lab22B} durationInFrames={150} fps={30} width={1920} height={1080} />
   <Composition id="Lab22A" component={Lab22A} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{mode: 0}} />
+  <Composition id="LabCast22" component={LabCast22} durationInFrames={30} fps={30} width={1920} height={1080} defaultProps={{v: 0}} />
   <Composition id="Lab20" component={Lab20} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab19" component={Lab19} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Ep17" component={Ep17} durationInFrames={T17} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep19" component={Ep19} durationInFrames={T19} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep21" component={Ep21} durationInFrames={T21} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
+  <Composition id="Ep22" component={Ep22} durationInFrames={T22} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep20" component={Ep20} durationInFrames={T20} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep18" component={Ep18} durationInFrames={T18} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Lab14" component={Lab14} durationInFrames={120} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
