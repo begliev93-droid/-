@@ -1,0 +1,25 @@
+[concerned, slightly tense, uneasy] Әке, Хақназар ханның қазасы рас па? Енді не болады? Ел тағы тарап кете ме?
+
+[alarmed gasp] Апырай!
+
+[concerned, slightly tense, uneasy] Әке, ол сексенге таяп қалған ғой! Жас біреуін таңдамай ма?
+
+[amazed, breathless wonder, inspired] Әке, мына бақтарды қара! Ағаштың басы алмаға толы! Даладан келген біз үшін бәрі таңсық!
+
+[amazed gasp] Апырай-ай!
+
+[concerned, slightly tense, uneasy] Әке, бұхарлықтар кеше ғана жат еді ғой. Енді олармен бір қазаннан ас ішеміз бе?
+
+[cheerful, bright, smiling energy] Әке, сенгеніңді ақтаймын!
+
+[joyful laugh] Ха-ха!
+
+[concerned, slightly tense, uneasy] Әке, жау кетіп барады! Енді қайтайық па? Аттар әбден шаршады!
+
+[catching breath] Һух...
+
+[gentle, tender, affectionate] Әке, шынымды айтайын, қорықтым. Бірақ артыма қарасам, сен тұрдың.
+
+[defensive, heated, arguing tone] Әке, бұхарлық әмірлер бізге дос емес, қожайындай қарайды. Бұл дұрыс па?
+
+[gentle, tender, affectionate] Түсіндім, әке. Шығай хан да ұлдарына сөзбен емес, ісімен үйретті ғой.

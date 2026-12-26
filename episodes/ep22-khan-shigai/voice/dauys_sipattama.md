@@ -1,0 +1,12 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **erbol** — Ербол, 24: New: Zhomart's son, 24 — eager, curious young man; breathless in battle, maturing by the end.
+- **zhomart** — Жомарт, 56 → 58: Same voice as ep21: mature warrior and father, calm and firm, sometimes deeply moved.
+- **ulzhan** — Ұлжан, 70-тен асқан: Same voice as ep21: gentle grandmother over 70; grieving in one scene.
+- **bi** — Би: New: old judge-elder, respectful and solemn.
+- **shigai** — Шығай хан, ≈80: New: very old khan (~80) — slow, weighty, wise and kind; frail near the end.
+- **tauekel** — Тәуекел сұлтан → хан: New: young warrior prince — hot-headed at first, later a composed commander; moved at his father's death.
+- **abdolla** — Абдолла хан: New: khan of Bukhara — majestic, shrewd, polite.
+- **esim** — Есім сұлтан, жасөспірім: New: a teenage prince (15–17) who looks up to his brother.
+- **esen** — Есен, 80: Same voice as ep21, now 80 and frail: his last advice.
+- **bakai** — Бақай, егде кәрізші: Same voice as ep21, a bit older: cheerful joker.

@@ -1,0 +1,23 @@
+[defensive, heated, arguing tone] Әке, рұқсат беріңіз! Мен жігіттерді жинап, қазір Ташкентке шабамын! Хақназардың қаны жерде қалмауы керек!
+
+[angry huff] Һы!
+
+[defensive, heated, arguing tone] Сонда кекті кешіреміз бе?
+
+[concerned, slightly tense, uneasy] Әке, Бұхарада біз қонақпыз ба, әлде одақтаспыз ба?
+
+[respectful, polite, diplomatic warmth] Сенгеніңізге рахмет, әке. Жігіттерді бекер шығынға бермеймін.
+
+[firm, authoritative, fair and composed] Жігіттер! Баба тағы да қалаға тығылады. Біз оны қамаудан күтпейміз — қашса, даланың соңына дейін қуамыз!
+
+[battle cry] Һа-а-ай!
+
+[firm, authoritative, fair and composed] Хақназардың кегі қайтты. Бірақ қуанатын уақыт емес — жаралыларды жинаңдар, аттарды суарыңдар.
+
+[tired exhale] Уф...
+
+[sacred, deeply moved, solemn whisper-weight] Әке, сіз екі жылда елді жиып бердіңіз. Мен соны шашпаймын.
+
+[grief sob] Ох...
+
+[gentle, tender, affectionate] Бір-бірімізді, Есім. Ағайын ынтымақты болса, ел де бүтін болады.
