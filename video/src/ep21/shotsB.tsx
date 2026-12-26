@@ -86,7 +86,7 @@ export const shotsB: ShotDef[] = [
     ...army3({X: 0, Z: z, rows: 2, cols: 4, dx: 340, dz: 420, hd: 130, gait: k < 0.7 ? 1 : 0, f: 0, team: 'nogai', seed: 31, flagEvery: 5, flag: '#7A3A24'})]} />
     <KeyWord text="ДЕРЕК: «қазақ пен ноғайдың ханы»" at={wf('043', 'кейінгі')} size={52} y={1000} accent="#E8A13A" /></>; } },
   // 044 ноғай мырзасы бөркін қолына алған
-  {s: '044', r: () => { const k = kk(); const c = cam(k, {ang: [-15, 5], dist: [700, 620], h: 280, cx: 250, cz: 600}); return <><Sc id="s44" t="gold" mount="blue" c={c} objs={[...council(F()), P3d(Nogai, 250, 600, 200, {emo: 'pleading', hatOff: 1, A: {sh: 40, el: 90, hand: 'hold'}, pose: 'bow'}), P3d(Haq30, -250, 400, 140, {emo: 'think'})]} />
+  {s: '044', r: () => { const k = kk(); const c = cam(k, {ang: [-15, 5], dist: [700, 620], h: 280, cx: 250, cz: 600}); return <><Sc id="s44" t="gold" mount="blue" c={c} objs={[...council(F()), P3d(Nogai, 250, 600, 200, {emo: 'pleading', A: {sh: 40, el: 90, hand: 'palmUp'}, pose: 'bow'}), P3d(Haq30, -250, 400, 140, {emo: 'think'})]} />
     <NameTag name="НОҒАЙ МЫРЗАСЫ" role="ноғай ордасынан" at={8} align="right" /></>; } },
   // 045 жиырма алты жасар Жомарт, жас батыр, сауытты; ашулы
   {s: '045', r: () => { const k = kk(); const c = cam(k, {ang: [25, 5], dist: [700, 600], h: 260, cx: -400, cz: 500}); return <><Sc id="s45" t="gold" mount="blue" c={c} objs={[...council(F()), P3d(Zhomart26, -400, 500, 150, {emo: 'angry', A: {sh: [[0, 20], [25, 80]], el: 10, hand: 'point'}})]} />

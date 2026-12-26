@@ -103,7 +103,7 @@ export const shotsC: ShotDef[] = [
     Any3d(500, 100, (p) => <g transform={`translate(${p.x},${p.y}) rotate(80) scale(${p.k})`}><Tu20 x={0} y={0} h={520} c="#1E4A6A" /></g>)]} /></Sepia><KeyWord text="ДЕРЕК" at={10} size={56} y={1000} accent="#E8A13A" /></>; } },
   // 072 Жомарт жерге тізерлеп, бөркін алады
   {s: '072', r: () => { const k = kk(); const c = cam(k, {ang: [-20, 10], dist: [700, 600], h: 240, cx: 0, cz: 200}); return <Sc id="s72" t="grey" g="dry" mount="blue" sun={false} c={c} objs={[...steppe(103, 'dry'), Any3d(200, 1600, (p) => <Tent x={p.x} y={p.y} s={p.k * 1.4} empty />),
-    P3d(Zhomart56, 0, 200, 170, {pose: k < 0.3 ? 'stand' : 'kneel', hatOff: sm((k - 0.3) * 3), emo: 'cry', A: {sh: [[0, 10], [D() * 0.35, 80]], el: 90, hand: 'hold'}})]} />; } },
+    P3d(Zhomart56, 0, 200, 170, {pose: k < 0.3 ? 'stand' : 'kneel', emo: 'cry', A: {sh: [[0, 10], [D() * 0.35, 60]], el: 100, hand: 'chest'}})]} />; } },
   // E16 Жомарт: «Ох...»
   {s: 'E16', r: () => { const c = cam(kk(), {ang: [-6, 4], dist: 460, h: 160, cx: 0, cz: 200}); return <Sc id="e16" t="grey" g="dry" mount="blue" sun={false} c={c} objs={[...steppe(103, 'dry'), P3d(Zhomart56h, 0, 200, 180, {pose: 'kneel', emo: 'cry', pitch: 0.12})]} />; } },
   // 073 сексенге таяу Есен таяғына сүйенген

@@ -1,4 +1,4 @@
-// «Қазақ хандығы. 8-бөлім: Хақназар» (3-маусым басы) — s2 стилі + 3D камера (lib/s3)
+// «Қазақ хандығы. 8-бөлім: Хақназар» — s2 стилі + 3D камера (lib/s3)
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame, getInputProps} from 'remotion';
 import {Episode, ShotDef} from '../lib/Episode';
@@ -58,7 +58,6 @@ const Title: React.FC = () => { const f = useCurrentFrame(); const a = lerp(f, 0
     <g transform={`translate(960,330) scale(${0.9 + a * 0.1})`}><text textAnchor="middle" fontFamily="Rubik" fontWeight={900} fontSize={150} fill="#FFF6E4" stroke="#16100C" strokeWidth={10} paintOrder="stroke" letterSpacing={10}>ҚАЗАҚ ХАНДЫҒЫ</text></g>
     <path d={`M ${960 - 420 * b} 382 L ${960 + 420 * b} 382`} stroke="#E8A13A" strokeWidth={6} />
     <text x={960} y={460} opacity={b} textAnchor="middle" fontFamily="Rubik" fontWeight={800} fontSize={60} fill="#F2C860" stroke="#16100C" strokeWidth={6} paintOrder="stroke">8-бөлім: Хақназар</text>
-    <text x={960} y={540} opacity={b} textAnchor="middle" fontFamily="Rubik" fontWeight={700} fontSize={38} fill="#FFF6E4" stroke="#16100C" strokeWidth={5} paintOrder="stroke" letterSpacing={6}>3-МАУСЫМ: ХАҚНАЗАР</text>
     <Light20 id="ttl" t="dusk" sun={[1450, 530]} grain={false} /></g></svg></AbsoluteFill>; };
 // пікірге шақыру / жазылу
 const CallOut: React.FC<{text: string; sub?: string; dur: number; bell?: boolean}> = ({text, sub, dur, bell}) => { const f = useCurrentFrame(); const k = Math.min(1, f / 10, (dur - f) / 10);
@@ -89,6 +88,5 @@ export const Ep21: React.FC<{lang: string}> = ({lang}) => (
     <Sequence from={at('002', 1)} durationInFrames={len('002', 1)} name="пікір 0"><CallOut text="ПІКІРГЕ ЖАЗ" sub="«Одан ештеңе шықпайды» десе — не дейсің?" dur={len('002', 1)} /></Sequence>
     <Sequence from={at('085', 1)} durationInFrames={len('085', 1)} name="пікір 2"><CallOut text="ПІКІРГЕ ЖАЗ" sub="«Одан ештеңе шықпайды» десе — не дейсің?" dur={len('085', 1)} /></Sequence>
     <Sequence from={at('086')} durationInFrames={len('086') + 9} name="жазылу"><CallOut text="ЖАЗЫЛ" sub="қоңырауды бас" bell dur={len('086') + 9} /></Sequence>
-    <Sequence from={at('003', 0.3)} durationInFrames={len('003', 0.3) + 6} name="маусым"><Badge dur={len('003', 0.3) + 6} /></Sequence>
   </>
 );
