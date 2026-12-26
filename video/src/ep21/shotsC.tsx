@@ -33,19 +33,19 @@ export const shotsC: ShotDef[] = [
   // 054 жау келе жатқан дала; Жомарт атта, артында жүз жігіт — айналып түсіру
   {s: '054', r: () => { const k = kk(); const c = cam(k, {ang: [-30, 25], dist: [1200, 1000], h: 220, cz: 200}); return <><Sc id="s54" t="day" mount="blue" g="dry" c={c} objs={[...steppe(81, 'dry'), ...ravine(),
     R3d(Zhomart36, 0, 0, 100, 'stand', {coat: '#221A16', tack: {blanket: '#2A5A8A'}}, {emo: 'determined', A: {sh: [[0, 40], [20, 150]], el: 20, hand: 'point'}}, 1, 'zh'),
-    ...army3({X: -300, Z: 900, rows: 6, cols: 8, dx: 380, dz: 300, hd: 100, gait: 0, f: 0, seed: 41, flagEvery: 12}),
+    ...army3({X: -300, Z: 2300, rows: 6, cols: 12, dx: 380, dz: 300, hd: 100, gait: 0, f: 0, seed: 41, flagEvery: 12}), ...[[-500, 500, 3], [400, 700, 5], [-900, 900, 1]].map(([x, z, i]) => R3d(Warrior as any, x, z, 100, 'stand', {coat: ['#7A4A2A', '#E4E0D8', '#A0522D'][i % 3], dapple: i === 5}, {i, emo: 'determined'} as any, 0.9, 'w54' + i)),
     Any3d(0, 9000, (p) => <Dust20 x={p.x} y={p.y} w={1800} k={1.4} />)]} /><NameTag name="ЖОМАРТ" role="36 жаста, жүзбасы" at={8} /></>; } },
   // E13 Жомарт: «Һа-а-ай!» — төменнен, ат шаба жөнеледі
   {s: 'E13', r: () => { const k = kk(); const c = cam(k, {ang: [-20, -5], dist: [800, 1000], h: 160, cx: F() * 18, cz: 100}); return <Sc id="e13" t="day" mount="blue" g="dry" c={c} objs={[...steppe(83, 'dry'),
     R3d(Zhomart36, F() * 18, 100, 90, 'gallop', {coat: '#221A16', dust: true, tack: {blanket: '#2A5A8A'}}, {emo: 'rage', A: {sh: 160, el: 10, hand: 'grip'}}, 1, 'zh2'),
-    ...army3({X: -400 + F() * 18, Z: 700, rows: 3, cols: 4, dx: 320, dz: 400, hd: 90, gait: 2, f: 0, seed: 43})]} />; } },
+    ...army3({X: -400 + F() * 18, Z: 2200, rows: 3, cols: 8, dx: 320, dz: 400, hd: 90, gait: 2, f: 0, seed: 43}), R3d(Warrior as any, -500 + F() * 18, 600, 90, 'gallop', {coat: '#E4E0D8', dapple: true, dust: true}, {i: 2, emo: 'rage'} as any, 0.9, 'w13a'), R3d(Warrior as any, -900 + F() * 18, 900, 90, 'gallop', {coat: '#A0522D', points: 'self', dust: true}, {i: 5, emo: 'determined'} as any, 0.9, 'w13b')]} />; } },
   // 055 Хақназар төбе басында — камера көтеріліп айналады
   {s: '055', r: () => { const k = kk(); const c = cam(k, {ang: [20, -25], dist: [1400, 1100], h: [100, 500], cz: 200}); return <Sc id="s55" t="day" mount="blue" g="dry" c={c} objs={[...steppe(85, 'dry'), Kurgan3d(0, 300, 900, 260, '#A8986A'),
     {X: 0, Z: 300, Y: 270, hd: 200, r: (p) => <Haq30 x={p.x} y={p.y} s={p.k} yaw={p.yaw} emo="stern" A={{sh: [[0, 20], [20, 100]], el: 10, hand: 'open'}} />}, {X: 300, Z: 330, Y: 250, r: (p) => <Tu20 x={p.x} y={p.y} s={p.k * 1.2} />}]} />; } },
   // 056 шайқас: төбеден — екі әскер, шаң, жау шегінеді
   {s: '056', r: () => { const k = kk(); return <><Air k={k} x={[300, 900]} y={[-60, 0]} rot={[-8, 4]} z={[1.1, 0.95]}><AerialField id="a56" g="dry" />
     <TopArmy x={-150} y={-150} rows={14} cols={8} dx={46} dy={110} v={4} seed={51} flagEvery={25} />
-    <g transform={`translate(${1150 + 3 * F()},40) scale(-1,1)`}><TopArmy x={0} y={0} rows={10} cols={7} dx={46} dy={110} v={-2 + 5 * sm(k * 2)} team="sib" seed={53} flagEvery={25} flag="#3A3A2A" /></g></Air>
+    <g transform={`translate(${780 + 3 * F()},40) scale(-1,1)`}><TopArmy x={0} y={0} rows={10} cols={7} dx={46} dy={110} v={-2 + 5 * sm(k * 2)} team="sib" seed={53} flagEvery={25} flag="#3A3A2A" /></g></Air>
     <Light20 id="l56" t="day" sun={[1600, 200]} haze={0.3} vig={0.5} /><KeyWord text="ҚАЙТА ЖАҢҒЫРТУ" at={10} size={44} y={1010} accent="#E8A13A" /></>; } },
   // 057 Жомарт ентігін басып (шаң, аттың үстінде)
   {s: '057', r: () => { const k = kk(); const c = cam(k, {ang: [-20, -5], dist: [760, 680], h: 300, cx: 0, cz: 0}); return <Sc id="s57" t="day" mount="blue" g="dry" haze={0.5} c={c} objs={[...steppe(87, 'dry'),

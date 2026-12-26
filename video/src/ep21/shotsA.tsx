@@ -35,7 +35,7 @@ export const shotsA: ShotDef[] = [
   // 003 Хақназар хан атта, таң; камера төменнен айналады; артында әскер
   {s: '003', r: () => { const k = kk(); const c = cam(k, {ang: [-38, 22], dist: [1300, 1100], h: [120, 160], cz: 0}); return <Sc id="s3" t="dawn" mount="snow" sun={[420, 420]} rays={0.7} c={c} objs={[...scatter(220, 2600, 3),
     R3d(Haq30, 0, 0, 150, 'stand', {coat: '#E4E0D8', dapple: true, blaze: 'blaze', tack: {blanket: '#1E4A6A', orn: '#E2B84A'}}, {emo: 'determined', A: {sh: 46, el: 62, hand: 'grip'}}, 1, 'haq'),
-    T3d(-420, 300, 1.4, '#2A7AB8', 700), ...kzArmy(F(), 2200, 4, 12, 2), ...kzArmy(F(), 3600, 4, 16, 3)]} />; } },
+    T3d(-420, 300, 1.4, '#2A7AB8', 700), ...kzArmy(F(), 3000, 4, 12, 2), ...kzArmy(F(), 4400, 4, 16, 3)]} />; } },
   // 004 бос жұрт; Есен жүгіріп келеді; камера төмендей айналады
   {s: '004', r: () => { const k = kk(); const c = cam(k, {ang: [25, -10], dist: [1700, 1300], h: [700, 300], cz: 700}); const z = 100 + 1400 * (1 - k);
     return <><Sc id="s4" t="dawn" mount="blue" sun={[420, 440]} c={c} objs={[...emptyCamp(), P3d(Esen21, -100, z, 180, {pose: k < 0.85 ? 'run' : 'stand', emo: 'worried', A: k > 0.85 ? {sh: 60, el: 20, hand: 'point'} : undefined}), P3d(Syrym49, 350, 150, 200, {emo: 'stern'})]} />

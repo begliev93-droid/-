@@ -19,7 +19,7 @@ const Room: React.FC<{k: number; id: string; children: React.ReactNode; z?: [num
 
 export const shotsD: ShotDef[] = [
   // 076 1580 күз: киіз үй, шырақ; Есен сандықтан ескі қанжарды алады
-  {s: '076', r: () => { const k = kk(); return <Room k={k} id="i76"><Esen79 x={1450} y={1000} s={1.1} yaw={-40} hinge={30 * (1 - sm(k * 2 - 0.6))} emo="moved" A={{sh: [[0, 60], [D() * 0.6, 40]], el: 60, hand: 'hold'}} item={k > 0.45 ? DG(-80) : undefined} /><Zhomart56h x={560} y={1010} s={1.1} pose="sitX" yaw={40} emo="calm" /></Room>; } },
+  {s: '076', r: () => { const k = kk(); return <Room k={k} id="i76"><Esen79 x={1220} y={1000} s={1.1} yaw={-40} hinge={30 * (1 - sm(k * 2 - 0.6))} emo="moved" A={{sh: [[0, 60], [D() * 0.6, 40]], el: 60, hand: 'hold'}} item={k > 0.45 ? DG(-80) : undefined} /><Zhomart56h x={720} y={1010} s={1.1} pose="sitX" yaw={40} emo="calm" /></Room>; } },
   // 077 Есен қанжарды екі қолымен ұсынады
   {s: '077', r: () => { const k = kk(); return <Room k={k} id="i77" z={[1.25, 1.35]} dx={-120}><Esen79 x={1180} y={1010} s={1.12} pose="sitX" yaw={-45} emo="moved" A={{sh: 70, el: 30, hand: 'palmUp'}} B={{sh: 66, el: 34, hand: 'palmUp'}} item={DG(-90)} /><Zhomart56h x={720} y={1010} s={1.12} pose="sitX" yaw={45} emo="moved" /></Room>; } },
   // 078 Жомарт қол созуға бата алмайды
