@@ -51,6 +51,8 @@ import {Lab18} from './ep18/Lab18';
 import {Lab19} from './ep19/Lab19';
 import {Lab20} from './ep20/Lab20';
 import {Lab21} from './ep21/Lab21';
+import {Lab22B} from './lab22/Lab22B';
+import {Lab22A} from './lab22/Lab22A';
 import {Ep19} from './ep19/Ep19';
 import {Ep20} from './ep20/Ep20';
 import {Ep21} from './ep21/Ep21';
@@ -106,6 +108,8 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Lab17" component={Lab17} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab18" component={Lab18} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab21" component={Lab21} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
+  <Composition id="Lab22B" component={Lab22B} durationInFrames={150} fps={30} width={1920} height={1080} />
+  <Composition id="Lab22A" component={Lab22A} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{mode: 0}} />
   <Composition id="Lab20" component={Lab20} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Lab19" component={Lab19} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{v: 1}} />
   <Composition id="Ep17" component={Ep17} durationInFrames={T17} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
