@@ -1,0 +1,13 @@
+# 06_shigai: 12 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+011	   0.00–   9.30	 9.30 с	[firm, authoritative, fair and composed] Мен қартпын, мұны ж
+E02	   9.30–  10.35	 1.05 с	[tired old sigh] Ух...	кесу 9.30: -71 дБ
+018	  10.35–  19.77	 9.42 с	[firm, authoritative, fair and composed] Тоқта, ұлым. Ашумен	кесу 10.35: -57 дБ
+020	  19.77–  27.21	 7.44 с	[wise, calm, measured elder voice] Жоқ. Кекті ұмытпаймыз, бі	кесу 19.77: -73 дБ
+E04	  27.21–  28.38	 1.17 с	[thoughtful hum] Һм...	кесу 27.21: -68 дБ
+024	  28.38–  35.32	 6.94 с	[respectful, polite, diplomatic warmth] Абдолла хан, біз көм	кесу 28.38: -71 дБ
+026	  35.32–  40.60	 5.28 с	[wise, calm, measured elder voice] Әзірге қонақпыз, ұлым. Од	кесу 35.32: -73 дБ
+034	  40.60–  49.22	 8.62 с	[sacred, deeply moved, solemn whisper-weight] Тәуекел, менде	кесу 40.60: -68 дБ
+037	  49.22–  53.84	 4.62 с	[gentle, tender, affectionate] Сенің кезегің әлі келеді, Есі	кесу 49.22: -163 дБ
+055	  53.84–  60.79	 6.95 с	[firm, authoritative, fair and composed] Мен де әскермен бір	кесу 53.84: -70 дБ
+065	  60.79–  69.10	 8.31 с	[sacred, deeply moved, solemn whisper-weight] Тәуекел, мен с	кесу 60.79: -69 дБ
+E15	  69.10–  70.27	 1.17 с	[weak sigh] Аһ...	кесу 69.10: -68 дБ
