@@ -1,0 +1,33 @@
+[concerned, slightly tense, uneasy] Әке, Тәуекел хан Бұхарадан ашулы оралыпты дейді! Абдолла хан уәдесінде тұрмапты!
+
+[alarmed gasp] Апырай!
+
+[concerned, slightly tense, uneasy] Әке, ол жеңістің сыйын тастап кетті ме? Бұхарамен соғыс ауыр болады ғой.
+
+[gentle, tender, affectionate] Ораламын, Сәуле. Дәулет әкесін танып өсуі керек.
+
+[pouty, hurt, childish complaint] Әке, біз жеңілдік. Хан да түнеріп отыр. Бәрі бекер болды ма?
+
+[tired exhale] Уф...
+
+[cheerful, bright, smiling energy] Әке, бір наубайшы маған ыстық нан берді. «Сендер бізді тонамадыңдар», — дейді.
+
+[joyful laugh] Ха-ха!
+
+[amazed, breathless wonder, inspired] Әке, орыс күзетшілерінің мылтығын көрдім! От шашып, түтін шығарады! Садақтан да мықты ма?
+
+[amazed gasp] Апырай-ай!
+
+[gentle, tender, affectionate] Сен ауылда қаласың, Дәулет. Атаң мен анаңа енді сен тірексің. Бұл да батырлық.
+
+[amazed, breathless wonder, inspired] Самарқанның күмбездері аспанмен таласады! Әкем көрсе ғой!
+
+[amazed gasp] Апырай!
+
+[concerned, slightly tense, uneasy] Хан ием, жігіттер шаршады, аттар арыды. Қабырға биік, қорғаушылар берілмей тұр!
+
+[grief sob] Ох...
+
+[somber, quiet grief, slow pace] Әке, хан дүние салды. Бірақ ол он алты жыл ішінде Сырдария бойындағы қалаларды елге қайтарды.
+
+[sacred, deeply moved, solemn whisper-weight] Әке, «жақ емес, жол таңда» деген сөзді Дәулетке де жеткіземін.

@@ -1,0 +1,12 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **erbol** — Ербол, 27 → 42: Same voice as ep22: eager young man maturing into a 42-year-old father and warrior.
+- **zhomart** — Жомарт, 59 → 74: Same voice as ep21–22: calm wise father, old (74) and deeply moved at the end.
+- **abdolla** — Абдолла хан: Same voice as ep22: majestic, shrewd, slightly mocking khan of Bukhara.
+- **tauekel** — Тәуекел хан: Same voice as ep22, now khan: firm, proud, composed; wounded and weak in 065–067.
+- **saule** — Сәуле: New: Erbol's wife, young mother — soft, warm, caring.
+- **bakai** — Бақай, қарт кәрізші: Same voice as ep21–22, older: cheerful joker.
+- **qulmukhammed** — Құлмұхаммед, елші: New: Kazakh envoy — polite, composed, intelligent.
+- **stepanov** — Вельямин Степанов: New: Moscow envoy — formal, coolly polite (speaks Kazakh, via interpreter in the story).
+- **esim** — Есім сұлтан, 21 → 33: Same voice as ep22 but more mature (21 → 33): bold, cheerful, loyal to his brother.
+- **daulet** — Дәулет, 14: New: Erbol's son, 14 — eager, curious teenager.

@@ -1,22 +1,22 @@
-# ep22 озвучка пакеті — ӘР ДАУЫСҚА БІР ФАЙЛ; әр реплика басында иесінің тон тегі (audio/tones.json):
+# ep23 озвучка пакеті — ӘР ДАУЫСҚА БІР ФАЙЛ; әр реплика басында иесінің тон тегі (audio/tones.json):
 # voice/by_voice/NN_<voice>.txt — тек сөздер, реплика арасы бос жол; эмоциялар өз орнында (тегімен).
 # voice/order.tsv — менің бөлуіме арналған тізім; README.md; audio/emo.json; zip.
 import os, json, zipfile, shutil
 from lines import L
-K = {'НАРРАТОР':'narrator','ЕРБОЛ':'erbol','ЖОМАРТ':'zhomart','ҰЛЖАН':'ulzhan','БИ':'bi','ШЫҒАЙ ХАН':'shigai','ТӘУЕКЕЛ':'tauekel',
-     'АБДОЛЛА ХАН':'abdolla','ЕСІМ':'esim','ЕСЕН':'esen','БАҚАЙ':'bakai'}
+K = {'НАРРАТОР':'narrator','ЕРБОЛ':'erbol','ЖОМАРТ':'zhomart','АБДОЛЛА ХАН':'abdolla','ТӘУЕКЕЛ':'tauekel','СӘУЛЕ':'saule',
+     'БАҚАЙ':'bakai','ҚҰЛМҰХАММЕД':'qulmukhammed','СТЕПАНОВ':'stepanov','ЕСІМ':'esim','ДӘУЛЕТ':'daulet'}
 VD = {
- 'narrator':('Нарратор','ep12–21-дегімен БІРДЕЙ (арнаның дауысы)','Calm, warm, dramatic male storyteller, deep baritone, measured pace.'),
- 'erbol':('Ербол, 24','ЖАҢА: Жомарттың ұлы — жалынды, сұрақшыл жас жігіт; шайқаста ентігеді, кейін есейеді','New: Zhomart\'s son, 24 — eager, curious young man; breathless in battle, maturing by the end.'),
- 'zhomart':('Жомарт, 56 → 58','ep21-дегі ДАУЫС: ересек батыр, әке; сабырлы, нық, кейде тебіренеді','Same voice as ep21: mature warrior and father, calm and firm, sometimes deeply moved.'),
- 'ulzhan':('Ұлжан, 70-тен асқан','ep21-дегі ДАУЫС: мейірімді әже; 044-те қайғырады','Same voice as ep21: gentle grandmother over 70; grieving in one scene.'),
- 'bi':('Би','ЖАҢА: қарт би, құрметпен, салтанатты','New: old judge-elder, respectful and solemn.'),
- 'shigai':('Шығай хан, ≈80','ЖАҢА: өте қарт хан — баяу, салмақты, ақылды, мейірімді; соңында әлсіз','New: very old khan (~80) — slow, weighty, wise and kind; frail near the end.'),
- 'tauekel':('Тәуекел сұлтан → хан','ЖАҢА: жас батыр — басында қызба, кекке асыққан; кейін ұстамды қолбасшы, әкесінің қазасында тебіренеді','New: young warrior prince — hot-headed at first, later a composed commander; moved at his father\'s death.'),
- 'abdolla':('Абдолла хан','ЖАҢА: Бұхара ханы — маңғаз, айлалы, сыпайы','New: khan of Bukhara — majestic, shrewd, polite.'),
- 'esim':('Есім сұлтан, жасөспірім','ЖАҢА: 15–17 жасар жасөспірім, ағасына еліктейді','New: a teenage prince (15–17) who looks up to his brother.'),
- 'esen':('Есен, 80','ep21-дегі ДАУЫС, ӨТЕ ҚАРТ, ӘЛСІЗ: соңғы өсиетін айтады','Same voice as ep21, now 80 and frail: his last advice.'),
- 'bakai':('Бақай, егде кәрізші','ep21-дегі ДАУЫС, сәл қартайған: әзілқой, көңілді','Same voice as ep21, a bit older: cheerful joker.'),
+ 'narrator':('Нарратор','ep12–22-дегімен БІРДЕЙ (арнаның дауысы)','Calm, warm, dramatic male storyteller, deep baritone, measured pace.'),
+ 'erbol':('Ербол, 27 → 42','ep22-дегі ДАУЫС: жалынды, сұрақшыл; бірте-бірте есейеді, 1598-де қырықтан асқан әке','Same voice as ep22: eager young man maturing into a 42-year-old father and warrior.'),
+ 'zhomart':('Жомарт, 59 → 74','ep21–22 ДАУЫСЫ: сабырлы, дана әке; соңында қарт (072 тебіреніс)','Same voice as ep21–22: calm wise father, old (74) and deeply moved at the end.'),
+ 'abdolla':('Абдолла хан','ep22-дегі ДАУЫС: маңғаз, айлалы, мысқылды','Same voice as ep22: majestic, shrewd, slightly mocking khan of Bukhara.'),
+ 'tauekel':('Тәуекел хан','ep22-дегі ДАУЫС, енді хан: нық, намысшыл, салмақты; 065–067 жаралы, әлсіз','Same voice as ep22, now khan: firm, proud, composed; wounded and weak in 065–067.'),
+ 'saule':('Сәуле','ЖАҢА: Ерболдың әйелі, жас ана — жұмсақ, мейірімді','New: Erbol\'s wife, young mother — soft, warm, caring.'),
+ 'bakai':('Бақай, қарт кәрізші','ep21–22 ДАУЫСЫ, қартайған: әзілқой, көңілді','Same voice as ep21–22, older: cheerful joker.'),
+ 'qulmukhammed':('Құлмұхаммед, елші','ЖАҢА: қазақ елшісі — сыпайы, байсалды, ақылды','New: Kazakh envoy — polite, composed, intelligent.'),
+ 'stepanov':('Вельямин Степанов','ЖАҢА: Мәскеу елшісі — ресми, салқын сыпайы (қазақша сөйлейді)','New: Moscow envoy — formal, coolly polite (speaks Kazakh, via interpreter in the story).'),
+ 'esim':('Есім сұлтан, 21 → 33','ep22-дегі ДАУЫС, бірақ ЕРЕСЕКТЕУ: батыл, көңілді, ағасына адал','Same voice as ep22 but more mature (21 → 33): bold, cheerful, loyal to his brother.'),
+ 'daulet':('Дәулет, 14','ЖАҢА: Ерболдың ұлы, жасөспірім — жалынды, сұрақшыл','New: Erbol\'s son, 14 — eager, curious teenager.'),
 }
 from lines import T
 TONE=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'audio/tones.json'),encoding='utf-8'))
@@ -43,9 +43,9 @@ for nn,k in enumerate(order,1):
     ne=sum(1 for i,_ in it if i.startswith('E')); c,s,en=VD[k]
     rows.append(f'| `{fn}.txt` → `{fn}.mp3` | {c} | {s} | {len(it)-ne} + {ne} эмоция |')
 open(f'{V}/order.tsv','w',encoding='utf-8').write('\n'.join(tsv)+'\n')
-R=f'''# Озвучка: «Қазақ хандығы. 9-бөлім: Шығай хан» (ep22)
+R=f'''# Озвучка: «Қазақ хандығы. 10-бөлім: Тәуекел хан» (ep23)
 ӘР КЕЙІПКЕРГЕ — БІР файл, БІР mp3 (ep16–20-дағыдай).
-- `by_voice/` ішіндегі әр `.txt` мәтінін генераторға тұтас қой → бір mp3, аты бірдей (`06_shigai.txt` → `06_shigai.mp3`).
+- `by_voice/` ішіндегі әр `.txt` мәтінін генераторға тұтас қой → бір mp3, аты бірдей (`05_tauekel.txt` → `05_tauekel.mp3`).
 - Репликалардың арасы — бос жол (генераторда абзац паузасы болса, 1–1.5 с). Әр сөзді ASR-мен тексеріп, сценарий бойынша өзім бөлемін.
 - Әр репликаның басындағы жақша — СІЗДІҢ тон картаңыз (E01–E18: `[warm, steady storytelling…]` т.б.), оқылмайды.
 - Бөлек жолдағы қысқа дыбыстар (`[warm laugh] Ха-ха-ха!`, `[sad sigh] Аһ...`) — эмоция дыбыстары (audio/emo.json), әрқайсысына өз кадры бар.
@@ -57,16 +57,16 @@ R=f'''# Озвучка: «Қазақ хандығы. 9-бөлім: Шығай х
 ''' + '\n'.join(rows) + '''
 
 Ескерту:
-- Уақыт 1580 → 1582: Жомарт 56 → 58 (әке, батыр); Есен 80 (тек 039, әлсіз); Шығай хан ≈80 (065-те өте әлсіз); Тәуекел басында қызба (017–019), кейін ұстамды; Ұлжан 70+.
-- ЖАҢА дауыстар: Ербол, Шығай хан, Тәуекел, Есім, Абдолла хан, Би. Сипаттамасы — `dauys_sipattama.md`.
-- Сандар сөзбен: «бір мың бес жүз сексенінші», «сексен бірінші — сексен екінші жылдары» — солай оқылсын.
-- Екпінді тексер: «Шығай», «Жәдік», «Жәнібек», «Тәуекел», «Есім», «Абдолла хан», «Баба сұлтан», «Бұхара», «Ходжент», «Мәуереннахр», «Самарқан», «Ташкент», «Түркістан», «Сауран», «Сырдария», «Ұлытау», «Хафиз Таныш», «Хақназар», «кәріз».
+- Уақыт 1582 → 1598: Жомарт 59 → 74 (072-де қарт, тебіренеді); Ербол 27 → 42; Есім 21 → 33; Дәулет 14 (054, 073); Тәуекел 065–067 жаралы, әлсіз.
+- ЖАҢА дауыстар: Сәуле, Дәулет, Құлмұхаммед, Степанов. Сипаттамасы — `dauys_sipattama.md`.
+- Сандар сөзбен: «бір мың бес жүз сексен үшінші», «тоқсан сегізінші» — солай оқылсын.
+- Екпінді тексер: «Тәуекел», «Абдолла», «Африкент», «уәлаят», «Ташкент», «Түркістан», «Түмен», «Тобыл», «Ораз-Мұхаммед», «Ондан», «Құлмұхаммед», «Вельямин Степанов», «Ақсы», «Әндіжан», «Ферғана», «Самарқан», «Бұхара», «Пірмұхаммед», «Абд әл-Мүмин», «Сырдария», «кәріз».
 - ❌ Жұрттың шуы, топтың айғайы жоқ — тек жеке дауыстар.
 '''
 open(f'{V}/README.md','w',encoding='utf-8').write(R)
 D=['# Дауыс сипаттамасы (EN — генераторға)']+[f'- **{k}** — {VD[k][0]}: {VD[k][2]}' for k in order]
 open(f'{V}/dauys_sipattama.md','w',encoding='utf-8').write('\n'.join(D)+'\n')
-with zipfile.ZipFile(f'{V}/ep22_ozvuchka.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for f in sorted(os.listdir(f'{V}/by_voice')): z.write(f'{V}/by_voice/{f}',f'ep22_ozvuchka/{f}')
-    z.write(f'{V}/README.md','ep22_ozvuchka/README.md'); z.write(f'{V}/dauys_sipattama.md','ep22_ozvuchka/dauys_sipattama.md')
+with zipfile.ZipFile(f'{V}/ep23_ozvuchka.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(os.listdir(f'{V}/by_voice')): z.write(f'{V}/by_voice/{f}',f'ep23_ozvuchka/{f}')
+    z.write(f'{V}/README.md','ep23_ozvuchka/README.md'); z.write(f'{V}/dauys_sipattama.md','ep23_ozvuchka/dauys_sipattama.md')
 print('ok', len(order), 'файл,', len(L), 'реплика +', len(emo), 'эмоция')
