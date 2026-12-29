@@ -1,4 +1,5 @@
 // ep21 сахналары: 3D сахна көмекшілері (адам, ат, салт атты, киіз үй, ошақ, оба), төбеден түсірілім, сепия, көлеңке
+import {HorseEnd, RideEnd} from '../lib/s2/horseEnd';
 import React from 'react';
 import {Besik, Swaddle} from '../ep18/sets18';
 import {useCurrentFrame} from 'remotion';
@@ -20,8 +21,9 @@ export const cam = (k: number, o: {ang: [number, number] | number; dist?: [numbe
 // адам (s=1 ≈ 440 бірлік)
 export const P3d = (C: React.FC<CP>, X: number, Z: number, hd: number, props: Partial<CP> = {}, sc = 1, dyaw = 0): O3 => ({X, Z, hd, r: (p) => <C x={p.x} y={p.y} s={p.k * sc} {...props} yaw={((p.yaw + dyaw + 540) % 360) - 180} />});
 const SQ = (p: P3, el: React.ReactNode) => <g transform={`translate(${p.x},0) scale(${p.sq},1) translate(${-p.x},0)`}>{el}</g>;
-export const H3d = (X: number, Z: number, hd: number, hp: Partial<Horse20P> = {}, sc = 0.9): O3 => ({X, Z, hd, r: (p) => SQ(p, <Horse20 x={p.x} y={p.y} s={p.k * sc} facing={p.fc} {...hp} />)});
-export const R3d = (C: React.FC<CP>, X: number, Z: number, hd: number, gait: Gait = 'stand', horse: Partial<Horse20P> = {}, pp: Partial<CP> = {}, sc = 0.9, name = 'r3'): O3 => ({X, Z, hd, r: (p) => SQ(p, <Ride20 who={C} x={p.x} y={p.y} s={p.k * sc} facing={p.fc} gait={gait} horse={horse} p={pp} name={name} />)});
+export const END_SQ = 0.55; // камера атқа тура қараса — алдыңғы/артқы нағыз көрініс (бүйір суретті қыспаймыз)
+export const H3d = (X: number, Z: number, hd: number, hp: Partial<Horse20P> = {}, sc = 0.9): O3 => ({X, Z, hd, r: (p) => p.sq < END_SQ ? <HorseEnd x={p.x} y={p.y} s={p.k * sc} view={p.away ? 'back' : 'front'} {...hp} /> : SQ(p, <Horse20 x={p.x} y={p.y} s={p.k * sc} facing={p.fc} {...hp} />)});
+export const R3d = (C: React.FC<CP>, X: number, Z: number, hd: number, gait: Gait = 'stand', horse: Partial<Horse20P> = {}, pp: Partial<CP> = {}, sc = 0.9, name = 'r3'): O3 => ({X, Z, hd, r: (p) => p.sq < END_SQ ? <RideEnd who={C} x={p.x} y={p.y} s={p.k * sc} view={p.away ? 'back' : 'front'} gait={gait} horse={horse} p={pp} name={name} /> : SQ(p, <Ride20 who={C} x={p.x} y={p.y} s={p.k * sc} facing={p.fc} gait={gait} horse={horse} p={pp} name={name} />)});
 export const Y3d = (X: number, Z: number, s: number, yp: Partial<React.ComponentProps<typeof Yurt20>> = {}): O3 => ({X, Z, r: (p) => <Yurt20 x={p.x} y={p.y} s={p.k * s} {...yp} />});
 export const T3d = (X: number, Z: number, s = 1, c = '#2A7AB8', h = 520): O3 => ({X, Z, r: (p) => <Tu20 x={p.x} y={p.y} s={p.k * s} c={c} h={h} />});
 export const Any3d = (X: number, Z: number, el: (p: P3) => React.ReactNode, hd = 180): O3 => ({X, Z, hd, r: el});

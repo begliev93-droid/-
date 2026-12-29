@@ -1,9 +1,10 @@
 // 3-маусым: көп әскер. SilRider — алыстағы салт атты (жеңіл, шабыс аяғы бар), TopRider — төбеден көрініс, AerialField — даланың үстінен түсірілім.
+import {SilEnd} from '../s2/horseEnd';
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {rnd} from '../util';
 import {darken, lighten} from '../p2/face';
-import {O3} from './orbit';
+import {O3, P3} from './orbit';
 
 // шынайы ат түстері: торы, қара, боз, көк, жирен, құла, сары, ала
 export const COATS3 = [
@@ -50,12 +51,12 @@ export const SilRider: React.FC<{x: number; y: number; s: number; fc?: 1 | -1; s
     {gait === 2 && [0, 1, 2].map((i) => { const k = (f * 0.05 + i / 3 + ph) % 1; return <ellipse key={i} cx={-260 - k * 260} cy={-20 - k * 60} rx={60 + k * 120} ry={26 + k * 50} fill="#C8B490" opacity={(1 - k) * 0.3} />; })}
   </g>; };
 // 3D сахнаға әскер қатары: n×m, бағыт hd, аралық dx/dz; жақын бірнешеуін үлкен Ride20-мен ауыстыруға болады (skip)
-export const army3 = (o: {X: number; Z: number; rows: number; cols: number; dx?: number; dz?: number; hd?: number; vx?: number; vz?: number; team?: 'kz' | 'nogai' | 'sib' | 'mog'; gait?: 0 | 1 | 2; flagEvery?: number; flag?: string; seed?: number; f: number; skip?: (i: number, j: number) => boolean}): O3[] => {
+export const army3 = (o: {near?: (p: P3, sd: Side, n: number, gait: 0 | 1 | 2, flag?: string) => React.ReactNode; nearK?: number; X: number; Z: number; rows: number; cols: number; dx?: number; dz?: number; hd?: number; vx?: number; vz?: number; team?: 'kz' | 'nogai' | 'sib' | 'mog'; gait?: 0 | 1 | 2; flagEvery?: number; flag?: string; seed?: number; f: number; skip?: (i: number, j: number) => boolean}): O3[] => {
   const out: O3[] = []; const dx = o.dx ?? 260, dz = o.dz ?? 380; const hdr = ((o.hd ?? 90) * Math.PI) / 180; const fx = Math.sin(hdr), fz = Math.cos(hdr); const sxv = Math.cos(hdr), szv = -Math.sin(hdr);
   for (let i = 0; i < o.rows; i++) for (let j = 0; j < o.cols; j++) { if (o.skip?.(i, j)) continue; const n = (o.seed ?? 1) * 1000 + i * 97 + j; const jx = (rnd(n) - 0.5) * dx * 0.5, jz = (rnd(n + 5) - 0.5) * dz * 0.4;
     const a = (j - o.cols / 2) * dx + jx, b = -(i) * dz + jz; const X = o.X + a * sxv + b * fx + (o.vx ?? 0) * o.f, Z = o.Z + a * szv + b * fz + (o.vz ?? 0) * o.f;
     const sd = side3(n, o.team); const flag = o.flagEvery && (i * o.cols + j) % o.flagEvery === 3 ? o.flag ?? '#2A7AB8' : undefined;
-    out.push({X, Z, hd: o.hd ?? 90, r: (p) => p.k < 0.012 ? null : <SilRider x={p.x} y={p.y} s={p.k * 0.95} fc={p.fc} sq={p.sq} sd={sd} ph={rnd(n + 9)} gait={o.gait ?? 2} flag={flag} />}); }
+    out.push({X, Z, hd: o.hd ?? 90, r: (p) => p.k < 0.012 ? null : o.near && p.k > (o.nearK ?? 0.22) ? o.near(p, sd, n, o.gait ?? 2, flag) : p.sq < 0.55 ? <SilEnd x={p.x} y={p.y} s={p.k * 0.95} view={p.away ? 'back' : 'front'} coat={sd.coat} mane={sd.mane} cloth={sd.cloth} hat={sd.hat} dulga={sd.hatK === 'dulga'} spear={sd.spear} pinto={sd.pinto} ph={rnd(n + 9)} gait={o.gait ?? 2} flag={flag} /> : <SilRider x={p.x} y={p.y} s={p.k * 0.95} fc={p.fc} sq={p.sq} sd={sd} ph={rnd(n + 9)} gait={o.gait ?? 2} flag={flag} />}); }
   return out; };
 // ── төбеден: салт атты (ұзындығы ≈ 64 бірлік), бағыт a (°, 0 — оңға)
 export const TopRider: React.FC<{x: number; y: number; a: number; sd: Side; ph?: number; gait?: 0 | 1 | 2; s?: number; flag?: string; sun?: [number, number]}> = ({x, y, a, sd, ph = 0, gait = 2, s = 1, flag, sun = [16, 11]}) => {

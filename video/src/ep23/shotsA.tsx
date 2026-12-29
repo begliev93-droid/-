@@ -118,10 +118,10 @@ export const shotsA: ShotDef[] = [
     <TopCity x={420} y={-60} s={0.8} /><TopArmy x={-900 + F() * 2.4} y={-100} a={-4} rows={12} cols={6} v={2.4} gait={2} flagEvery={20} seed={19} /><TopArmy x={-1200 + F() * 2.4} y={160} a={-6} rows={10} cols={5} v={2.4} gait={2} flagEvery={20} seed={20} /></g>
     <Light20 id="l19" t="gold" sun={[1600, 200]} haze={0.2} /></>; } },
   // 020 3D: Тәуекел әскер алдында, жігіттерге бұрылып қылышын көтереді; камера сарбаздардың арқасынан → алыста Ташкент қабырғасы
-  {s: '020', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [-28, 12], dist: [1250, 1050], h: [280, 240], cz: 500});
+  {s: '020', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [-78, -58], dist: [1500, 1300], h: [280, 240], cz: 700});
     return <><Sc id="s20" t="gold" mount="none" c={c} objs={[...scatter(220, 3000, 20), Wall3d(0, -2600, 1.8, {city: 'tashkent', gate: 1, defenders: 0.8}), Wall3d(-2500, -2700, 1.8, {city: 'tashkent', defenders: 0.6, seed: 4}),
       R3d(Tauekel, 0, 300, 0, 'stand', TH, {emo: 'determined', voice: 'ТӘУЕКЕЛ', A: {sh: [[0, 20], [40, 150], [D(), 160]], el: 10, hand: 'grip'}, item: <g transform="rotate(180) translate(0,-20)"><Dagger s={2.2} /></g>}, 1, 'tau20'),
-      ...army3({X: 0, Z: 1300, rows: 3, cols: 9, dx: 300, dz: 400, hd: 180, gait: 0, f, flagEvery: 9, seed: 21})]} /></>; } },
+      ...army3({X: 300, Z: 2300, rows: 3, cols: 9, dx: 300, dz: 400, hd: 180, gait: 0, f, flagEvery: 9, seed: 21})]} /></>; } },
   // E05 3D жақын: «Һа-а-ай!» — Тәуекел шаба жөнеледі, жанынан жасақ ағып өтеді
   {s: 'E05', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [80, 60], dist: 900, h: 200, cz: -f * 30}); return <Sc id="e5" t="gold" mount="none" c={c} objs={[...scatter(220, 3000, 22),
     R3d(Tauekel, 0, 300 - f * 36, 180, 'gallop', TH, {emo: 'angry', voice: 'ТӘУЕКЕЛ', A: {sh: 150, el: 10, hand: 'fist'}}, 1, 'tauE5'), ...army3({X: -300, Z: 800, rows: 2, cols: 4, dx: 300, dz: 400, hd: 180, gait: 2, vz: -36, f, flagEvery: 4, seed: 23})]} />; } },

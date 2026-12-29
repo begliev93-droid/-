@@ -74,7 +74,7 @@ export const shotsC: ShotDef[] = [
   // 061 (2D жақын): Есім туды ұстап, басын иеді
   {s: '061', r: () => <><Camera z={[1.55, 1.7]} focus={[960, 560]}><Samarkand id="sm61" near><Esim33 x={960} y={1010} s={1.15} yaw={30} emo="warm" voice="ЕСІМ" pitch={[[0, 0], [20, 0.14], [60, 0.14], [80, 0.02]]} A={{sh: 15, el: 40, hand: 'hold'}} item={Flag} /></Samarkand></Camera></> },
   // 062 САБАҚ 8 (3D жоғарыдан): екі қол екі жаққа бөлінеді — Есім Самарқанда, Тәуекел Бұхараға
-  {s: '062', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [0, 25], dist: [2200, 2600], h: [900, 1200], cz: 400}); return <Sc id="s62" t="gold" mount="none" c={c} objs={[...scatter(260, 4000, 62),
+  {s: '062', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [-8, 14], dist: [2300, 2500], h: [330, 420], cz: 400}); return <Sc id="s62" t="gold" mount="none" c={c} objs={[...scatter(260, 4000, 62),
     ...army3({X: -300 - f * 4, Z: 400, rows: 3, cols: 8, dx: 260, dz: 360, hd: 270, gait: 1, vx: -4, f: 0, flagEvery: 8, seed: 62}), ...army3({X: 300 + f * 4, Z: 400, rows: 3, cols: 8, dx: 260, dz: 360, hd: 90, gait: 1, vx: 4, f: 0, flagEvery: 8, seed: 63})]} />; } },
   // 063 3D (биіктен айналу): Бұхара қоршауы — шатырлар, қабырғадан жебе, қорғаушылар
   {s: '063', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [-25, 20], dist: [2600, 2300], h: [800, 600], cz: 900}); return <><Sc id="s63" t="gold" mount="none" c={c} objs={[...siege(f, 63), ...army3({X: 0, Z: 1500, rows: 3, cols: 12, dx: 280, dz: 360, hd: 0, gait: 0, f, flagEvery: 9, seed: 64}), ...troops3(-600, 400, 8, 500, 63, 0)]} />

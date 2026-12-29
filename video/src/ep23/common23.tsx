@@ -49,3 +49,10 @@ import {Stage3, Cam3} from '../ep21/sets21';
 export const In3: React.FC<{c: Cam3; back: React.ReactNode; objs: O3[]; par?: number; front?: React.ReactNode; zb?: number; a0?: number}> = ({c, back, objs, par = 0.55, front, zb = 1.16, a0 = 0}) => {
   const dx = -(((c.ang - a0 + 540) % 360) - 180) * 19 * par; const z = zb + (1300 - c.dist) / 5000;
   return <><g transform={`translate(${960 + dx},540) scale(${z}) translate(-960,-540)`}>{back}</g><Stage3 cam={c} objs={objs} />{front}</>; };
+
+// жақын тұрған әскер — сурет-силуэт емес, нағыз ат + жауынгер (бүйір / алды / арты)
+import {army3 as army3base} from '../lib/s3/army';
+import {R3d as R3dB} from '../ep21/sets21';
+const GT = ['stand', 'walk', 'gallop'] as const;
+export const army3 = (o: Parameters<typeof army3base>[0]) => army3base({...o, near: (p, sd, n, g) =>
+  R3dB(((pp: any) => <Warrior i={n % 97} {...pp} />) as any, 0, 0, 0, GT[g], {coat: sd.coat, mane: sd.mane, pinto: sd.pinto ? 0.6 : 0, phase: (n % 13) / 13}, {emo: 'determined'}, 0.95, 'an' + n).r(p)});
