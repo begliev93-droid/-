@@ -60,6 +60,8 @@ import {Ep20} from './ep20/Ep20';
 import {Ep21} from './ep21/Ep21';
 import {Ep22} from './ep22/Ep22';
 import {Lab23} from './ep23/Lab23';
+import {Ep23} from './ep23/Ep23';
+import {TOTAL_FRAMES as T23} from './ep23/sentences';
 import {TOTAL_FRAMES as T22} from './ep22/sentences';
 import {TOTAL_FRAMES as T21} from './ep21/sentences';
 import {TOTAL_FRAMES as T20} from './ep20/sentences';
@@ -121,6 +123,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Ep17" component={Ep17} durationInFrames={T17} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep19" component={Ep19} durationInFrames={T19} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep21" component={Ep21} durationInFrames={T21} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
+  <Composition id="Ep23" component={Ep23} durationInFrames={T23} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Lab23" component={Lab23} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{v: 0}} />
   <Composition id="Ep22" component={Ep22} durationInFrames={T22} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
   <Composition id="Ep20" component={Ep20} durationInFrames={T20} fps={30} width={1920} height={1080} defaultProps={{lang: 'kk'}} />
