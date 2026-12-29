@@ -59,9 +59,9 @@ export const spline = (pts: [number, number][], close = false) => { const n = pt
 export const darken = (hex: string, k = 0.45) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; const t = [r, g, b].map((v) => Math.round(v * (1 - k) + 26 * k)); return `rgb(${t[0]},${t[1]},${t[2]})`; };
 export const lighten = (hex: string, k = 0.3) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; const t = [r, g, b].map((v) => Math.round(v + (255 - v) * k)); return `rgb(${t[0]},${t[1]},${t[2]})`; };
 
-export type FaceP = {L: FaceLook; e: Emo; v: Viseme; yaw: number; pitch?: number; blink?: number; hu: number; id: string; hat?: HatL; t?: number; hatOff?: number};
+export type FaceP = {L: FaceLook; e: Emo; v: Viseme; yaw: number; pitch?: number; blink?: number; hu: number; id: string; hat?: HatL; t?: number; hatOff?: number; back?: boolean};
 
-export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, id, hat, t = 0, hatOff = 0}) => {
+export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, id, hat, t = 0, hatOff = 0, back = false}) => {
   const S = baseSlices(L); const long = L.long ?? 1; const th = clamp(yaw, -95, 95); const sT = Math.sin(rad(th)), cT = Math.cos(rad(th));
   const R = (y: number, ang: number) => { const s = lerpSl(S, y); const fr = Math.max(0, Math.cos(rad(ang))); return s[1] * (1 + s[2] * fr * fr); };
   // беттегі нүкте (биіктік y, азимут ang°, шығыңқы prot) → экран px
@@ -248,11 +248,11 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
     const up = hatOff * hu;
     if (k === 'borik') { const fh = 0.28 * hu; const dome = spline([[bl - ex * 0.6, by - fh * 0.7], [bl - ex * 0.2, top - 0.25 * hu * tall], [fx * 0.5, top - 0.52 * hu * tall], [br + ex * 0.2, top - 0.25 * hu * tall], [br + ex * 0.6, by - fh * 0.7]]);
       return {back: null, front: <g transform={`translate(0,${-up})`}><path d={`${dome} Z`} fill={c} {...hst} />
-        {hat.trim && <path d={`M ${fx * 0.5} ${top - 0.5 * hu * tall} Q ${fx * 0.8} ${(top + by) / 2} ${fx} ${by - fh * 0.6}`} stroke={hat.trim} strokeWidth={lw * 1.6} fill="none" />}
+        {!back && hat.trim && <path d={`M ${fx * 0.5} ${top - 0.5 * hu * tall} Q ${fx * 0.8} ${(top + by) / 2} ${fx} ${by - fh * 0.6}`} stroke={hat.trim} strokeWidth={lw * 1.6} fill="none" />}
         <path d={spline([[bl - ex, by + 0.05 * hu], [bl - ex * 1.1, by - fh], [fx, by - fh * 1.25], [br + ex * 1.1, by - fh], [br + ex, by + 0.05 * hu], [fx, by + 0.12 * hu]], true)} fill={fur} {...hst} stroke={darken(fur, 0.6)} />
         {Array.from({length: 9}).map((_, i) => { const x = mix(bl - ex, br + ex, (i + 0.5) / 9); return <path key={i} d={`M ${x} ${by - fh * 0.9} q 2 ${fh * 0.5} -1 ${fh * 0.95}`} stroke={lighten(fur, 0.25)} strokeWidth={lw * 0.8} fill="none" opacity={0.6} />; })}
         {hat.uki && <g transform={`translate(${fx * 0.5},${top - 0.5 * hu * tall})`}>{[-30, -12, 6, 22, 38].map((r, i) => <g key={i} transform={`rotate(${r})`}><path d={`M 0 0 Q ${-0.12 * hu} ${-0.4 * hu} 0 ${-0.75 * hu} Q ${0.12 * hu} ${-0.4 * hu} 0 0 Z`} fill={i % 2 ? '#F2EEE6' : '#DCD4C4'} stroke="#3A3028" strokeWidth={lw * 0.6} /><path d={`M 0 ${-0.75 * hu} l ${-0.05 * hu} ${0.12 * hu} l ${0.1 * hu} 0 Z`} fill="#2A2420" /></g>)}</g>}
-        {hat.jewel && <circle cx={fx} cy={by - fh * 0.55} r={0.07 * hu} fill={hat.jewel} stroke="#E8C860" strokeWidth={lw * 0.8} />}</g>}; }
+        {!back && hat.jewel && <circle cx={fx} cy={by - fh * 0.55} r={0.07 * hu} fill={hat.jewel} stroke="#E8C860" strokeWidth={lw * 0.8} />}</g>}; }
     if (k === 'takiya') { const d = spline([[bl - 2, by + 0.1 * hu], [bl * 0.9, top - 0.05 * hu], [fx * 0.4, top - 0.14 * hu], [br * 0.9, top - 0.05 * hu], [br + 2, by + 0.1 * hu]]);
       return {back: null, front: <g transform={`translate(0,${-up})`}><path d={`${d} Q ${fx} ${by + 0.2 * hu} ${bl - 2} ${by + 0.1 * hu} Z`} fill={c} {...hst} />
         {[0.3, 0.55].map((t, i) => <path key={i} d={`M ${mix(bl, br, 0.08)} ${mix(by, top, t)} Q ${fx} ${mix(by, top, t) - 0.08 * hu} ${mix(bl, br, 0.92)} ${mix(by, top, t)}`} stroke={hat.trim ?? '#E8C860'} strokeWidth={lw * 1.2} fill="none" strokeDasharray={`${lw * 2} ${lw * 1.5}`} />)}</g>}; }
@@ -274,7 +274,7 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
         <clipPath id={ids('sl')}><path d={body} /></clipPath><g clipPath={`url(#${ids('sl')})`}>
           {Array.from({length: rows}).map((_, i) => { const y = mix(by + 0.05 * hu, top - 0.05 * hu, (i + 0.5) / rows); return <path key={i} d={`M ${bl * 1.3} ${y + 0.08 * hu} Q ${fx} ${y - 0.12 * hu + (i % 2) * 0.1 * hu} ${br * 1.3} ${y - 0.02 * hu}`} stroke={c2} strokeWidth={lw * 2.2} fill="none" opacity={0.7} />; })}
           <path d={`M ${bl * 1.3} ${by} L ${br * 1.3} ${by} L ${br * 1.3} ${top - 0.5 * hu} L ${mix(bl, br, 0.62)} ${top - 0.5 * hu} Z`} fill="#000" opacity={0.08} /></g>
-        {hat.jewel && <g transform={`translate(${fx},${by - H * 0.42 * hu * w(0.5)})`}><path d={`M 0 ${-0.35 * hu} Q ${0.1 * hu} ${-0.6 * hu} ${0.02 * hu} ${-0.85 * hu}`} stroke="#F2EEE6" strokeWidth={lw * 2} fill="none" /><circle r={0.1 * hu} fill={hat.jewel} stroke="#E8C860" strokeWidth={lw * 1.4} /><circle r={0.035 * hu} cx={-0.03 * hu} cy={-0.03 * hu} fill="#FFFFFF" opacity={0.7} /></g>}</g>}; }
+        {!back && hat.jewel && <g transform={`translate(${fx},${by - H * 0.42 * hu * w(0.5)})`}><path d={`M 0 ${-0.35 * hu} Q ${0.1 * hu} ${-0.6 * hu} ${0.02 * hu} ${-0.85 * hu}`} stroke="#F2EEE6" strokeWidth={lw * 2} fill="none" /><circle r={0.1 * hu} fill={hat.jewel} stroke="#E8C860" strokeWidth={lw * 1.4} /><circle r={0.035 * hu} cx={-0.03 * hu} cy={-0.03 * hu} fill="#FFFFFF" opacity={0.7} /></g>}</g>}; }
     if (k === 'dulga') { // темір дулыға: сүйір төбе, жез жиек, желкеде шынжыр торы
       const steel = c ?? '#9AA2AC'; const tip = fx * 0.35; const d = spline([[bl - ex * 0.5, by + 0.02 * hu], [bl * 0.95, top - 0.2 * hu * tall], [tip, top - 0.62 * hu * tall], [br * 0.95, top - 0.2 * hu * tall], [br + ex * 0.5, by + 0.02 * hu]]);
       const mail = spline([[bl - ex * 0.6, by], [bl - ex * 0.9, by + 0.75 * hu], [-sT * 0.4 * hu, by + 1.05 * hu], [br + ex * 0.9, by + 0.75 * hu], [br + ex * 0.6, by]], true);
@@ -296,11 +296,23 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
         {[0.2, 0.45, 0.7].map((t, i) => <path key={i} d={`M ${bl} ${mix(by, top, t)} Q ${fx} ${mix(by, top, t) - 0.1 * hu} ${br} ${mix(by, top, t) + 0.04 * hu}`} stroke={darken(c, 0.25)} strokeWidth={lw * 0.8} fill="none" />)}</g>}; }
     if (k === 'kimeshek' || k === 'jaulyq') { const outer = spline([[bl - 0.2 * hu, 0.6 * hu], [bl - 0.25 * hu, by], [bl * 0.8, top - 0.15 * hu], [fx * 0.3, top - 0.25 * hu], [br * 0.8, top - 0.15 * hu], [br + 0.25 * hu, by], [br + 0.2 * hu, 0.6 * hu], [-sT * 0.3 * hu, (k === 'kimeshek' ? 1.9 : 1.5) * hu]], true);
       const faceHole = spline([P(-0.45, -80), P(-0.62, -40), P(-0.66, 0), P(-0.62, 40), P(-0.45, 80), P(0.3, 96), P(0.95, 60), P(1.08, 0), P(0.95, -60), P(0.3, -96)], true);
-      return {back: <path d={outer} fill={c} stroke={darken(c, 0.6)} strokeWidth={lw} />, front: <g><path d={`${outer} ${faceHole}`} fill={c} fillRule="evenodd" stroke={darken(c, 0.6)} strokeWidth={lw} />
+      return {back: <path d={outer} fill={c} stroke={darken(c, 0.6)} strokeWidth={lw} />, front: back ? <path d={outer} fill={c} stroke={darken(c, 0.6)} strokeWidth={lw} /> : <g><path d={`${outer} ${faceHole}`} fill={c} fillRule="evenodd" stroke={darken(c, 0.6)} strokeWidth={lw} />
         {hat.trim && <path d={faceHole} fill="none" stroke={hat.trim} strokeWidth={lw * 2} strokeDasharray={`${lw * 3} ${lw * 1.5}`} />}
         {k === 'kimeshek' && <path d={spline([[bl - 0.28 * hu, by + 0.05 * hu], [bl * 0.85, top - 0.35 * hu], [fx * 0.3, top - 0.45 * hu], [br * 0.85, top - 0.35 * hu], [br + 0.28 * hu, by + 0.05 * hu], [fx, by - 0.2 * hu]], true)} fill={hat.c2 ?? '#F6F2EA'} stroke={darken(c, 0.6)} strokeWidth={lw} />}</g>}; }
     return {back: null, front: null}; })();
 
+  // ── арқадан көрініс (камера кейіпкердің артында): бет белгілері жоқ, желке шашы, сақал шеті
+  const backHair = (() => { if (!back) return null; const bald = hs === 'bald' || hs === 'shaved'; const veil = hat && (hat.kind === 'kimeshek' || hat.kind === 'jaulyq');
+    if (veil) return null; const pts: [number, number][] = []; const yb = 0.02;
+    for (const y of [-1, -0.9, -0.7, -0.45, -0.2, yb]) pts.push([edges(y)[1] * hu + 0.02 * hu, y * long * hu]);
+    const wR = edges(0.3)[1] * hu, wL = edges(0.3)[0] * hu;
+    pts.push([wR * 0.72, 0.3 * long * hu], [(wL + wR) / 2 * 0.3, 0.5 * long * hu], [wL * 0.72, 0.3 * long * hu]);
+    for (const y of [yb, -0.2, -0.45, -0.7, -0.9]) pts.push([edges(y)[0] * hu - 0.02 * hu, y * long * hu]);
+    const d = spline(pts, true); const bd2 = bt === 'long' || bt === 'full';
+    return <g>{bd2 && <path d={spline([[edges(0.6)[0] * hu - 0.06 * hu, 0.6 * long * hu], [0, 1.08 * long * hu], [edges(0.6)[1] * hu + 0.06 * hu, 0.6 * long * hu]], true)} fill={beardC} opacity={0.9} transform={`scale(1.08,1) translate(0,${0.25 * hu})`} />}
+      <path d={spline([[edges(0.35)[0] * hu * 0.6, 0.35 * long * hu], [0, 0.7 * long * hu], [edges(0.35)[1] * hu * 0.6, 0.35 * long * hu]])} stroke={L.shade} strokeWidth={lw * 1.4} fill="none" opacity={0.5} />
+      {!bald && <path d={d} fill={hairC} {...st} strokeWidth={lw * 0.8} />}
+      {!bald && [-0.4, 0, 0.4].map((x, i) => <path key={i} d={`M ${x * hu * 0.7} ${-0.9 * long * hu} Q ${x * hu * 0.9 + 0.05 * hu} ${-0.2 * long * hu} ${x * hu * 0.8} ${0.3 * long * hu}`} stroke={lighten(hairC.startsWith('#') ? hairC : '#333333', 0.18)} strokeWidth={lw} fill="none" opacity={0.45} />)}</g>; })();
   // ── кадр
   const nearEars = [earL, earR].filter((x) => x.front).map((x) => x.el), farEars = [earL, earR].filter((x) => !x.front).map((x) => x.el);
   const swt = e.sweat > 0.1 ? [0, 1, 2].map((i) => { const ph = ((t * 0.6 + i * 23) % 40) / 40; const p = P(-0.55 + i * 0.12 + ph * 0.4, (i - 1) * 40 + 20); return <path key={i} d={`M ${p[0]} ${p[1] - 0.06 * hu} q ${0.05 * hu} ${0.08 * hu} 0 ${0.12 * hu} q ${-0.05 * hu} ${-0.04 * hu} 0 ${-0.12 * hu} Z`} fill="#CFEAF6" stroke="#7AB0C8" strokeWidth={lw * 0.5} opacity={e.sweat * (1 - ph * 0.6)} />; }) : null;
@@ -311,7 +323,7 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
       <radialGradient id={ids('bl')}><stop offset="0" stopColor="#DC4A48" stopOpacity={0.55} /><stop offset="0.45" stopColor="#DC4A48" stopOpacity={0.32} /><stop offset="0.8" stopColor="#DC4A48" stopOpacity={0.08} /><stop offset="1" stopColor="#DC4A48" stopOpacity={0} /></radialGradient>
       <radialGradient id={ids('ir')} cx="0.45" cy="0.4" r="0.6"><stop offset="0" stopColor={lighten(L.iris ?? '#5A3A22', 0.25)} /><stop offset="0.7" stopColor={L.iris ?? '#5A3A22'} /><stop offset="1" stopColor={darken(L.iris ?? '#5A3A22', 0.5)} /></radialGradient>
     </defs>
-    {hairBack}{hatEl.back}{farEars}
+    {hairBack}{hatEl.back}{!back && farEars}
     <path d={sil} fill={`url(#${ids('sk')})`} {...st} strokeWidth={lw * 1.25} />
     <clipPath id={ids('fc')}><path d={sil} /></clipPath>
     <g clipPath={`url(#${ids('fc')})`}>
@@ -333,6 +345,7 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
       {L.doubleChin && <path d={spline([Q(-0.3, 0.95), Q(0, 1.06), Q(0.3, 0.95)])} stroke={L.shade} strokeWidth={lw * 1.2} fill="none" opacity={0.6} />}
       {L.scar && <path d={`M ${P(-0.3, 40)[0]} ${P(-0.3, 40)[1]} l ${0.12 * hu} ${0.35 * hu}`} stroke={darken(L.skin, 0.35)} strokeWidth={lw * 1.4} opacity={0.6} />}
     </g>
+    {back ? <>{backHair}{nearEars}{farEars}</> : <>
     {nape}
     {nearEars}
     {beard}
@@ -343,8 +356,8 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
     {mouth}
     {must}
     {L.mole && (() => { const p = P(0.48, 38); return <circle cx={p[0]} cy={p[1]} r={0.025 * hu} fill={darken(L.skin, 0.55)} />; })()}
-    {hairFront}
+    {hairFront}</>}
     {hatEl.front}
-    {swt}{tears}
+    {!back && swt}{!back && tears}
   </g>;
 };

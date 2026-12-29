@@ -72,7 +72,8 @@ export const Person: React.FC<PersonP> = (p) => {
   else e = emoOf(p.emo ?? 'neutral');
   // жанды микро-қимыл
   const pose = p.pose ?? 'stand'; const hs = Lk.h ?? 1; const S = (p.s ?? 1) * hs; const kid = !!Lk.child;
-  const yawB = clamp(kf(f0, p.yaw, 35), -90, 90); const dir = yawB >= 0 ? 1 : -1; const bA = Math.abs(yawB); const cB = Math.cos(rad(bA)), sB = Math.sin(rad(bA));
+  const yawRaw = kf(f0, p.yaw, 35); const BK = Math.abs(yawRaw) > 100; // арқадан: силуэт сол, тереңдік реті ауысады
+  const yawB = BK ? Math.sign(yawRaw) * (180 - Math.abs(yawRaw)) : clamp(yawRaw, -90, 90); const dir = yawB >= 0 ? 1 : -1; const bA = Math.abs(yawB); const cB = Math.cos(rad(bA)), sB = Math.sin(rad(bA));
   const breathe = Math.sin(t * 0.11 + h * 7) * 1.3; const sway = fbm(t / 70, h * 3) * 3.5; const leanN = fbm(t / 90, h * 5 + 1) * 2;
   const speak = v.speaking ? 1 : 0; const em = v.emph;
   // дене өлшемі
@@ -197,21 +198,21 @@ export const Person: React.FC<PersonP> = (p) => {
     </defs>
     {(p.shadow ?? true) && <ellipse cx={0} cy={2} rx={pose === 'sitX' ? 95 : 60 * bw} ry={9} fill="rgba(10,6,2,0.22)" />}
     {tilted(<>
-      <g transform={`rotate(${hg},0,${hipY})`}>{drawArm(AB, true, 'ab', p.itemB)}</g>
-      {pose === 'sitX' ? sitX : <>{legEl(LF, true, 'lf')}{legEl(LN, false, 'ln')}</>}
+      <g transform={`rotate(${hg},0,${hipY})`}>{BK ? drawArm(AA, true, 'aa', p.item) : drawArm(AB, true, 'ab', p.itemB)}</g>
+      {pose === 'sitX' ? sitX : BK ? <>{legEl(LN, true, 'ln')}{legEl(LF, false, 'lf')}</> : <>{legEl(LF, true, 'lf')}{legEl(LN, false, 'ln')}</>}
       {GR?.quiver && <g transform={`translate(${hiL + 6},${waY + 4}) rotate(-28)`}><path d="M -14 0 L 14 0 L 12 120 Q 0 132 -12 120 Z" fill="#6A3A1E" stroke="#2A160A" strokeWidth={lw} /><path d="M -14 18 L 14 18 M -13 84 L 13 84" stroke="#C8A04A" strokeWidth={3} />
         {[-8, -2, 4, 10].map((dx, i) => <g key={i}><path d={`M ${dx} 0 L ${dx - 2} -56`} stroke="#8A6A3A" strokeWidth={2.4} /><path d={`M ${dx - 2} -56 l -5 -16 l 5 6 l 5 -6 Z`} fill={i % 2 ? '#E8E0CC' : '#3A3430'} stroke="#1E1A16" strokeWidth={0.8} /></g>)}</g>}
       {skirt && <g transform={`rotate(${hg * 0.45},0,${hipY})`}><path d={skirt} fill={fillOf(coatC)} stroke={ink(coatC)} strokeWidth={lw} strokeLinejoin="round" />
         <clipPath id={`${uid}sk`}><path d={skirt} /></clipPath>
         <g clipPath={`url(#${uid}sk)`}>
           <rect x={-200} y={waY} width={400} height={-waY} fill={`url(#${uid}sh)`} />
-          {coatOpen && C.c2 && <path d={`M ${fc} ${waY} L ${fc + 14} ${waY} L ${hemFront + hemSw + 4} ${hemY + 10} L ${hemFront + hemSw - 22} ${hemY + 10} Z`} fill={C.c2} />}
+          {!BK && coatOpen && C.c2 && <path d={`M ${fc} ${waY} L ${fc + 14} ${waY} L ${hemFront + hemSw + 4} ${hemY + 10} L ${hemFront + hemSw - 22} ${hemY + 10} Z`} fill={C.c2} />}
           {C.trim && <path d={`M ${hemBack - 20} ${hemY - 8} Q ${(hemBack + hemFront) / 2} ${hemY - 2} ${hemFront + 20} ${hemY - 8} L ${hemFront + 20} ${hemY + 12} L ${hemBack - 20} ${hemY + 12} Z`} fill={`url(#${uid}orn)`} />}
-          {coatOpen && C.trim && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 18} ${hemY + 8}`} stroke={`url(#${uid}orn)`} strokeWidth={9} />}
+          {!BK && coatOpen && C.trim && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 18} ${hemY + 8}`} stroke={`url(#${uid}orn)`} strokeWidth={9} />}
           {C.mail && <rect x={-200} y={waY} width={400} height={-waY + 20} fill={`url(#${uid}ml)`} />}
           {C.patch && <g><rect x={hemBack + 20} y={hemY - 60} width={20} height={18} fill={darken(coatC, 0.2)} stroke={lighten(coatC, 0.4)} strokeWidth={1.2} strokeDasharray="3 2" transform={`rotate(-7,${hemBack + 20},${hemY - 60})`} /></g>}
         </g>
-        {coatOpen && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 20} ${hemY + 4}`} stroke={ink(coatC)} strokeWidth={lw * 0.8} />}
+        {!BK && coatOpen && <path d={`M ${fc} ${waY} L ${hemFront + hemSw - 20} ${hemY + 4}`} stroke={ink(coatC)} strokeWidth={lw * 0.8} />}
       </g>}
       <g transform={`translate(${sx * 0.5},0) rotate(${leanN * 0.3 + (pose === 'walk' ? 2 : 0) + hg},0,${hipY})`}>
         <path d={torso} fill={fillOf(coatC === Lk.shirt && C.kind === 'shirt' ? Lk.shirt : C.kind === 'kamzol' ? Lk.shirt : coatC)} stroke={ink(coatC)} strokeWidth={lw} strokeLinejoin="round" />
@@ -221,18 +222,19 @@ export const Person: React.FC<PersonP> = (p) => {
           <rect x={-120} y={shY - 20} width={240} height={hipY - shY + 30} fill={`url(#${uid}hl)`} />
           {C.kind === 'kamzol' && <path d={spline([[shL * 0.95, shY + 4], [chL * 0.98, chY], [waL, waY + 30], [waR, waY + 30], [chR * 0.98, chY], [shR * 0.95, shY + 4]], true)} fill={coatC} stroke={ink(coatC)} strokeWidth={lw} />}
           {/* жаға және ашық кеуде */}
-          <path d={`M ${cx(18) - 13} ${shY - 6} L ${cx(18) + 13} ${shY - 6} L ${cx(22) + 2} ${shY + 34} Z`} fill={Lk.shirt} stroke={ink(Lk.shirt)} strokeWidth={lw * 0.7} />
-          {coatOpen && C.c2 && <path d={`M ${cx(20) + 6} ${shY - 4} L ${cx(22) + 14} ${shY + 40} L ${fc + 14} ${waY} L ${fc + 4} ${waY} L ${cx(22) + 2} ${shY + 34} Z`} fill={C.c2} />}
-          {C.trim && coatOpen && <path d={`M ${cx(18) - 15} ${shY - 6} L ${cx(22) + 1} ${shY + 34} L ${fc} ${waY + 4}`} stroke={`url(#${uid}orn)`} strokeWidth={9} fill="none" />}
-          {C.kind === 'ton' && <path d={`M ${cx(18) - 22} ${shY - 8} Q ${cx(20) - 6} ${shY + 40} ${fc - 2} ${waY + 4} L ${fc + 10} ${waY + 4} Q ${cx(22) + 10} ${shY + 30} ${cx(18) + 14} ${shY - 8} Z`} fill={C.c2 ?? '#E8DCC0'} stroke={ink(C.c2 ?? '#E8DCC0')} strokeWidth={lw * 0.7} />}
+          {!BK && <path d={`M ${cx(18) - 13} ${shY - 6} L ${cx(18) + 13} ${shY - 6} L ${cx(22) + 2} ${shY + 34} Z`} fill={Lk.shirt} stroke={ink(Lk.shirt)} strokeWidth={lw * 0.7} />}
+          {BK && <path d={`M ${cx(-18)} ${shY + 4} L ${cx(-20)} ${waY - 10}`} stroke={ink(coatC)} strokeWidth={lw * 0.8} opacity={0.5} />}
+          {!BK && coatOpen && C.c2 && <path d={`M ${cx(20) + 6} ${shY - 4} L ${cx(22) + 14} ${shY + 40} L ${fc + 14} ${waY} L ${fc + 4} ${waY} L ${cx(22) + 2} ${shY + 34} Z`} fill={C.c2} />}
+          {!BK && C.trim && coatOpen && <path d={`M ${cx(18) - 15} ${shY - 6} L ${cx(22) + 1} ${shY + 34} L ${fc} ${waY + 4}`} stroke={`url(#${uid}orn)`} strokeWidth={9} fill="none" />}
+          {!BK && C.kind === 'ton' && <path d={`M ${cx(18) - 22} ${shY - 8} Q ${cx(20) - 6} ${shY + 40} ${fc - 2} ${waY + 4} L ${fc + 10} ${waY + 4} Q ${cx(22) + 10} ${shY + 30} ${cx(18) + 14} ${shY - 8} Z`} fill={C.c2 ?? '#E8DCC0'} stroke={ink(C.c2 ?? '#E8DCC0')} strokeWidth={lw * 0.7} />}
           {C.mail && <rect x={-120} y={shY - 10} width={240} height={hipY - shY + 20} fill={`url(#${uid}ml)`} />}
           {GR?.plates && <rect x={-120} y={shY + 8} width={240} height={waY - shY - 4} fill={`url(#${uid}lam)`} />}
-          {bd === 'hero' && <g fill="none" stroke="#000" opacity={0.16} strokeWidth={3}><path d={`M ${cx(26) - 6} ${chY - 8} Q ${cx(10)} ${chY + 14} ${chL * 0.7} ${chY - 2}`} /><path d={`M ${cx(26) + 2} ${chY - 6} Q ${cx(30) + 18} ${chY + 12} ${chR * 0.8} ${chY - 6}`} /></g>}
+          {!BK && bd === 'hero' && <g fill="none" stroke="#000" opacity={0.16} strokeWidth={3}><path d={`M ${cx(26) - 6} ${chY - 8} Q ${cx(10)} ${chY + 14} ${chL * 0.7} ${chY - 2}`} /><path d={`M ${cx(26) + 2} ${chY - 6} Q ${cx(30) + 18} ${chY + 12} ${chR * 0.8} ${chY - 6}`} /></g>}
           {C.patch && <rect x={chL + 14} y={chY} width={16} height={14} fill={darken(coatC, 0.15)} stroke={lighten(coatC, 0.4)} strokeWidth={1.2} strokeDasharray="3 2" />}
-          {C.kind === 'shirt' && <path d={`M ${cx(22)} ${shY + 30} L ${cx(22)} ${waY}`} stroke={darken(Lk.shirt, 0.35)} strokeWidth={1.4} />}
+          {!BK && C.kind === 'shirt' && <path d={`M ${cx(22)} ${shY + 30} L ${cx(22)} ${waY}`} stroke={darken(Lk.shirt, 0.35)} strokeWidth={1.4} />}
         </g>
         {Lk.belt && <g><path d={`M ${waL - 2} ${waY - 9} L ${waR + 2} ${waY - 9} L ${waR + 2} ${waY + 7} L ${waL - 2} ${waY + 7} Z`} fill={Lk.belt} stroke={ink(Lk.belt)} strokeWidth={lw * 0.8} />
-          {Lk.buckle && <rect x={fc - 9} y={waY - 12} width={18} height={22} rx={4} fill={Lk.buckle} stroke={ink(Lk.buckle)} strokeWidth={1.6} />}
+          {!BK && Lk.buckle && <rect x={fc - 9} y={waY - 12} width={18} height={22} rx={4} fill={Lk.buckle} stroke={ink(Lk.buckle)} strokeWidth={1.6} />}
           {Lk.buckle && [0.2, 0.45, 0.8].map((k, i) => <circle key={i} cx={mix(waL, waR, k)} cy={waY - 1} r={3} fill={Lk.buckle} stroke={ink(Lk.buckle!)} strokeWidth={0.8} />)}</g>}
         {Lk.sash && <path d={`M ${waL - 2} ${waY - 12} L ${waR + 2} ${waY - 12} L ${waR + 2} ${waY + 10} L ${waL - 2} ${waY + 10} Z M ${fc} ${waY} l 6 36 l -10 4 Z`} fill={Lk.sash} stroke={ink(Lk.sash)} strokeWidth={lw * 0.8} />}
         {Lk.knife && <path d={`M ${mix(waL, waR, 0.7)} ${waY + 4} l 6 40 l -6 2 Z`} fill="#4A3424" stroke="#1E140C" strokeWidth={1.4} />}
@@ -247,10 +249,10 @@ export const Person: React.FC<PersonP> = (p) => {
         {C.kind !== 'ton' && <path d={`M ${neckBase[0] - 19 * (0.55 + 0.45 * cB)} ${shY - 3} Q ${neckBase[0]} ${shY + 7} ${neckBase[0] + 19 * (0.55 + 0.45 * cB)} ${shY - 3} L ${neckBase[0] + 21 * (0.55 + 0.45 * cB)} ${shY + 3} Q ${neckBase[0]} ${shY + 15} ${neckBase[0] - 21 * (0.55 + 0.45 * cB)} ${shY + 3} Z`} fill={Lk.shirt} stroke={ink(Lk.shirt)} strokeWidth={lw * 0.8} />}
         {C.kind === 'ton' && <path d={spline([[-sw * 0.6 * cB - 6, shY + 4], [cx(18) - 24, shY - 14], [cx(18) + 18, shY - 12], [sw * 0.6 * cB + 6, shY + 4], [cx(18), shY + 14]], true)} fill={C.c2 ?? '#E8DCC0'} stroke={ink(C.c2 ?? '#E8DCC0')} strokeWidth={lw} />}
         <g transform={`translate(${headC[0]},${headC[1]}) rotate(${rollV},0,${hu * 0.9})`}>
-          <Face L={F} e={e} v={v} yaw={faceYaw} pitch={pitchV} blink={bl} hu={hu} id={uid + 'f'} hat={Lk.hat} t={t} hatOff={kf(f0, p.hatOff, 0)} />
+          <Face L={F} e={e} v={v} yaw={faceYaw} pitch={pitchV} blink={bl} hu={hu} id={uid + 'f'} hat={Lk.hat} t={t} hatOff={kf(f0, p.hatOff, 0)} back={BK} />
         </g>
       </g>
-      <g transform={`rotate(${hg},0,${hipY})`}>{drawArm(AA, false, 'aa', p.item)}</g>
+      <g transform={`rotate(${hg},0,${hipY})`}>{BK ? drawArm(AB, false, 'ab', p.itemB) : drawArm(AA, false, 'aa', p.item)}</g>
     </>)}
   </g>;
 };

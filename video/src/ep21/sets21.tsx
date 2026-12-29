@@ -18,7 +18,7 @@ const lr = (a: [number, number] | number | undefined, k: number, d: number) => a
 export const cam = (k: number, o: {ang: [number, number] | number; dist?: [number, number] | number; h?: [number, number] | number; cx?: [number, number] | number; cz?: [number, number] | number; hy?: number; F?: number}): Cam3 =>
   ({ang: lr(o.ang, k, 0), dist: lr(o.dist, k, 1500), h: lr(o.h, k, 300), cx: lr(o.cx, k, 0), cz: lr(o.cz, k, 0), hy: o.hy ?? 560, F: o.F});
 // адам (s=1 ≈ 440 бірлік)
-export const P3d = (C: React.FC<CP>, X: number, Z: number, hd: number, props: Partial<CP> = {}, sc = 1, dyaw = 0): O3 => ({X, Z, hd, r: (p) => <C x={p.x} y={p.y} s={p.k * sc} {...props} yaw={Math.max(-90, Math.min(90, p.yaw + dyaw))} />});
+export const P3d = (C: React.FC<CP>, X: number, Z: number, hd: number, props: Partial<CP> = {}, sc = 1, dyaw = 0): O3 => ({X, Z, hd, r: (p) => <C x={p.x} y={p.y} s={p.k * sc} {...props} yaw={((p.yaw + dyaw + 540) % 360) - 180} />});
 const SQ = (p: P3, el: React.ReactNode) => <g transform={`translate(${p.x},0) scale(${p.sq},1) translate(${-p.x},0)`}>{el}</g>;
 export const H3d = (X: number, Z: number, hd: number, hp: Partial<Horse20P> = {}, sc = 0.9): O3 => ({X, Z, hd, r: (p) => SQ(p, <Horse20 x={p.x} y={p.y} s={p.k * sc} facing={p.fc} {...hp} />)});
 export const R3d = (C: React.FC<CP>, X: number, Z: number, hd: number, gait: Gait = 'stand', horse: Partial<Horse20P> = {}, pp: Partial<CP> = {}, sc = 0.9, name = 'r3'): O3 => ({X, Z, hd, r: (p) => SQ(p, <Ride20 who={C} x={p.x} y={p.y} s={p.k * sc} facing={p.fc} gait={gait} horse={horse} p={pp} name={name} />)});

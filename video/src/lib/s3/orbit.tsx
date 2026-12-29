@@ -13,7 +13,7 @@ export const proj = (c: Cam3, X: number, Z: number, Y = 0) => { const a = rad(c.
   return {x: 960 + x * k, y: (c.hy ?? 560) + (c.h - Y) * k, k, z}; };
 // нысанның бағыты hd (°): 0 — алыс (+Z), 90 — оңға (+X), 180 — камераға (ang=0 кезде)
 export const turn = (c: Cam3, hd: number) => { const r = rad(hd - c.ang); const sr = Math.sin(r), cr = Math.cos(r);
-  const yaw = Math.max(-90, Math.min(90, (Math.atan2(sr, -cr) * 180) / Math.PI)); return {yaw, fc: (sr >= 0 ? 1 : -1) as 1 | -1, sq: Math.max(0.34, Math.abs(sr)), away: cr > 0.2}; };
+  const yaw = (Math.atan2(sr, -cr) * 180) / Math.PI; return {yaw, fc: (sr >= 0 ? 1 : -1) as 1 | -1, sq: Math.max(0.34, Math.abs(sr)), away: cr > 0.2}; };
 export type P3 = {x: number; y: number; k: number; z: number; yaw: number; fc: 1 | -1; sq: number; away: boolean; fo: number};
 export type O3 = {X: number; Z: number; hd?: number; Y?: number; r: (p: P3) => React.ReactNode};
 export const Stage3: React.FC<{cam: Cam3; objs: O3[]}> = ({cam, objs}) => {
