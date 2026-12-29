@@ -1,0 +1,18 @@
+# 05_tauekel: 17 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+009	   0.00–   7.84	 7.84 с	[defensive, heated, arguing tone] Абдолла хан, Бабаны біз бі
+E02	   7.84–   8.41	 0.57 с	[angry huff] Һы!	кесу 7.84: -74 дБ
+011	   8.41–  11.67	 3.26 с	[firm, authoritative, fair and composed] Бос қол қайтсам да,	кесу 8.41: -74 дБ
+020	  11.67–  15.97	 4.30 с	[firm, authoritative, fair and composed] Жігіттер! Ташкент —	кесу 11.67: -72 дБ
+E05	  15.97–  17.05	 1.08 с	[battle cry] Һа-а-ай!	кесу 15.97: -73 дБ
+024	  17.05–  24.63	 7.58 с	[firm, authoritative, fair and composed] Есім, жаз: садақшыл	кесу 17.05: -75 дБ
+032	  24.63–  30.99	 6.36 с	[firm, authoritative, fair and composed] Ташкенттің ұсталары	кесу 24.63: -73 дБ
+038	  30.99–  41.55	10.56 с	[firm, authoritative, fair and composed] Құлмұхаммед, патшағ	кесу 30.99: -73 дБ
+040	  41.55–  49.09	 7.54 с	[firm, authoritative, fair and composed] «Қазақ пен қалмақты	кесу 41.55: -73 дБ
+043	  49.09–  54.44	 5.35 с	[respectful, polite, diplomatic warmth] Бізге қамқорлық емес	кесу 49.09: -73 дБ
+051	  54.44–  61.54	 7.10 с	[firm, authoritative, fair and composed] Он екі жыл күттім. 	кесу 54.44: -73 дБ
+053	  61.54–  64.61	 3.07 с	[gentle, tender, affectionate] Келді, Есім. Бұл жолы сенсіз 	кесу 61.54: -73 дБ
+060	  64.61–  71.30	 6.69 с	[sacred, deeply moved, solemn whisper-weight] Есім, Самарқан	кесу 64.61: -72 дБ
+065	  71.30–  74.55	 3.25 с	[defensive, heated, arguing tone] Тағы бір күн... Бұхара құл	кесу 71.30: -74 дБ
+E14	  74.55–  75.23	 0.68 с	[stubborn hum] Һмм...	кесу 74.55: -62 дБ
+E15	  75.23–  75.80	 0.57 с	[pained gasp] Аһ!	кесу 75.23: -53 дБ
+067	  75.80–  84.58	 8.78 с	[sacred, deeply moved, solemn whisper-weight] Ербол... Есімг	кесу 75.80: -72 дБ
