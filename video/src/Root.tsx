@@ -44,6 +44,7 @@ import {Thumb19} from './ep19/Thumb19';
 import {Thumb20} from './ep20/Thumb20';
 import {Thumb21} from './ep21/Thumb21';
 import {Thumb22} from './ep22/Thumb22';
+import {Thumb23} from './ep23/Thumb23';
 import {ThumbS1} from './season1/ThumbS1';
 import {Ep17} from './ep17/Ep17';
 import {Ep18} from './ep18/Ep18';
@@ -142,6 +143,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Thumb19" component={Thumb19} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Thumb20" component={Thumb20} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Thumb21" component={Thumb21} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
+  <Composition id="Thumb23" component={Thumb23} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Thumb22" component={Thumb22} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="ThumbS1" component={ThumbS1} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
   <Composition id="Demo13" component={Demo13} durationInFrames={DEMO_FRAMES} fps={30} width={1920} height={1080} />
