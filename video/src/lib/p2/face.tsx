@@ -303,16 +303,17 @@ export const Face: React.FC<FaceP> = ({L, e, v, yaw, pitch = 0, blink = 0, hu, i
 
   // ── арқадан көрініс (камера кейіпкердің артында): бет белгілері жоқ, желке шашы, сақал шеті
   const backHair = (() => { if (!back) return null; const bald = hs === 'bald' || hs === 'shaved'; const veil = hat && (hat.kind === 'kimeshek' || hat.kind === 'jaulyq');
-    if (veil) return null; const pts: [number, number][] = []; const yb = 0.02;
-    for (const y of [-1, -0.9, -0.7, -0.45, -0.2, yb]) pts.push([edges(y)[1] * hu + 0.02 * hu, y * long * hu]);
-    const wR = edges(0.3)[1] * hu, wL = edges(0.3)[0] * hu;
-    pts.push([wR * 0.72, 0.3 * long * hu], [(wL + wR) / 2 * 0.3, 0.5 * long * hu], [wL * 0.72, 0.3 * long * hu]);
-    for (const y of [yb, -0.2, -0.45, -0.7, -0.9]) pts.push([edges(y)[0] * hu - 0.02 * hu, y * long * hu]);
+    if (veil) return null; const longH = hs === 'braids' || hs === 'long'; const yb = longH ? 0.15 : -0.32;
+    // желке: бас сүйегі тері түсті (қара «бет перде» болмасын), шаш — тек төбе/желке жоғарғы жағында, қысқа
+    const pts: [number, number][] = []; for (const y of [-1, -0.9, -0.7, -0.45, -0.2, 0.05, 0.3]) if (y <= yb + 0.001 || y === -1) pts.push([edges(y)[1] * hu + 0.01 * hu, y * long * hu]);
+    const wR = edges(yb)[1] * hu, wL = edges(yb)[0] * hu; pts.push([wR * 0.9, yb * long * hu], [0, (yb + 0.1) * long * hu], [wL * 0.9, yb * long * hu]);
+    for (const y of [0.3, 0.05, -0.2, -0.45, -0.7, -0.9]) if (y <= yb + 0.001) pts.push([edges(y)[0] * hu - 0.01 * hu, y * long * hu]);
     const d = spline(pts, true); const bd2 = bt === 'long' || bt === 'full';
-    return <g>{bd2 && <path d={spline([[edges(0.6)[0] * hu - 0.06 * hu, 0.6 * long * hu], [0, 1.08 * long * hu], [edges(0.6)[1] * hu + 0.06 * hu, 0.6 * long * hu]], true)} fill={beardC} opacity={0.9} transform={`scale(1.08,1) translate(0,${0.25 * hu})`} />}
-      <path d={spline([[edges(0.35)[0] * hu * 0.6, 0.35 * long * hu], [0, 0.7 * long * hu], [edges(0.35)[1] * hu * 0.6, 0.35 * long * hu]])} stroke={L.shade} strokeWidth={lw * 1.4} fill="none" opacity={0.5} />
-      {!bald && <path d={d} fill={hairC} {...st} strokeWidth={lw * 0.8} />}
-      {!bald && [-0.4, 0, 0.4].map((x, i) => <path key={i} d={`M ${x * hu * 0.7} ${-0.9 * long * hu} Q ${x * hu * 0.9 + 0.05 * hu} ${-0.2 * long * hu} ${x * hu * 0.8} ${0.3 * long * hu}`} stroke={lighten(hairC.startsWith('#') ? hairC : '#333333', 0.18)} strokeWidth={lw} fill="none" opacity={0.45} />)}</g>; })();
+    return <g>{bd2 && [-1, 1].map((s) => <path key={s} d={spline([[(s < 0 ? edges(0.55)[0] : edges(0.55)[1]) * hu, 0.45 * long * hu], [(s < 0 ? edges(0.75)[0] : edges(0.75)[1]) * hu + s * 0.05 * hu, 0.8 * long * hu], [(s < 0 ? edges(0.75)[0] : edges(0.75)[1]) * hu * 0.7, 0.85 * long * hu]], true)} fill={beardC} opacity={0.85} />)}
+      <path d={spline([[edges(0.45)[0] * hu * 0.45, 0.62 * long * hu], [0, 0.72 * long * hu], [edges(0.45)[1] * hu * 0.45, 0.62 * long * hu]])} stroke={L.shade} strokeWidth={lw * 1.2} fill="none" opacity={0.45} />
+      <path d={`M 0 ${(yb + 0.12) * long * hu} L 0 ${0.55 * long * hu}`} stroke={L.shade} strokeWidth={lw * 1.6} opacity={0.25} />
+      {!bald && <path d={d} fill={hairC} opacity={longH ? 1 : 0.55} {...st} strokeWidth={lw * 0.6} />}
+      {!bald && longH && [-0.4, 0, 0.4].map((x, i) => <path key={i} d={`M ${x * hu * 0.7} ${-0.9 * long * hu} Q ${x * hu * 0.9 + 0.05 * hu} ${-0.3 * long * hu} ${x * hu * 0.8} ${0.1 * long * hu}`} stroke={lighten(hairC.startsWith('#') ? hairC : '#333333', 0.18)} strokeWidth={lw} fill="none" opacity={0.45} />)}</g>; })();
   // ── кадр
   const nearEars = [earL, earR].filter((x) => x.front).map((x) => x.el), farEars = [earL, earR].filter((x) => !x.front).map((x) => x.el);
   const swt = e.sweat > 0.1 ? [0, 1, 2].map((i) => { const ph = ((t * 0.6 + i * 23) % 40) / 40; const p = P(-0.55 + i * 0.12 + ph * 0.4, (i - 1) * 40 + 20); return <path key={i} d={`M ${p[0]} ${p[1] - 0.06 * hu} q ${0.05 * hu} ${0.08 * hu} 0 ${0.12 * hu} q ${-0.05 * hu} ${-0.04 * hu} 0 ${-0.12 * hu} Z`} fill="#CFEAF6" stroke="#7AB0C8" strokeWidth={lw * 0.5} opacity={e.sweat * (1 - ph * 0.6)} />; }) : null;
