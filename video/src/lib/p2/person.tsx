@@ -72,7 +72,8 @@ export const Person: React.FC<PersonP> = (p) => {
   else e = emoOf(p.emo ?? 'neutral');
   // жанды микро-қимыл
   const pose = p.pose ?? 'stand'; const hs = Lk.h ?? 1; const S = (p.s ?? 1) * hs; const kid = !!Lk.child;
-  const yawRaw = kf(f0, p.yaw, 35); const BK = Math.abs(yawRaw) > 100; // арқадан: силуэт сол, тереңдік реті ауысады
+  const yawIn = kf(f0, p.yaw, 35); const yA = Math.abs(yawIn); // ❗ иесінің ережесі: камераға арқамен ЕМЕС — бет/жан (көз, қас, мұрын, ауыз көрінсін)
+  const yawRaw = yA > 90 ? Math.sign(yawIn) * (90 - (Math.min(180, yA) - 90) * 0.5) : yawIn; const BK = false; // арқадан: силуэт сол, тереңдік реті ауысады
   const yawB = BK ? Math.sign(yawRaw) * (180 - Math.abs(yawRaw)) : clamp(yawRaw, -90, 90); const dir = yawB >= 0 ? 1 : -1; const bA = Math.abs(yawB); const cB = Math.cos(rad(bA)), sB = Math.sin(rad(bA));
   const breathe = Math.sin(t * 0.11 + h * 7) * 1.3; const sway = fbm(t / 70, h * 3) * 3.5; const leanN = fbm(t / 90, h * 5 + 1) * 2;
   const speak = v.speaking ? 1 : 0; const em = v.emph;

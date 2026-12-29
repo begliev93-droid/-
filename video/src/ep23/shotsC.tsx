@@ -84,8 +84,8 @@ export const shotsC: ShotDef[] = [
     P3d(Tauekel, 160, 260, 250, {emo: 'stern', head: look(64, 0, 6)}), P3d(Erbol42, -100, 240, 70, {pose: 'kneel', emo: 'tired', voice: 'ЕРБОЛ', A: {sh: [[0, 20], [40, 60], [100, 30]], el: 40, hand: 'open'}}),
     ...[0, 1, 2, 3].map((i) => P3d(Warrior as any, -700 + i * 420, 700 + (i % 2) * 200, 180 + i * 40, {i: 100 + i, pose: 'sitX', emo: 'tired', head: look(100 + i, 0, 10)} as any)), H3d(-500, 400, 120, {gait: 'stand', ...BH, head: 30})]} />; } },
   // 065 3D: Тәуекел қабырғадан көзін алмайды — камера оның АРҚАСЫНАН, алда Бұхара
-  {s: '065', r: () => { const k = kk(); const c = cam(k, {ang: [-10, 8], dist: [700, 600], h: 240, cz: 600}); return <Sc id="s65" t="dusk" mount="none" sun={[1400, 470]} rays={0.5} c={c} objs={[...siege(F(), 65),
-    P3d(Tauekel, 0, 300, 0, {emo: 'stern', voice: 'ТӘУЕКЕЛ', head: look(65, 0, 4)})]} />; } },
+  {s: '065', r: () => { const k = kk(); const c = cam(k, {ang: [-10, 8], dist: [1250, 1050], h: 260, cz: 500}); return <Sc id="s65" t="dusk" mount="none" sun={[1400, 470]} rays={0.5} c={c} objs={[...siege(F(), 65),
+    P3d(Tauekel, -200, 300, 60, {emo: 'stern', voice: 'ТӘУЕКЕЛ', head: look(65, 0, 4)})]} />; } },
   // E14 (2D): «Һмм...» — Тәуекел қабағын түйеді
   {s: 'E14', r: () => <><Camera z={[2.0, 2.1]} focus={[960, 500]}><g><Jailau t="dusk" id="e14j" camp="none" mount="hills" /><Tauekel x={960} y={1000} s={1.15} yaw={-20} emo="stern" A={{sh: 10, hand: 'fist'}} /></g></Camera><Light20 id="le14" t="dusk" sun={[1500, 500]} /></> },
   // E15 3D: шайқаста — «Аһ!»: Тәуекел атта шайқалып кетеді (камера селк етеді)
