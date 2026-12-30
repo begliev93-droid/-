@@ -79,7 +79,7 @@ export const shotsA: ShotDef[] = [
   // 012 3D базар: Ербол қазанды алып көтереді, күледі; айналада саудагерлер мен жұрт
   {s: '012', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [-20, 20], dist: [850, 760], h: 240, cz: 300});
     return <In3 c={c} back={<Bazaar id="bz12" />} par={0.4} objs={[...life3(0, 900, 6, 600, 12, f),
-      P3d(Erbol42, 120, 300, 230, {emo: 'laugh', voice: 'ЕРБОЛ', A: {sh: [[0, 30], [30, 110]], el: [[0, 40], [30, 30]], hand: 'hold'}, B: {sh: [[0, 30], [30, 110]], el: 30, hand: 'hold'}, item: <g transform="translate(40,-30)"><Kazan /></g>}),
+      P3d(Erbol42, 120, 300, 230, {emo: 'laugh', voice: 'ЕРБОЛ', A: {sh: [[0, 15], [30, 22]], el: [[0, 40], [30, 55]], hand: 'hold'}, B: {sh: [[0, 15], [30, 22]], el: [[0, 40], [30, 55]], hand: 'hold'}, item: <g transform="translate(30,40)"><Kazan s={0.95} /></g>}),
       P3d(Bakai, -160, 320, 120, {emo: 'smile', head: look(13, 0, 8), A: {sh: osc(20, 60, 30), el: 50, hand: 'open'}})]} />; } },
   // E03 (2D жақын): Ербол «Ха-ха!»
   {s: 'E03', r: () => <><Camera z={[1.9, 2.0]} focus={[1000, 520]}><Bazaar id="e3"><Erbol42 x={1000} y={1010} s={1.15} yaw={-20} emo="laugh" pitch={-0.08} A={{sh: 20, el: 90, hand: 'chest'}} /></Bazaar></Camera></> },
