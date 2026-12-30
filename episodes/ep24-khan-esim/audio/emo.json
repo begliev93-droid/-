@@ -1,0 +1,110 @@
+{
+ "E01": {
+  "after": "005",
+  "voice": "ЕРБОЛ",
+  "text": "Апырай!",
+  "tag": "alarmed gasp"
+ },
+ "E02": {
+  "after": "011",
+  "voice": "БАҚАЙ",
+  "text": "Хе-хе!",
+  "tag": "chuckle"
+ },
+ "E03": {
+  "after": "012",
+  "voice": "ЕРБОЛ",
+  "text": "Ха-ха!",
+  "tag": "joyful laugh"
+ },
+ "E04": {
+  "after": "018",
+  "voice": "ДӘУЛЕТ",
+  "text": "Апырым-ай!",
+  "tag": "amazed gasp"
+ },
+ "E05": {
+  "after": "022",
+  "voice": "ТҰРСЫН ХАН",
+  "text": "Һы!",
+  "tag": "proud huff"
+ },
+ "E06": {
+  "after": "024",
+  "voice": "ЕРБОЛ",
+  "text": "Уһ...",
+  "tag": "heavy sigh"
+ },
+ "E07": {
+  "after": "027",
+  "voice": "ДӘУЛЕТ",
+  "text": "Ех...",
+  "tag": "impatient sigh"
+ },
+ "E08": {
+  "after": "028",
+  "voice": "ЕСІМ",
+  "text": "Һмм...",
+  "tag": "thoughtful hum"
+ },
+ "E09": {
+  "after": "033",
+  "voice": "ЕСІМ",
+  "text": "Ха-ха!",
+  "tag": "hearty laugh"
+ },
+ "E10": {
+  "after": "035",
+  "voice": "ӘБІЛҒАЗЫ",
+  "text": "Һм?",
+  "tag": "curious hum"
+ },
+ "E11": {
+  "after": "042",
+  "voice": "АҚАН",
+  "text": "Ой!",
+  "tag": "frightened gasp"
+ },
+ "E12": {
+  "after": "044",
+  "voice": "ДӘУЛЕТ",
+  "text": "Аһ!",
+  "tag": "despairing gasp"
+ },
+ "E13": {
+  "after": "045",
+  "voice": "ЕСІМ",
+  "text": "Һа-а-ай!",
+  "tag": "battle cry"
+ },
+ "E14": {
+  "after": "049",
+  "voice": "СӘУЛЕ",
+  "text": "Аһ...",
+  "tag": "relieved tender sigh"
+ },
+ "E15": {
+  "after": "053",
+  "voice": "ЕСІМ",
+  "text": "Ех...",
+  "tag": "heavy sigh"
+ },
+ "E16": {
+  "after": "065",
+  "voice": "ЕРБОЛ",
+  "text": "Һм...",
+  "tag": "moved hum"
+ },
+ "E17": {
+  "after": "066",
+  "voice": "ДӘУЛЕТ",
+  "text": "Ох...",
+  "tag": "moved sob"
+ },
+ "E18": {
+  "after": "068",
+  "voice": "АҚАН",
+  "text": "Хи-хи!",
+  "tag": "happy giggle"
+ }
+}
