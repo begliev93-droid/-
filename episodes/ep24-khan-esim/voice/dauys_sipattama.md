@@ -1,0 +1,12 @@
+# Дауыс сипаттамасы (EN — генераторға)
+- **narrator** — Нарратор: Calm, warm, dramatic male storyteller, deep baritone, measured pace.
+- **erbol** — Ербол, 42 → 72: Same voice as ep22–23: 42-year-old father ageing into a wise 72-year-old elder judge (biy).
+- **zhomart** — Жомарт, 74: Same voice as ep21–23: very old (74), calm and wise.
+- **esim** — Есім хан, 33 → 63: Same voice as ep22–23, now khan: composed, firm, dignified; fierce battle call in 045.
+- **bakai** — Бақай, қарт кәрізші: Same voice as ep21–23: cheerful old joker.
+- **zhalantos** — Жалаңтөс батыр: New: hero-warrior and tutor — deep, calm, confident.
+- **daulet** — Дәулет, 23 → 44: Was a boy in ep24 — NOW AN ADULT MAN: eager young man (23), later a 44-year-old father.
+- **tursyn** — Тұрсын хан: New: arrogant, hot-tempered, domineering rival khan.
+- **abilgazy** — Әбілғазы, жас ханзада: New: young Khivan prince (~20) — polite, curious.
+- **saule** — Сәуле, әже: Same voice as ep24 but older (≈65 grandmother): caring; frightened and urgent in 041.
+- **aqan** — Ақан, 15: New: Daulet's son, 15 — brave teenager.
