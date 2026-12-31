@@ -1,6 +1,6 @@
 """Свои звуки и музыка (numpy) + голос → mix.wav. Без чужих прав."""
 import json,wave,numpy as np,subprocess
-sr=44100;J=json.load(open('timing.json'));T={l['id']:l for l in J['lines']};N=int((J['total'])*sr);R=np.random.default_rng(3);t=np.arange(N)/sr
+sr=44100;J=json.load(open('timing.json'));T={l['id']:l for l in json.load(open('timing_film.json'))['lines']};N=int((J['total'])*sr);R=np.random.default_rng(3);t=np.arange(N)/sr
 def noise(n):return R.standard_normal(n)
 def lp(x,f,k=1):
     F=np.fft.rfft(x);q=np.fft.rfftfreq(len(x),1/sr);return np.fft.irfft(F/(1+(q/f)**(2*k)),len(x))

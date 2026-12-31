@@ -1,6 +1,8 @@
 """Дубли Supertonic 3 (голос 7) → voice.wav под тайминги сцен. python voice_fit.py ПАПКА; начала реплик не меняются, timing.json получает реальные концы"""
 import sys,json,os,subprocess,numpy as np,soundfile as sf
 D=sys.argv[1];J=json.load(open('timing_film.json'));sr=44100;X=np.zeros(int(J['total']*sr));P=json.load(open('takes.json')) if os.path.exists('takes.json') else {}
+SH={'01':-.08,'02':.26}
+for l in J['lines']:l['start']=round(l['start']+SH.get(l['id'],0),3)
 N=[l['start'] for l in J['lines'][1:]]+[J['total']-.5]
 for l,nx in zip(J['lines'],N):
     f=f"{D}/{l['id']}_{P.get(l['id'],0)}.wav"
