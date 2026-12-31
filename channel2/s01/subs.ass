@@ -1,0 +1,78 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.10,0:00:01.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Хирург разрезает
+Dialogue: 0,0:00:01.11,0:00:02.59,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}живот{\c&HFFFFFF&} пациенту и смотрит
+Dialogue: 0,0:00:02.59,0:00:03.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}не на него
+Dialogue: 0,0:00:03.39,0:00:04.28,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а в {\c&H45C1FF&}зеркало{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.28,0:00:05.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Потому что
+Dialogue: 0,0:00:05.11,0:00:06.43,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пациент он {\c&H45C1FF&}сам{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.76,0:00:07.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тысяча девятьсот
+Dialogue: 0,0:00:07.75,0:00:08.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}шестьдесят первый
+Dialogue: 0,0:00:08.80,0:00:09.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}год
+Dialogue: 0,0:00:09.17,0:00:10.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}советская станция
+Dialogue: 0,0:00:10.22,0:00:11.15,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в {\c&H45C1FF&}Антарктиде{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.23,0:00:12.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Леонид Рогозов
+Dialogue: 0,0:00:12.19,0:00:13.33,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}единственный{\c&HFFFFFF&} врач
+Dialogue: 0,0:00:13.33,0:00:14.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}на весь лагерь
+Dialogue: 0,0:00:14.54,0:00:15.58,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И однажды у него
+Dialogue: 0,0:00:15.58,0:00:16.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}начинает болеть
+Dialogue: 0,0:00:16.55,0:00:17.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}живот{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.18,0:00:18.36,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Диагноз он ставит
+Dialogue: 0,0:00:18.36,0:00:19.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}себе {\c&H45C1FF&}сам{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.24,0:00:20.15,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}аппендицит{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.33,0:00:21.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Улететь {\c&H45C1FF&}нельзя{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.50,0:00:22.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}за окном метель
+Dialogue: 0,0:00:22.66,0:00:23.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ждать тоже
+Dialogue: 0,0:00:23.30,0:00:23.96,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}нельзя{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.96,0:00:24.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}аппендикс может
+Dialogue: 0,0:00:24.88,0:00:25.51,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}лопнуть{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.69,0:00:26.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И он решает
+Dialogue: 0,0:00:26.46,0:00:27.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}оперировать {\c&H45C1FF&}себя{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.97,0:00:28.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Один товарищ
+Dialogue: 0,0:00:28.75,0:00:29.81,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}держит {\c&H45C1FF&}зеркало{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.81,0:00:30.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}другой подаёт
+Dialogue: 0,0:00:30.65,0:00:31.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}инструменты
+Dialogue: 0,0:00:31.59,0:00:32.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Врачей{\c&HFFFFFF&} среди них
+Dialogue: 0,0:00:32.70,0:00:33.14,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}нет
+Dialogue: 0,0:00:33.37,0:00:33.90,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Рогозов
+Dialogue: 0,0:00:33.90,0:00:34.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}обезболивает
+Dialogue: 0,0:00:34.75,0:00:36.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}живот{\c&HFFFFFF&} уколом и делает
+Dialogue: 0,0:00:36.20,0:00:36.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}разрез{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.92,0:00:37.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Но {\c&H45C1FF&}зеркало{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.70,0:00:38.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}которое должно
+Dialogue: 0,0:00:38.56,0:00:39.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}помогать
+Dialogue: 0,0:00:39.22,0:00:40.40,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}начинает мешать
+Dialogue: 0,0:00:40.40,0:00:41.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в нём всё {\c&H45C1FF&}наоборот{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.80,0:00:42.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тогда он почти
+Dialogue: 0,0:00:42.71,0:00:43.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}перестаёт
+Dialogue: 0,0:00:43.31,0:00:44.58,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}смотреть в отражение
+Dialogue: 0,0:00:44.58,0:00:45.96,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и работает на {\c&H45C1FF&}ощупь{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.09,0:00:47.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Кружится {\c&H45C1FF&}голова{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.27,0:00:48.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Каждые несколько
+Dialogue: 0,0:00:48.24,0:00:49.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}минут он останавливается
+Dialogue: 0,0:00:49.82,0:00:50.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}чтобы
+Dialogue: 0,0:00:50.17,0:00:51.03,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}передохнуть
+Dialogue: 0,0:00:51.21,0:00:52.58,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Почти через два {\c&H45C1FF&}часа{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.58,0:00:53.85,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}аппендикс удалён
+Dialogue: 0,0:00:53.85,0:00:55.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а {\c&H45C1FF&}разрез{\c&HFFFFFF&} зашит
+Dialogue: 0,0:00:55.14,0:00:56.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Через две {\c&H45C1FF&}недели{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.17,0:00:57.73,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}врач вернулся к работе
+Dialogue: 0,0:00:57.96,0:00:58.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Зеркало{\c&HFFFFFF&}
+Dialogue: 0,0:00:58.42,0:01:00.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}показывало ему всё {\c&H45C1FF&}наоборот{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.27,0:01:01.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А спасли его {\c&H45C1FF&}пальцы{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.55,0:01:02.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}которые и без зеркала
+Dialogue: 0,0:01:02.80,0:01:03.28,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}знали
+Dialogue: 0,0:01:03.28,0:01:04.09,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}что делать
+Dialogue: 0,0:01:04.32,0:01:05.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Всё решила
+Dialogue: 0,0:01:05.01,0:01:05.73,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}мелочь{\c&HFFFFFF&}
+Dialogue: 0,0:01:05.73,0:01:06.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Подпишись{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.70,S,,0,0,0,,{\pos(540,230)\fs98\fad(0,150)}Зачем хирург оперировал\N{\c&H45C1FF&}у зеркала
+Dialogue: 1,0:00:06.76,0:00:11.08,S,,0,0,0,,{\pos(540,300)\fs110\fad(150,150)}{\c&H45C1FF&}Антарктида\N{\c&HFFFFFF&}1961
+Dialogue: 1,0:01:05.27,0:01:07.33,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись
