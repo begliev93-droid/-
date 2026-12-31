@@ -1,7 +1,7 @@
 """Ролик 01 «Зачем хирург оперировал у зеркала».  python film.py still OUT [план…]  |  python film.py render OUT план…"""
 import sys,os,json,time;D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D+'/../engine')
 from k3 import *
-T={l['id']:(l['start'],l['end']) for l in json.load(open(D+'/timing.json'))['lines']};TOTAL=json.load(open(D+'/timing.json'))['total']
+T={l['id']:(l['start'],l['end']) for l in json.load(open(D+'/timing_film.json'))['lines']};TOTAL=json.load(open(D+'/timing.json'))['total']
 a=lambda i,o=0:T[i][0]+o
 # план: (имя, начало, набор)
 S=[('s01',0,'op'),('s02',a('02',-.05),'op'),('s03',a('03',-.2),'ext'),('s04',a('04',-.1),'room'),('s05',a('05',-.1),'room'),('s06',a('06',-.1),'room'),('s07',a('07',-.15),'ext'),('s08',a('08',-.08),'anat'),
