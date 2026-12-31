@@ -32,5 +32,6 @@ L={l['id']:l for l in J['lines']}
 EX=''.join('Dialogue: 1,%s,%s,S,,0,0,0,,{\\pos(540,%d)\\fs%d\\fad(%d,150)}%s\n'%(f(a),f(b),y,z,i,x) for a,b,y,z,i,x in [
  (0,2.7,230,98,0,'Зачем хирург оперировал\\N{\\c&H45C1FF&}у зеркала'),(L['03']['start'],L['04']['start']-.15,300,110,150,'{\\c&H45C1FF&}Антарктида\\N{\\c&HFFFFFF&}1961'),
  (L['19']['start']+.95,J['total'],330,150,120,'{\\c&H45C1FF&}Подпишись')])
+O=[o for o in O if 'Подпишись' not in o[2]]
 open('subs.ass','w').write(H+''.join('Dialogue: 0,%s,%s,S,,0,0,0,,{\\pos(540,1330)\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}%s\n'%(f(a),f(b),s) for a,b,s in O)+EX)
 print(len(O));print(' | '.join(re.sub(r'\{.*?\}','',s) for _,_,s in O))

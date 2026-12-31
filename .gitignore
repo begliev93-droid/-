@@ -7,3 +7,4 @@ video/out/
 channel2/**/__pycache__/
 channel2/s*/voice/
 channel2/s*/mix.wav
+channel2/s*/s*.mp4
