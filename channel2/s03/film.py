@@ -188,7 +188,7 @@ class World:
         def model():
             e=empty(None,(0,0,0));box((1.5,2.5,.06),mat('#9A7A4E',.8,bump=('noise',10,.3)),par=e,loc=(0,0,-.05),bev=.02);box((1.4,2.4,.03),mat('#7FA35A',.9,bump=('noise',8,.5),var=.15),par=e,loc=(0,0,-.01),bev=.01);b=mat('#3C98B0',.15)
             s.path=[V((-.35,1.15,0)),V((-.25,.85,0)),V((.10,.60,0)),V((-.05,.30,0)),V((-.28,.02,0)),V((0,-.25,0)),V((.22,-.50,0)),V((.05,-.80,0)),V((-.05,-1.17,0))]
-            tube(s.path,.10,b,rad=[.13,.16,.2,.26,.36,.55,.9,1.3,1.6],par=e).scale=(1,1,.16)
+            tube(s.path,.10,b,rad=[.13,.16,.2,.26,.36,.55,.9,1.3,1.6],par=e,loc=(0,0,.009)).scale=(1,1,.10)
             for i in range(85):
                 x,y=R.uniform(-.66,.66),R.uniform(-1.15,1.15);q=min((V((x,y,0))-a.lerp(b_,f)).length for a,b_ in zip(s.path,s.path[1:]) for f in(0,.5))
                 if q<.13+.10*(y<-.3) or (x>.25 and y<-.72):continue
@@ -262,7 +262,7 @@ class World:
             a=(.66+.03*math.sin(t*13),-.05,.66)
             s.seat.location=(0,0,0);s.sit(J,(0,0,0),0,t,lean=-.04+.02*math.sin(t*9),head=(.10+.05*math.sin(t*5),.15*math.sin(t*2.3),.08*math.sin(t*3)),L=((.25,-.16,.72),(0,-.9,-.35),(0,0,-1),dict(curl=1.1,thumb=.8)),R=((-.25,-.16,.72),(0,-.9,-.35),(0,0,-1),dict(curl=1.1,thumb=.8)),F=((-.13,-.55+.05*math.sin(t*7),.20),(.14,-.50+.05*math.sin(t*8+1),.24)),breath=math.sin(t*6))
             J.hr.pose((.12*math.sin(t*6),.25,1),t,.035,-.035)
-            if sh=='a01':J.face(up=1,brow=.9,sad=.6,open=.55,smile=-.3,blink=0,gaze=(0,-3,-1));s.clouds((-9,9,-6,9,-13,9),(0,0,7.5),t,1.25,2.9);aim(cam,mix((1.5,-3.5,4.7),(.5,-3.1,2.3),ease(u)),mix((0,-.1,.75),(0,-.1,.95),u),roll=mix(-.55,.25,ease(u)),lens=33)
+            if sh=='a01':J.face(up=1,brow=.9,sad=.6,open=.55,smile=-.3,blink=0,gaze=(0,-3,-1));s.clouds((-9,9,-6,9,-13,9),(0,0,7.5),t,1.25,2.9);aim(cam,mix((1.5,-3.5,4.7),(.5,-3.1,2.3),ease(u)),mix((0,-.1,.75),(0,-.1,.95),u),roll=mix(-.55,.25,ease(u)),lens=40)
             else:J.face(up=.8,brow=.8,sad=.8,open=.15,smile=-.4,blink=max(bl(.5),ease((t-1.2)/.15)*(1-ease((t-1.9)/.2))),gaze=(.3,-3,.4));s.clouds((-9,9,-5,10,-13,9),(0,0,7.5),t+3,1.25,2.9);aim(cam,mix((.45,-1.75,1.42),(-.35,-2.15,1.05),ease(u)),mix((0,-.05,1.15),(0,-.10,.80),ease(u)),roll=mix(.2,-.12,u),lens=44)
         elif sh in('a03','a06','a07','a08'):
             vis('plane','cl',*(['bolt'] if sh=='a07' and (.05<t<.22 or .34<t<.55) else []),*(['seat'] if sh=='a08' else []));[setattr(p,'rotation_euler',(0,t*40+i,0)) for i,p in enumerate(s.prop)]
@@ -293,16 +293,16 @@ class World:
             if sh=='a10':s.stand(J,(-.1,-.1,-.02),0,head=(-.25,.5*math.sin(t*2.2),0),breath=math.sin(t*3));J.hr.pose(t=t);J.face(up=.7,brow=.6,sad=.5,gaze=(1,-3,4));aim(cam,mix((.2,-4.6,.75),(.1,-5.2,1.15),ease(u)),mix((0,0,2.5),(0,0,1.85),ease(u)),lens=26)
             elif sh=='a11':
                 y=mix(.15,-.55,ease(t/d));r=(.0,y,-.02);s.stand(J,r,0,lean=.10,side=.06*math.sin(t*4),head=(.10,.08*math.sin(t*3),.08),feet=walkfeet(r,0,t*4.2,.13),R=((-.06,-.18,1.12),(.9,-.15,.35),(0,1,0),dict(curl=.5)),L=((.10,-.20,1.06),(-.95,-.1,.15),(0,1,0),dict(curl=.55)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.006);J.face(sad=.9,frown=.3,smile=-.4,blink=bl(.5,1.4),gaze=(0,-3,1.0));aim(cam,mix((.45,-3.6,1.35),(.25,-3.2,1.38),u),(0,y*.8,1.18),lens=40)
-            else:s.stand(J,(-.25,-.35,-.02),0,head=(0,.9*math.sin(t*1.9),0),breath=math.sin(t*3));J.hr.pose(t=t,fl=.004);J.face(up=.5,sad=.8,smile=-.3);aim(cam,mix((1.0,-3.4,2.3),(1.5,-5.2,4.4),ease(u)),(-.05,.2,.9),lens=32)
+            else:s.stand(J,(-.25,-.35,-.02),0,head=(0,.9*math.sin(t*1.9),0),breath=math.sin(t*3));J.hr.pose(t=t,fl=.004);J.face(up=.5,sad=.8,smile=-.3);aim(cam,mix((.45,-3.3,2.0),(.15,-4.9,3.3),ease(u)),(-.05,.2,.9),lens=32)
         elif sh in('a13','a28'):
             vis('plane','cv');b=sh=='a28';s.mood('#A9D0DC',.8,(.5,-.4,.9),3.,'#FFE9BE');y=mix(4.5,-5,u) if not b else mix(-1.5,5,u);[setattr(p,'rotation_euler',(0,t*40+i,0)) for i,p in enumerate(s.prop)];m=M.Translation((.3 if not b else .6,y,3.3+(1.2*u if b else 0)))@Rz(0 if not b else pi)@Euler((0,.12*math.sin(t*2),0)).to_matrix().to_4x4()@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
             aim(cam,(2.6,-6.5,7.2) if not b else (-1.8,-7.2,5.6),(0,mix(.5,-1.2,u),1.2) if not b else (.2,mix(0,4,u),2.2),lens=31)
         elif sh=='a14':
-            vis('J','plane',*JN);s.banks(-.55,t);s.mood('#C4E6E2',1.,(.3,-.5,1),3.,'#FFE9B0',(1.6,-2.2,.9),190,'#FFF0D0',None,0,tgt=(0,0,1.6));wv=math.sin(t*9)*.16
+            vis('J','plane',*JN);s.banks(-.55,t);s.mood('#C4E6E2',1.,(.3,-.5,1),3.,'#FFE9B0',(-1.3,-2.5,1.0),330,'#FFF0D0',None,0,tgt=(0,0,1.6));wv=math.sin(t*9)*.16
             m=M.Translation((mix(-3.5,3.5,u),1.6,10.5))@Rz(pi/2)@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
             s.stand(J,(0,0,-.02),pi*.92,lean=-.10,head=(-.45,.1*math.sin(t*2),0),L=((.30,-.05,1.78),(.2+wv,0,1),(0,-1,0),dict(curl=.1,spread=.2)),R=((-.30,-.05,1.78),(-.2+wv,0,1),(0,-1,0),dict(curl=.1,spread=.2)));J.hr.pose(t=t,fl=.006);J.face();aim(cam,mix((.5,-2.2,.55),(.25,-2.0,.45),u),(0,.35,2.35),lens=25)
         elif sh in('a15','a23'):
-            e=sh=='a23';vis('J','bag','candy','near','far','trees','base','clr');s.banks(-.55 if not e else .5,t);day((0,0,1.2),(.9,-2.0,2.4),45);q=ease((t-.5)/.5);Rt=((-.02,-.33,1.16),(.75,-.35,.35),(-.25,.35,1),dict(curl=.45,thumb=.5))
+            e=sh=='a23';vis('J','bag','candy','water','foam','near','far','trees','base','clr');s.banks(-.55 if not e else .5,t);day((0,0,1.2),(.9,-2.0,2.4),45);q=ease((t-.5)/.5);Rt=((-.02,-.33,1.16),(.75,-.35,.35),(-.25,.35,1),dict(curl=.45,thumb=.5))
             s.stand(J,(0,0,0 if not e else -.1),0,lean=.05,head=(.42,-.03,.05),L=((.045,-.34,1.11),(-.8,-.3,.15),(.1,-.4,1),dict(curl=.55,thumb=.5)),R=((-.11,-.33,1.24),(.35,-.45,-.85) if e else (.8,-.35,.2),(.9,.2,.3) if e else (-.1,-.2,1),dict(curl=1.0 if e else .35,thumb=.7)),breath=math.sin(t*3));J.hr.pose(t=t,fl=.004)
             J.face(sad=.6+.3*e*q,brow=.3,smile=-.1-.5*e*q,blink=bl(1.6,.6),gaze=(-.02,-.38,1.15));c=V((-.01,-.43,1.19 if not e else 1.20));z0=-.1*e
             if not e:s.bag.matrix_basis=M.Translation(c+V((.0,0,z0)))@Euler((-.25,.12*math.sin(t*5),0)).to_matrix().to_4x4()
@@ -327,13 +327,13 @@ class World:
                 q=ease((t-.9)/.5);p=ease((t-1.7)/.5);s.stand(D_,(-.50,.1,.0),.25,lean=.30+.05*q,head=(.25,.15,0),L=(mix((.14,-.34,1.10),(.30,-.44,.74),q),mix((.4,-.9,.1),(.55,-.65,-.55),q),(-.3,.1,1),dict(curl=1.2,index=.02,thumb=.9)),breath=br);D_.face(smile=.6,open=.14+.2*abs(math.sin(t*6)),blink=bl(1.5),gaze=(0,mix(.2,-1.5,p),0))
                 s.stand(K_,(.50,.05,.0),-.35,lean=.15*q,head=(.25*q,-.15-.15*q,0),breath=br);K_.face(smile=.9,up=.5,blink=bl(1.1,2.6),gaze=(0,mix(.2,-1.5,p),0));s.boat((.0,mix(.9,-1.9,ease(clamp((t-.3)/3.2))),-.095),t,.30);aim(cam,mix((.45,-3.3,1.70),(.25,-3.9,1.55),ease(u)),mix((0,-.1,.80),(0,-.6,.60),ease(u)),lens=35)
         elif sh=='a20':
-            vis('model','pb');s.mood('#BFD9D2',.6,(.6,-.4,.9),2.8,'#FFE3B0',(1.2,-1.8,2.2),45,'#FFF0D8');f=ease(clamp((t-.1)/2.55))*.93*8;i=min(7,int(f));p=s.path[i].lerp(s.path[i+1],f-i);dr=s.path[i+1]-s.path[i];s.pb.matrix_basis=M.Translation((p.x,p.y,.02+.005*math.sin(t*6)))@Rz(math.atan2(dr.x,-dr.y))@M.Scale(.17,4);aim(cam,mix((.1,.15,2.1),(.25,-2.35,1.75),ease(u)),mix((-.08,.55,0),(.08,-.55,0),ease(u)),lens=38)
+            vis('model','pb');s.mood('#BFD9D2',.6,(.6,-.4,.9),2.8,'#FFE3B0',(1.2,-1.8,2.2),45,'#FFF0D8');f=ease(clamp((t-.1)/2.55))*.93*8;i=min(7,int(f));p=s.path[i].lerp(s.path[i+1],f-i);dr=s.path[i+1]-s.path[i];s.pb.matrix_basis=M.Translation((p.x,p.y,.032+.005*math.sin(t*6)))@Rz(math.atan2(dr.x,-dr.y))@M.Scale(.17,4);aim(cam,mix((.1,.15,2.1),(.25,-2.35,1.75),ease(u)),mix((-.08,.55,0),(.08,-.55,0),ease(u)),lens=38)
         elif sh in('a21','a22','a24'):
             w=.28 if sh=='a21' else mix(.45,2.1,ease(u)) if sh=='a22' else 1.1;vis('J','water','foam','pb',*JN);s.banks(w,t,.6)
             sp=.75 if sh!='a24' else .38;y=1.2-sp*t;x=.05*math.sin(t*2);r=(x,y,-.24);st=sh=='a24'
             s.stand(J,r,0,lean=.07+.16*st,side=.05*math.sin(t*4.5)*(1+st),head=(.10+.25*st,.06*math.sin(t*2),.05*math.sin(t*3)*(1+st)),feet=walkfeet(r,0,t*(5.2 if not st else 3.4),.19 if not st else .12),L=((.34,-.10+.08*math.sin(t*5),.98),(.5,-.3,-.7),(-.5,0,-1),dict(curl=.25)),R=((-.34,-.10-.08*math.sin(t*5),.98),(-.5,-.3,-.7),(.5,0,-1),dict(curl=.25)) if not st else ((-.10,-.20,1.05),(.9,-.1,.2),(0,1,0),dict(curl=.5)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.01)
             if not st:J.face(up=.3,brow=.2,smile=.1,blink=bl(.8,1.9),gaze=(0,y-1.6,0));day((0,y,1.1),(1.4,y-2.6,2.2),65,(-1.5,y+2,2.6))
-            else:J.face(sad=.9,smile=-.4,blink=.45+.5*bl(.7),gaze=(0,y-1.5,.3));s.mood('#4F7F96',.40,(-.4,.5,1),1.6,'#9CC8F0',(1.2,y-2.2,2.2),40,'#BFDCF4',(-1.4,y+1.8,2.4),90,'#7FC0F0',(0,y,1.1))
+            else:J.face(sad=.9,smile=-.4,blink=.45+.5*bl(.7),gaze=(0,y-1.5,.3));s.mood('#4F7F96',.40,(-.4,.5,1),1.6,'#9CC8F0',(1.2,y-2.2,2.2),105,'#D3E6F6',(-1.4,y+1.8,2.4),90,'#7FC0F0',(0,y,1.1))
             s.boat((.02+.06*math.sin(t*1.3),y-1.05-(.0 if sh!='a22' else .3),-.095),t,.30)
             if sh=='a21':aim(cam,(.35,y-3.5,1.20),(0,y-.35,.78),lens=35)
             elif sh=='a22':aim(cam,mix((.3,y-4.4,2.0),(.2,y-5.6,4.6),ease(u)),(0,y-.2,.55),lens=32)
@@ -345,7 +345,7 @@ class World:
                 vis('J','water','foam','canoe','hut','pb',*jn);y=mix(-1.1,-.75,ease(u));r=(.45,y,-.26);q=ease((t-1.0)/.3);s.stand(J,r,pi*.93-.12,lean=.05,head=(mix(.25,-.05,q),-.1,0),feet=walkfeet(r,pi,t*3.4,.10*(1-q)),R=((.26,-.05,.95),(0,-.3,-1),(-1,0,0),dict(curl=.3)) if 0 else None,L=(mix((.26,-.05,.90),(.20,-.45,1.28),q),mix((0,-.3,-1),(-.05,-1,.2),q),mix((-1,0,0),(-.2,0,-1),q),dict(curl=.25)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.006);J.face(up=q);s.boat((1.25,.6+.15*t,-.095),t,.30);day((1.5,1.5,.8),(0,-2.6,3),110,(3.5,6,3.5));aim(cam,mix((-.35,-4.1,1.75),(.35,-3.2,1.60),ease(u)),mix((1.25,1.0,.85),(1.75,1.8,.65),ease(u)),lens=30)
             elif sh=='a26':vis('water','foam','canoe','hut',*jn);day((w+2,3.5,1),(.5,1,3.4),150,(4.5,7.5,4));aim(cam,mix((.1,-.4,1.1),(.1,1.2,1.5),ease(u)),mix((w-.2,2.6,.4),(w+1.8,3.7,1.25),ease(u*1.3)),lens=32)
             else:
-                vis('J','hut','lg0','lg1','lg2',*jn);day((w+1.4,3.5,1),(1.6,1.6,2.4),85,(2.5,6.5,3.2));Y=-pi/2+.25;b=hx((.25,-.62,0));b.z=.05;s.sit(J,b+V((0,0,.02)),Y,t,head=(-.18,mix(-.1,-.55,ease((t-.3)/.5)),0),K=((-.095,-.36,.50),(.095,-.36,.50)),F=((-.10,-.52,.13),(.10,-.50,.13)),L=((.12,-.32,.66),(-.3,-.9,-.1),(0,0,-1),dict(curl=.4)),R=((-.12,-.32,.66),(.3,-.9,-.1),(0,0,-1),dict(curl=.4)),breath=math.sin(t*3));J.hr.pose(t=t);J.face(up=.6,brow=.8,sad=.5,smile=.6*ease((t-.8)/.5),gaze=s.lg[0].Mh.translation)
+                vis('J','hut','water','canoe','lg0','lg1','lg2',*jn);day((w+1.4,3.5,1),(1.6,1.6,2.4),85,(2.5,6.5,3.2));Y=-pi/2+.25;b=hx((.25,-.62,0));b.z=.05;s.sit(J,b+V((0,0,.02)),Y,t,head=(-.18,mix(-.1,-.55,ease((t-.3)/.5)),0),K=((-.095,-.36,.50),(.095,-.36,.50)),F=((-.10,-.52,.13),(.10,-.50,.13)),L=((.12,-.32,.66),(-.3,-.9,-.1),(0,0,-1),dict(curl=.4)),R=((-.12,-.32,.66),(.3,-.9,-.1),(0,0,-1),dict(curl=.4)),breath=math.sin(t*3));J.hr.pose(t=t);J.face(up=.6,brow=.8,sad=.5,smile=.6*ease((t-.8)/.5),gaze=s.lg[0].Mh.translation)
                 for i,(P,p0,p1) in enumerate(zip(s.lg,((-1.9,-3.0),(-1.0,-3.9),(-2.6,-2.2)),((-.62,-1.45),(.25,-2.9) if 0 else (-.95,-2.15),(-1.55,-1.25)))):
                     q=ease(t/(1.15+.15*i));l=hx((*mix(p0,p1,q),0));l.z=.02;dv=V(J.Mh.translation)-l;ya=math.atan2(dv.x,-dv.y);k=1-q;s.stand(P,l,ya,lean=.10+.12*(1-k)*(i==0),head=(.10,0,.04),feet=walkfeet(l,ya,t*7+i,.22*min(1,k*3),.05),L=(mix((.24,-.1,.95),(.16,-.45,1.10),q),mix((0,-.3,-1),(0,-1,.1),q),(-.3,0,1) if q>.5 else (-1,0,0),dict(curl=.25)) if i==0 else None);P.face(up=.7,brow=.8,sad=.3,open=.3*(i==0)*(t>.6),gaze=J.Mh.translation)
                 aim(cam,mix(hx((1.9,-4.0,1.55)),hx((1.5,-3.5,1.45)),ease(u)),hx((-.30,-1.1,1.0)),lens=27)
