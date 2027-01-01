@@ -1,0 +1,76 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:01.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}В окопе {\c&H45C1FF&}никого{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.11,0:00:01.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}нет
+Dialogue: 0,0:00:01.78,0:00:02.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Но {\c&H45C1FF&}винтовка{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.55,0:00:03.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}стреляет{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.50,0:00:04.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Галлиполи{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.29,0:00:05.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}декабрь тысяча
+Dialogue: 0,0:00:05.07,0:00:05.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}девятьсот
+Dialogue: 0,0:00:05.60,0:00:06.28,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пятнадцатого
+Dialogue: 0,0:00:06.28,0:00:06.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}года
+Dialogue: 0,0:00:06.84,0:00:07.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Больше
+Dialogue: 0,0:00:07.27,0:00:08.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}восьмидесяти
+Dialogue: 0,0:00:08.08,0:00:08.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тысяч солдат
+Dialogue: 0,0:00:08.88,0:00:09.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}должны {\c&H45C1FF&}тайно{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.69,0:00:10.18,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}уйти{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.40,0:00:10.97,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ночью
+Dialogue: 0,0:00:10.97,0:00:11.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}к {\c&H45C1FF&}кораблям{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.01,0:00:12.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А до врага
+Dialogue: 0,0:00:12.65,0:00:13.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}кое-где всего
+Dialogue: 0,0:00:13.47,0:00:14.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}десятки{\c&HFFFFFF&} метров
+Dialogue: 0,0:00:14.70,0:00:15.53,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Если {\c&H45C1FF&}стрельба{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.53,0:00:16.15,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}стихнет
+Dialogue: 0,0:00:16.15,0:00:17.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}противник поймёт
+Dialogue: 0,0:00:17.44,0:00:18.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}окопы {\c&H45C1FF&}пусты{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.69,0:00:19.85,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И пойдёт в {\c&H45C1FF&}атаку{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.00,0:00:20.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Как {\c&H45C1FF&}уйти{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.75,0:00:21.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}но продолжать
+Dialogue: 0,0:00:21.67,0:00:22.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}стрелять?{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.32,0:00:23.23,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ответ придумал
+Dialogue: 0,0:00:23.23,0:00:24.14,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}младший капрал
+Dialogue: 0,0:00:24.14,0:00:25.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Уильям {\c&H45C1FF&}Скарри{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.25,0:00:26.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ему нужны две
+Dialogue: 0,0:00:26.08,0:00:27.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}консервные {\c&H45C1FF&}банки{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.33,0:00:28.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Верхнюю он наполняет
+Dialogue: 0,0:00:28.66,0:00:29.23,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}водой{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.31,0:00:29.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Нижнюю
+Dialogue: 0,0:00:29.91,0:00:30.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пустую
+Dialogue: 0,0:00:30.50,0:00:32.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}привязывает к спусковому
+Dialogue: 0,0:00:32.08,0:00:32.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}крючку{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.77,0:00:34.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Потом пробивает в верхней
+Dialogue: 0,0:00:34.31,0:00:35.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}банке крошечную
+Dialogue: 0,0:00:35.26,0:00:35.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}дырочку{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.09,0:00:36.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И {\c&H45C1FF&}уходит{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.04,0:00:37.58,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Кап{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.78,0:00:38.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Кап{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.45,0:00:38.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Кап{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.11,0:00:39.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Нижняя банка
+Dialogue: 0,0:00:39.92,0:00:40.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}тяжелеет{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.87,0:00:41.81,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тянет крючок
+Dialogue: 0,0:00:41.95,0:00:42.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Выстрел!{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.80,0:00:43.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А солдаты уже
+Dialogue: 0,0:00:43.64,0:00:44.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}идут к {\c&H45C1FF&}берегу{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.76,0:00:45.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ботинки обмотаны
+Dialogue: 0,0:00:45.68,0:00:46.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}тканью{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.20,0:00:46.96,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}чтобы не было
+Dialogue: 0,0:00:46.96,0:00:47.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}слышно {\c&H45C1FF&}шагов{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.98,0:00:48.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Враг слышит
+Dialogue: 0,0:00:48.66,0:00:49.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}выстрелы{\c&HFFFFFF&} и думает
+Dialogue: 0,0:00:49.82,0:00:50.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}что окопы {\c&H45C1FF&}полны{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.72,0:00:51.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}людей
+Dialogue: 0,0:00:51.39,0:00:52.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}К утру последние
+Dialogue: 0,0:00:52.42,0:00:53.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}лодки{\c&HFFFFFF&} уходят
+Dialogue: 0,0:00:53.56,0:00:54.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Почти без {\c&H45C1FF&}потерь{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.83,0:00:55.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Всё решила
+Dialogue: 0,0:00:55.50,0:00:56.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}мелочь{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:01.62,S,,0,0,0,,{\pos(540,230)\fs98\fad(0,150)}Окоп пуст\N{\c&H45C1FF&}Кто стреляет?
+Dialogue: 1,0:00:03.50,0:00:06.74,S,,0,0,0,,{\pos(540,300)\fs104\fad(150,150)}{\c&H45C1FF&}Галлиполи\N{\c&HFFFFFF&}1915
+Dialogue: 1,0:00:56.30,0:00:58.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись
