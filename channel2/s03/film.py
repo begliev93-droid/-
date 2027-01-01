@@ -273,7 +273,7 @@ class World:
             else:
                 f=ease(t/1.9)*1.;s.mood('#4F6B7B',.7,(.3,-.5,1),1.3,'#DCE8F0',(3,-5,5),420,'#E4F0F6',(-4,3,1),300,'#7FB4D8',(0,0,-1));s.clouds((-9,9,-9,12,-12,7),(0,0,5),t,1.7,3.4)
                 s.pF.matrix_basis=M.Translation((-.5*f,-1.7*f,-1.3*f*f))@Euler((.55*f,-.5*f,-.2*f)).to_matrix().to_4x4();s.pB.matrix_basis=M.Translation((.6*f,1.5*f,-.5*f))@Euler((-.75*f,.6*f,.3*f)).to_matrix().to_4x4();s.seat.matrix_basis=M.Translation((.1+.4*t,-.1-.25*t,-.3-1.0*t*t*.55))@Euler((t*1.9,t*1.2,.4)).to_matrix().to_4x4()@M.Scale(.42,4)
-                aim(cam,mix((5.6,-4.2,2.4),(4.9,-3.9,1.5),u),mix((0,.1,.0),(.3,.2,-.9),ease(u)),roll=.08*math.sin(t*6),lens=23)
+                aim(cam,mix((5.6,-4.2,2.4),(4.9,-3.9,1.5),u),mix((0,-.9,-.1),(.2,-.9,-1.0),ease(u)),roll=.08*math.sin(t*6),lens=23)
         elif sh in('a04','a05'):
             vis('J','mom','seat','rows','cabin',*(['gift'] if sh=='a05' else []));s.mood('#CFE3E8',.55,(-1,-.3,.5),1.5,'#FFE9C8',(1.5,-2.2,1.9),38,'#FFF0DC',(-.45,-.4,1.3),9,'#BFE6FF',(.2,0,1));s.seat.location=(.27,0,0);Jx=(-.27,0,0);q=ease((t-.9)/.5)
             hs=lambda y:dict(L=((.10,-.30,.66),(-.3,-.9,-.1),(0,0,-1),dict(curl=.5)),R=((-.10,-.30,.66),(.3,-.9,-.1),(0,0,-1),dict(curl=.5)))
@@ -298,7 +298,7 @@ class World:
             vis('plane','cv');b=sh=='a28';s.mood('#A9D0DC',.8,(.5,-.4,.9),3.,'#FFE9BE');y=mix(4.5,-5,u) if not b else mix(-1.5,5,u);[setattr(p,'rotation_euler',(0,t*40+i,0)) for i,p in enumerate(s.prop)];m=M.Translation((.3 if not b else .6,y,3.3+(1.2*u if b else 0)))@Rz(0 if not b else pi)@Euler((0,.12*math.sin(t*2),0)).to_matrix().to_4x4()@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
             aim(cam,(2.6,-6.5,7.2) if not b else (-1.8,-7.2,5.6),(0,mix(.5,-1.2,u),1.2) if not b else (.2,mix(0,4,u),2.2),lens=31)
         elif sh=='a14':
-            vis('J','plane',*JN);s.banks(-.55,t);s.mood('#C4E6E2',1.,(.3,-.5,1),3.,'#FFE9B0',(1.6,-2.2,.9),330,'#FFF0D0',None,0,tgt=(0,0,1.6));wv=math.sin(t*9)*.16
+            vis('J','plane',*JN);s.banks(-.55,t);s.mood('#C4E6E2',1.,(.3,-.5,1),3.,'#FFE9B0',(1.6,-2.2,.9),190,'#FFF0D0',None,0,tgt=(0,0,1.6));wv=math.sin(t*9)*.16
             m=M.Translation((mix(-3.5,3.5,u),1.6,10.5))@Rz(pi/2)@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
             s.stand(J,(0,0,-.02),pi*.92,lean=-.10,head=(-.45,.1*math.sin(t*2),0),L=((.30,-.05,1.78),(.2+wv,0,1),(0,-1,0),dict(curl=.1,spread=.2)),R=((-.30,-.05,1.78),(-.2+wv,0,1),(0,-1,0),dict(curl=.1,spread=.2)));J.hr.pose(t=t,fl=.006);J.face();aim(cam,mix((.5,-2.2,.55),(.25,-2.0,.45),u),(0,.35,2.35),lens=25)
         elif sh in('a15','a23'):
