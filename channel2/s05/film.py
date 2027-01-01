@@ -225,7 +225,7 @@ class World:
             vis(*TR,*RG);s.rig(sway=.004*math.sin(t*2));s.night((0,0,1),(.9,-.9,2.6),26,(-4,.2,2.8),45);aim(cam,mix((4.6,-.55,1.95),(2.5,-.45,1.72),ease(u)),mix((-.5,-.15,1.15),(0,-.05,1.35),ease(u)),lens=27)
         elif sh in('c02','c20'):
             t0=.82 if sh=='c02' else .14;on,rc=s.shot(t,t0);vis(*TR,*RG,*(['fl'] if on else []),*(['smk'] if t>t0 else []),*(['wl'] if sh=='c20' else []));p=ease((t-t0+.12)/.12);s.rig(sink=.012+.014*p,lvl_u=.5,lvl_l=.7,pull=p,rec=rc,sway=.003*math.sin(t*5));s.night((0,0,1.4),(1.1,-.9,2.2),17,(-1.6,.5,2.5),22);k=.012*max(0,1-(t-t0)/.25)*math.sin(t*90)*(t>t0)
-            if sh=='c02':aim(cam,mix((1.55,-.75,1.62),(1.30,-.55,1.52),ease(u)),(0,.12,1.36+k),lens=30)
+            if sh=='c02':aim(cam,mix((1.62,-.72,2.22),(1.42,-.58,2.12),ease(u)),(0,.33,1.36+k),lens=27)
             else:aim(cam,mix((-1.42,-.62,1.80),(-1.32,-.58,1.77),u),(0,.30,1.47+k),lens=27)
         elif sh in('c03','c05'):
             vis('coast','far','boats',*SKY);s.night((0,6,2),None,0,None,0,ws=.95,sun=(-.45,-.55,.6),se=2.3)
