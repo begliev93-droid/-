@@ -1,0 +1,83 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.04,0:00:01.18,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Коня спрашивают
+Dialogue: 0,0:00:01.18,0:00:02.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сколько будет три
+Dialogue: 0,0:00:02.30,0:00:03.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}плюс четыре
+Dialogue: 0,0:00:03.20,0:00:04.05,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И он стучит
+Dialogue: 0,0:00:04.05,0:00:05.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}копытом ровно
+Dialogue: 0,0:00:05.04,0:00:05.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}семь{\c&HFFFFFF&} раз
+Dialogue: 0,0:00:05.95,0:00:06.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Германия
+Dialogue: 0,0:00:06.72,0:00:07.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}начало двадцатого
+Dialogue: 0,0:00:07.94,0:00:08.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}века
+Dialogue: 0,0:00:08.42,0:00:09.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Коня зовут {\c&H45C1FF&}Ганс{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.82,0:00:10.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он складывает
+Dialogue: 0,0:00:10.88,0:00:12.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}вычитает и называет
+Dialogue: 0,0:00:12.16,0:00:12.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}дату
+Dialogue: 0,0:00:12.62,0:00:13.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Хозяин
+Dialogue: 0,0:00:13.19,0:00:14.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}бывший учитель
+Dialogue: 0,0:00:14.24,0:00:14.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}уверен
+Dialogue: 0,0:00:14.92,0:00:15.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}животное можно
+Dialogue: 0,0:00:15.82,0:00:16.90,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}научить {\c&H45C1FF&}думать{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.86,0:00:17.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Комиссия ищет
+Dialogue: 0,0:00:17.88,0:00:19.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}обман{\c&HFFFFFF&} и не находит
+Dialogue: 0,0:00:19.38,0:00:20.25,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Конь отвечает
+Dialogue: 0,0:00:20.25,0:00:21.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}даже без {\c&H45C1FF&}хозяина{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.43,0:00:22.36,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тогда за дело
+Dialogue: 0,0:00:22.36,0:00:23.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}берётся {\c&H45C1FF&}психолог{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.49,0:00:24.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Оскар Пфунгст
+Dialogue: 0,0:00:24.50,0:00:25.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он закрывает
+Dialogue: 0,0:00:25.19,0:00:25.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Гансу {\c&H45C1FF&}обзор{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.95,0:00:26.96,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}чтобы тот не видел
+Dialogue: 0,0:00:26.96,0:00:27.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}человека
+Dialogue: 0,0:00:27.56,0:00:27.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}который
+Dialogue: 0,0:00:27.99,0:00:28.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}спрашивает
+Dialogue: 0,0:00:28.68,0:00:30.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И гений {\c&H45C1FF&}исчезает{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.27,0:00:31.35,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Когда конь {\c&H45C1FF&}видит{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.35,0:00:32.09,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}человека
+Dialogue: 0,0:00:32.09,0:00:32.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}он прав почти
+Dialogue: 0,0:00:32.98,0:00:34.06,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в {\c&H45C1FF&}девяти{\c&HFFFFFF&} случаях
+Dialogue: 0,0:00:34.06,0:00:34.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}из {\c&H45C1FF&}десяти{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.80,0:00:35.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Когда не {\c&H45C1FF&}видит{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.84,0:00:37.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}два{\c&HFFFFFF&} раза из {\c&H45C1FF&}тридцати{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.30,0:00:37.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пяти
+Dialogue: 0,0:00:37.76,0:00:38.73,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Пфунгст начинает
+Dialogue: 0,0:00:38.73,0:00:39.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}следить уже не за
+Dialogue: 0,0:00:39.75,0:00:40.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}конём
+Dialogue: 0,0:00:40.24,0:00:41.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а за {\c&H45C1FF&}людьми{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.01,0:00:42.00,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И замечает
+Dialogue: 0,0:00:42.00,0:00:43.25,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пока {\c&H45C1FF&}Ганс{\c&HFFFFFF&} стучит
+Dialogue: 0,0:00:43.25,0:00:44.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}человек {\c&H45C1FF&}напряжён{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.34,0:00:45.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и чуть {\c&H45C1FF&}наклонён{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.48,0:00:46.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}На верном ударе
+Dialogue: 0,0:00:46.46,0:00:47.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}его {\c&H45C1FF&}голова{\c&HFFFFFF&} едва
+Dialogue: 0,0:00:47.45,0:00:47.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}заметно
+Dialogue: 0,0:00:47.94,0:00:48.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}поднимается{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.80,0:00:49.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Конь {\c&H45C1FF&}видит{\c&HFFFFFF&} это
+Dialogue: 0,0:00:49.80,0:00:51.18,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и {\c&H45C1FF&}останавливается{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.15,0:00:52.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Люди {\c&H45C1FF&}подсказывали{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.26,0:00:53.06,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ответ и сами
+Dialogue: 0,0:00:53.06,0:00:54.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}об этом не {\c&H45C1FF&}знали{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.24,0:00:55.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Считать конь не умел
+Dialogue: 0,0:00:55.80,0:00:56.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Зато он читал
+Dialogue: 0,0:00:56.70,0:00:57.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}людей{\c&HFFFFFF&} {\c&H45C1FF&}лучше{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.64,0:00:58.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}чем они сами
+Dialogue: 0,0:00:58.47,0:00:58.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}себя
+Dialogue: 0,0:00:58.95,0:00:59.73,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Всё решила
+Dialogue: 0,0:00:59.73,0:01:00.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}мелочь{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:03.05,S,,0,0,0,,{\pos(540,230)\fs98\fad(0,150)}Как конь\N{\c&H45C1FF&}решал примеры
+Dialogue: 1,0:00:05.95,0:00:08.32,S,,0,0,0,,{\pos(540,300)\fs110\fad(150,150)}{\c&H45C1FF&}Берлин\N{\c&HFFFFFF&}1904
+Dialogue: 1,0:01:00.35,0:01:02.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись
+Dialogue: 1,0:00:03.40,0:00:03.75,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}1
+Dialogue: 1,0:00:03.75,0:00:04.09,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}2
+Dialogue: 1,0:00:04.09,0:00:04.43,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}3
+Dialogue: 1,0:00:04.43,0:00:04.78,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}4
+Dialogue: 1,0:00:04.78,0:00:05.12,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}5
+Dialogue: 1,0:00:05.12,0:00:05.47,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}6
+Dialogue: 1,0:00:05.47,0:00:05.84,S,,0,0,0,,{\pos(540,420)\fs300\fad(0,150)}7
