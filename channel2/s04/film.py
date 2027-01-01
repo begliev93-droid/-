@@ -185,7 +185,7 @@ class World:
                 PP(A,(-.27,-.1,hop),.16,head=(-.05,.0 if e else .35,.05),R=up,L=((.30,-.10,1.0),(.2,-.5,-.8),(-1,0,0),fl),breath=br);h=A.hand[0].e.matrix_basis;s.pen.matrix_basis=h@M.Translation((.0,.045,-.10))@M.Rotation(.25,4,'Y')@M.Rotation(pi/2,4,'X')@M.Scale(1.5,4)
                 PP(N,(.30,-.05,hop*.8),-.16,head=(-.05,0 if e else -.35,-.05),L=((.22,-.20,1.44),(wv if e else .1,-.15,1),(-.1,-1,.1),dict(curl=.1 if e else 1.3,thumb=.1 if e else .9,spread=.2 if e else 0)),breath=br)
                 for P,o in((A,N),(N,A)):P.face(smile=1,brow=.7,up=.5,open=0 if e else .5,blink=bl(.9 if P is A else .5),gaze=(0,-3,1.4) if e else o.Mh.translation)
-                aim(cam,mix((.05,-3.0,1.52),(0,-2.7,1.5),ease(u)),(0,0,1.36),lens=35)
+                aim(cam,mix((.05,-3.1,1.52),(0,-2.9,1.5),ease(u)),(0,0,1.34),lens=45)
         elif sh in('b03','b13','b14'):
             vis('stars','earth',*(['moonb','lm'] if sh=='b03' else ['ground','lm']))
             if sh=='b03':
