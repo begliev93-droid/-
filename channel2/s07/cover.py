@@ -4,7 +4,7 @@ from film import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
 sc=reset(W,W*16//9,N,world='#A8D0D6',strength=.55);sc.cycles.use_adaptive_sampling=False;sc.view_settings.exposure=.2;sc.render.image_settings.file_format='PNG';cam=camera();cs=World()
 for _ in (0,1):
-    cs.frame('e14',.02,.84,cam);vis(*(set(G)&{'field','sky','berm','lew','M1','M2','S'}));cs.gun();cs.S.pose(root=(-.42,-2.05,0),head=(.02,-.50,1.66),hr=.16,lid=.20);cs.crew(0,K=dict(head=(.0,-.05,0),lean=.10),A=dict(head=(-.05,-.35,0)));g=(-.45,-2.2,1.5);cs.M1.face(up=.7,brow=.9,sad=.5,open=.16,gaze=g);cs.M2.face(up=.8,brow=.8,open=.3,gaze=g);cs.day((0,-1.2,1.2),sun=(.35,-.75,.6));aim(cam,(.05,-4.75,1.62),(.06,-1.2,1.33),lens=42)
+    cs.frame('e14',.02,.84,cam);vis(*(set(G)&{'field','sky','berm','lew','M1','M2','S'}));cs.gun();cs.S.pose(root=(-.37,-2.05,0),head=(.02,-.50,1.66),hr=.16,lid=.20);cs.crew(0,K=dict(head=(.0,-.05,0),lean=.10),A=dict(head=(-.05,-.35,0)));g=(-.45,-2.2,1.5);cs.M1.face(up=.7,brow=.9,sad=.5,open=.16,gaze=g);cs.M2.face(up=.8,brow=.8,open=.3,gaze=g);cs.day((0,-1.2,1.2),sun=(.35,-.75,.6));aim(cam,(-.02,-5.0,1.62),(-.03,-1.2,1.33),lens=41)
 cam.data.dof.use_dof=False
 sc.render.filepath=OUT+'.raw.png';bpy.ops.render.render(write_still=True)
 CR,YE,DK=(255,246,226),(255,193,69),(10,28,33)
