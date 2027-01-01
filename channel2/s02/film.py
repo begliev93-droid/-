@@ -115,7 +115,7 @@ class Yard:
                 r,c=divmod(i,cols);rows=(n-1)//cols+1;e=empty(E,((c-(cols-1)/2)*sz*2.75*kx,0,z-(r-(rows-1)/2)*sz*2.95));P=[(math.sin(a)*sz*(1-.12*(abs(a)>2)),0,math.cos(a)*sz*1.12) for a in[-2.45+.49*i_ for i_ in range(11)]]
                 L.append((e,tube(P,sz*.17,gold,par=e,rad=[.8]+[1]*9+[.8]),tube(P,sz*.15,dk,par=e,rad=[.8]+[1]*9+[.8])))
             return E,L
-        s.q10=grp('q10',lambda:shoes(10,2,.145,1.95,1.35));s.q35=grp('q35',lambda:shoes(35,5,.102,1.95))
+        s.q10=grp('q10',lambda:shoes(10,2,.140,2.02,1.35));s.q35=grp('q35',lambda:shoes(35,5,.100,2.02))
     def dust(s,t,hits,c=(-.15,-.56)):
         for i,(o,(a,v,k)) in enumerate(zip(s.pf,s.pr)):
             q=[t-h for h in hits if 0<=t-h<.30]
@@ -128,7 +128,7 @@ class Yard:
             vis('horse','O','hO','bd','t3+4','t=');bd(.66,-.45,1.74,-.08);q=ease((t-1.3)/.6);hp=tap(t,[3.4],.3)
             h.pose(neck=(.02+.03*math.sin(t*1.6),.10-.16*q),head=(.02+.05*math.sin(t*2.1),.12-.30*q+.08*math.sin(t*1.3),.10*math.sin(t*1.1)),bob=br,t=t,tail=.1*math.sin(t*1.5),ears=(.05+.1*math.sin(t*3),.0));h.face(look=(-.15+.35*q if t>.9 else .3,0),up=.5,blink=bl(.55,2.1),smile=.5)
             PP(s.O,(-.12,-2.62,0),z-.02,lean=.05,head=(.0,-.15,.05*math.sin(t*3)),R=((-.12,-.52,1.30+.03*math.sin(t*5)),(.35,-1,.35),(.9,.3,.1),dict(curl=1.3,index=.05,thumb=.9)),breath=math.sin(t*2));s.O.face(gaze=h.Mh.translation)
-            aim(cam,mix((.66,-4.75,1.80),(.55,-4.35,1.80),ease(u)),mix((.13,-.9,1.60),(.13,-.9,1.62),u),lens=36)
+            aim(cam,mix((.66,-4.85,1.84),(.50,-4.10,1.82),ease(u)),mix((.15,-.9,1.62),(.17,-.9,1.68),u),lens=39)
         elif sh in('s02','s17b'):
             vis('horse','dust');H=HITS if sh=='s02' else [49.95,50.30];at=abs_t;k=tap(at,H)
             if sh=='s17b':k=max(k,.62*ease((at-50.38)/.2)*(1-ease((at-50.95)/.25)))
@@ -146,7 +146,7 @@ class Yard:
         elif sh=='s06':
             vis('horse','O','hO','bd','t3+4');bd(1.25,.2,1.75,-.25);q=ease((t-1.9)/.5);sr=math.sin(t*3.2)
             h.pose(root=(-.34,0,0),neck=(.05,.12),head=(.08,.10,.10+.04*math.sin(t*1.7)),bob=br,t=t,ears=(.1,.3));h.face(look=(.25,0),half=.25+.35*max(0,sr*.5+.5)*(t<2),smile=1,blink=bl(2.4))
-            PP(s.O,(.42,-1.62,0),-.12,side=-.03,head=(-.06*q,.35*(1-q)-.05,.05),R=((-.33,-.05+.03*sr,1.47+.05*sr),(-.95,-.1,.25),(-.15,.75,-.2),dict(curl=.2,thumb=.2)),L=(mix((.20,-.25,1.02),(.20,-.40,1.34),q),(-.1,-.3,1),(-.9,-.1,0),dict(curl=mix(.9,1.25,q),index=mix(.9,.02,q),thumb=.9)),breath=math.sin(t*2));s.O.face(smile=.8,brow=.5*q,gaze=(0,-4.5,1.6) if q>.5 else h.Mh.translation,blink=bl(.9,2.0))
+            PP(s.O,(.42,-1.62,0),-.12,side=-.03,head=(-.06*q,.35*(1-q)-.05,.05),R=((-.40,-.03+.03*sr,1.45+.05*sr),(-.95,-.1,.25),(-.15,.75,-.2),dict(curl=.2,thumb=.2)),L=(mix((.20,-.25,1.02),(.20,-.40,1.34),q),(-.1,-.3,1),(-.9,-.1,0),dict(curl=mix(.9,1.25,q),index=mix(.9,.02,q),thumb=.9)),breath=math.sin(t*2));s.O.face(smile=.8,brow=.5*q,gaze=(0,-4.5,1.6) if q>.5 else h.Mh.translation,blink=bl(.9,2.0))
             aim(cam,mix((.30,-4.35,1.62),(.22,-3.75,1.62),ease(u)),(.06,-1.5,1.50),lens=42)
         elif sh=='s07':
             vis('horse','A','B','hAd','hBd','lens');q=math.sin(t*1.5);h.pose(neck=(.10,.10*q),head=(.10,.22+.05*q,.08),bob=br,t=t,ears=(.5,-.1));h.face(look=(.45,-.15),up=.5+.3*(t>1.3),smile=-.3,blink=bl(.7,1.25))
@@ -158,14 +158,14 @@ class Yard:
             h.pose(legs=leg(k),neck=(.06,0),head=(.03+.03*math.sin(t*3),0,0),bob=br-.006*k,t=t,tail=.2*math.sin(t*2));h.face(look=(-.1,.05),blink=bl(1.3),up=.3)
             if e:
                 q=ease((t-1.7)/.9);PP(s.A,(0,-2.62,0),z,lean=.04+.26*q,head=(.10+.16*q,0,0),L=((.13,-.16,.98+.03*q),(-.2,-.5,-.4),(-1,0,0),dict(curl=1.45,thumb=1)),R=((-.13,-.16,.98+.03*q),(.2,-.5,-.4),(1,0,0),dict(curl=1.45,thumb=1)),breath=math.sin(t*5)*.8);s.A.face(gaze=(-.15,-.6,.15),frown=.7*q,smile=-.4*q,up=.3)
-                aim(cam,mix((5.0,-2.5,1.40),(4.1,-2.5,1.38),ease(u)),mix((0,-1.45,1.08),(0,-1.70,1.08),ease(u)),lens=34)
+                aim(cam,mix((4.9,-2.4,1.40),(3.5,-2.5,1.36),ease(u)),mix((0,-1.45,1.08),(0,-1.66,1.06),ease(u)),lens=34)
             else:
                 PP(s.A,(0,-2.62,0),z,lean=.03,head=(.03,0,0),L=((.12,-.38,1.12),(-.1,-1,.3),(-.3,0,1),dict(curl=.25)),breath=math.sin(t*2));s.A.face(gaze=h.Mh.translation,brow=.4,smile=.3)
                 aim(cam,mix((5.1,-3.0,1.55),(4.9,-2.2,1.5),ease(u)),(0,-1.42,1.12),lens=31)
         elif sh=='s09':
             vis('horse','F','nb');q=ease(t/1.25);y=mix(-1.9,-2.75,q);w=1-ease((t-1.1)/.25);h.pose(root=(-.75,.9,0),yaw=.35,neck=(.1,0),bob=br,t=t);h.face(look=(.1,0),blink=bl(1.6))
-            g=ease((t-1.35)/.3)-ease((t-2.35)/.35);root=(.05,y,.012*abs(math.sin(t*6))*w);R=mix((-.20,-.10+.12*math.sin(t*6)*w,.88),(-.055,-.215,1.545),g)
-            PP(s.F,root,0,head=(.04-.06*g,.05*math.sin(t*2),.03),lean=.03,feet=walkfeet(root,0,t*6,.20*w),R=(R,mix((0,-.2,-1),(.25,.25,1),g),mix((1,0,0),(.4,.9,0),g),dict(curl=.35+.85*g,index=.35-.25*g,thumb=.4)),L=((.10,-.22,1.10),(-.75,-.25,.45),(0,1,.15),dict(curl=.55,thumb=.6)),breath=math.sin(t*2));s.F.face(gaze=(0,-5.5,1.6),smile=.35,brow=.35*g,frown=.25*(1-g),blink=bl(.5,1.85))
+            g=ease((t-1.35)/.3)-ease((t-2.35)/.35);root=(.05,y,.012*abs(math.sin(t*6))*w);R=mix((-.20,-.10+.12*math.sin(t*6)*w,.88),(-.035,-.215,1.335),g)
+            PP(s.F,root,0,head=(.04-.06*g,.05*math.sin(t*2),.03),lean=.03,feet=walkfeet(root,0,t*6,.10*w),R=(R,mix((0,-.2,-1),(.25,.25,1),g),mix((1,0,0),(.4,.9,0),g),dict(curl=.35+.85*g,index=.35-.25*g,thumb=.4)),L=((.10,-.22,1.10),(-.75,-.25,.45),(0,1,.15),dict(curl=.55,thumb=.6)),breath=math.sin(t*2));s.F.face(gaze=(0,-5.5,1.6),smile=.35,brow=.35*g,frown=.25*(1-g),blink=bl(.5,1.85))
             aim(cam,mix((.25,-4.9,1.55),(.12,-4.55,1.60),ease(u)),(0,y,1.48),lens=46)
         elif sh in('s10','s10b'):
             x=mix(-2.5,0,ease((t-.10)/1.75)) if sh=='s10' else 0;mv=clamp((1.85-t)/.2) if sh=='s10' else 0;s.scr.matrix_basis=M.Translation((x,-1.98,0))@M.Rotation(.01*math.sin(t*20)*mv,4,'Y');P0=(x-1.22,-1.98,.01*abs(math.sin(t*7))*mv);q=ease((t-.9)/.8) if sh=='s10' else 1
@@ -195,7 +195,7 @@ class Yard:
         elif sh=='s18':
             vis('O','hO','A','hA','B','hB');g=ease((t-2.15)/.3)
             for i,(P,x) in enumerate(((s.A,-.60),(s.O,0),(s.Bm,.60))):
-                q=ease((t-.75-.12*i)/.45);PP(P,(x*1.0,-2.7+(.12 if i==1 else 0),0),z+(-.0),lean=mix(.20,.03,q),head=(mix(.30,-.05,q),(0,0,0)[i]+g*(-.55,0,.55)[i]*-1,.04*math.sin(t*2+i)),breath=math.sin(t*2+i),L=(mix((.12,-.16,.98),(.34,-.24,1.14),g),mix((-.2,-.5,-.4),(.7,-.5,.2),g),mix((-1,0,0),(0,0,1),g),dict(curl=mix(1.3,.2,g))),R=(mix((-.12,-.16,.98),(-.34,-.24,1.14),g),mix((.2,-.5,-.4),(-.7,-.5,.2),g),mix((1,0,0),(0,0,1),g),dict(curl=mix(1.3,.2,g))))
+                q=ease((t-.75-.12*i)/.45);PP(P,(x*1.0,-2.7+(.12 if i==1 else 0),0),z+(-.0),lean=mix(.09,.02,q),head=(mix(.36,-.05,q),(0,0,0)[i]+g*(-.55,0,.55)[i]*-1,.04*math.sin(t*2+i)),breath=math.sin(t*2+i),L=(mix((.12,-.16,.98),(.34,-.24,1.14),g),mix((-.2,-.5,-.4),(.7,-.5,.2),g),mix((-1,0,0),(0,0,1),g),dict(curl=mix(1.3,.2,g))),R=(mix((-.12,-.16,.98),(-.34,-.24,1.14),g),mix((.2,-.5,-.4),(-.7,-.5,.2),g),mix((1,0,0),(0,0,1),g),dict(curl=mix(1.3,.2,g))))
                 P.face(gaze=(0,-1.0,mix(.3,1.5,q)) if g<.5 or i==1 else (0,-2.6,1.5),frown=.5*(1-q),brow=.8*g+.3*q,up=.3*g,sad=.4*g,smile=-.2,blink=bl(.7+.1*i,2.15))
             aim(cam,mix((-.25,1.15,1.62),(.05,.75,1.60),ease(u)),(0,-2.7,1.42),lens=40)
         elif sh=='s19':
@@ -210,6 +210,8 @@ class Yard:
             h.pose(root=(0,-.05,0),neck=(.02,0),head=(-.02+.06*math.sin(t*4),.06*math.sin(t*1.5),.09*math.sin(t*2.2)),bob=br,t=t,ears=(.35,.35));h.face(up=.5,smile=1,blink=bl(.9,2.3),look=(0,0))
             PP(s.O,(-.57,-1.0,0),.18,side=.03*math.sin(t*3),head=(0,.0,.07),R=((-.24,-.20,1.42+.02*q),(-.15+wv,-.1,1),(.1,-1,.1),dict(curl=.12,thumb=.1,spread=.2)),breath=math.sin(t*2));PP(s.F,(.57,-1.0,0),-.18,side=-.03*math.sin(t*3),head=(0,0,-.07),L=((.24,-.20,1.46+.02*q),(.15-wv,-.1,1),(-.1,-1,.1),dict(curl=.12,thumb=.1,spread=.2)),breath=math.sin(t*2));[P.face(smile=1,brow=.4,gaze=(0,-4.5,1.6),blink=bl(b_)) for P,b_ in((s.O,1.3),(s.F,.6))]
             aim(cam,mix((.15,-4.85,1.66),(0,-4.5,1.66),ease(u)),(0,-.9,1.52),lens=37)
+        if sh in('s01','s04','s05','s06','s07','s09','s11','s19','s21'):
+            for o in h.tail:o.hide_render=True
 if __name__=='__main__':
     mode,out=sys.argv[1:3];want=sys.argv[3:] or [x[0] for x in S];os.makedirs(out,exist_ok=True);W=324 if mode=='still' else int(os.environ.get('W','576'))
     sc=reset(W,W*16//9,8 if mode=='still' else int(os.environ.get('SPP','6')),world='#A8D0D6',strength=.55);sc.cycles.use_adaptive_sampling=False;cam=camera();cs=Yard()
