@@ -1,0 +1,68 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:01.35,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}У инженера в кармане
+Dialogue: 0,0:00:01.35,0:00:02.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}растаял {\c&H45C1FF&}шоколад{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.60,0:00:03.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И теперь эта
+Dialogue: 0,0:00:03.27,0:00:04.21,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}случайность стоит
+Dialogue: 0,0:00:04.21,0:00:05.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}у вас на {\c&H45C1FF&}кухне{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.45,0:00:06.21,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Америка{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.28,0:00:07.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тысяча девятьсот
+Dialogue: 0,0:00:07.19,0:00:08.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сороковые годы
+Dialogue: 0,0:00:08.28,0:00:09.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Перси Спенсер
+Dialogue: 0,0:00:09.10,0:00:10.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}работает с {\c&H45C1FF&}радарами{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.47,0:00:11.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он стоит рядом
+Dialogue: 0,0:00:11.30,0:00:12.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}с включённым
+Dialogue: 0,0:00:12.01,0:00:12.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}прибором и вдруг
+Dialogue: 0,0:00:12.95,0:00:13.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}чувствует
+Dialogue: 0,0:00:13.74,0:00:14.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в кармане что-то
+Dialogue: 0,0:00:14.68,0:00:15.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}липкое{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.43,0:00:16.03,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Шоколадка
+Dialogue: 0,0:00:16.03,0:00:17.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}превратилась в {\c&H45C1FF&}кашу{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.54,0:00:18.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Но вокруг совсем
+Dialogue: 0,0:00:18.60,0:00:19.13,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}не {\c&H45C1FF&}жарко!{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.25,0:00:20.21,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Другой бы просто
+Dialogue: 0,0:00:20.21,0:00:21.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}почистил одежду
+Dialogue: 0,0:00:21.31,0:00:21.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А Спенсер
+Dialogue: 0,0:00:21.95,0:00:22.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}приносит зёрна
+Dialogue: 0,0:00:22.92,0:00:23.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}кукурузы{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.80,0:00:25.00,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Подносит к прибору
+Dialogue: 0,0:00:25.07,0:00:26.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Хлоп!{\c&HFFFFFF&} {\c&H45C1FF&}Хлоп!{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.51,0:00:26.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}По всей
+Dialogue: 0,0:00:26.95,0:00:27.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}лаборатории летит
+Dialogue: 0,0:00:27.93,0:00:28.54,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}попкорн{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.66,0:00:29.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Потом берёт {\c&H45C1FF&}яйцо{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.01,0:00:31.06,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Оно {\c&H45C1FF&}дрожит{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.06,0:00:31.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}дрожит..{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.13,0:00:33.33,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и {\c&H45C1FF&}взрывается!{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.51,0:00:34.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Спенсер понимает
+Dialogue: 0,0:00:34.89,0:00:35.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}невидимые {\c&H45C1FF&}волны{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.92,0:00:36.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}нагревают еду
+Dialogue: 0,0:00:36.82,0:00:37.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}изнутри{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.61,0:00:39.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он направляет их в металлическую
+Dialogue: 0,0:00:39.31,0:00:39.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}коробку{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.95,0:00:40.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Так появляется
+Dialogue: 0,0:00:40.91,0:00:41.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}микроволновка{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.10,0:00:42.85,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Только первая
+Dialogue: 0,0:00:42.85,0:00:44.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}была ростом с {\c&H45C1FF&}человека{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.08,0:00:44.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и весила больше
+Dialogue: 0,0:00:44.94,0:00:45.36,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}трёхсот{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.36,0:00:46.18,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}килограммов
+Dialogue: 0,0:00:46.32,0:00:47.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А сегодня она помещается
+Dialogue: 0,0:00:47.71,0:00:48.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}на кухонной
+Dialogue: 0,0:00:48.37,0:00:48.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}полке{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.99,0:00:50.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Всё началось с липкого
+Dialogue: 0,0:00:50.47,0:00:51.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}кармана{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.32,0:00:51.90,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А что бы
+Dialogue: 0,0:00:51.90,0:00:52.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сделали вы?
+Dialogue: 0,0:00:52.72,0:00:53.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Постирали{\c&HFFFFFF&} или
+Dialogue: 0,0:00:53.72,0:00:54.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}проверили?{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.40,S,,0,0,0,,{\pos(540,230)\fs100\fad(0,150)}Почему{\c&H45C1FF&}\Nрастаял шоколад?
+Dialogue: 1,0:00:05.45,0:00:08.04,S,,0,0,0,,{\pos(540,230)\fs110\fad(150,150)}{\c&H45C1FF&}США\N{\c&HFFFFFF&}1940-е
+Dialogue: 1,0:00:54.54,0:00:56.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись

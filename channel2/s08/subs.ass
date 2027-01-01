@@ -1,0 +1,73 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:00.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Компьютер
+Dialogue: 0,0:00:00.68,0:00:01.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сообщает
+Dialogue: 0,0:00:01.49,0:00:02.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}на нас летит
+Dialogue: 0,0:00:02.26,0:00:03.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}ядерная{\c&HFFFFFF&} ракета
+Dialogue: 0,0:00:03.50,0:00:04.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А офицер ему не {\c&H45C1FF&}верит{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.23,0:00:06.15,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тысяча девятьсот
+Dialogue: 0,0:00:06.15,0:00:06.79,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}восемьдесят
+Dialogue: 0,0:00:06.79,0:00:07.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}третий год
+Dialogue: 0,0:00:07.61,0:00:08.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Ночь{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.24,0:00:09.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Секретный {\c&H45C1FF&}бункер{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.16,0:00:09.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}под Москвой
+Dialogue: 0,0:00:10.04,0:00:10.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Дежурит
+Dialogue: 0,0:00:10.52,0:00:11.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}подполковник
+Dialogue: 0,0:00:11.31,0:00:12.51,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Станислав {\c&H45C1FF&}Петров{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.54,0:00:13.23,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он следит за
+Dialogue: 0,0:00:13.23,0:00:13.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}спутниками
+Dialogue: 0,0:00:14.07,0:00:14.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Вдруг воет
+Dialogue: 0,0:00:14.82,0:00:15.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}сирена{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.53,0:00:16.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Экран горит
+Dialogue: 0,0:00:16.20,0:00:16.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}красным{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.98,0:00:17.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Пуск{\c&HFFFFFF&} ракеты!
+Dialogue: 0,0:00:18.10,0:00:19.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Потом {\c&H45C1FF&}вторая{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.17,0:00:19.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Третья{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.88,0:00:20.73,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Четвёртая{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.73,0:00:21.36,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Пятая{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.47,0:00:22.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Компьютер уверен
+Dialogue: 0,0:00:22.71,0:00:23.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}это {\c&H45C1FF&}нападение{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.75,0:00:24.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}На решение есть
+Dialogue: 0,0:00:24.67,0:00:25.59,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}всего несколько
+Dialogue: 0,0:00:25.59,0:00:26.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}минут{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.13,0:00:26.81,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Если {\c&H45C1FF&}Петров{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.81,0:00:27.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}подтвердит атаку
+Dialogue: 0,0:00:27.91,0:00:28.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в ответ могут
+Dialogue: 0,0:00:28.70,0:00:29.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}полететь другие
+Dialogue: 0,0:00:29.60,0:00:30.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ракеты
+Dialogue: 0,0:00:30.23,0:00:31.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Но его смущает
+Dialogue: 0,0:00:31.04,0:00:31.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}одна {\c&H45C1FF&}деталь{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.96,0:00:33.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ракет всего {\c&H45C1FF&}пять{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.44,0:00:34.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Кто начинает
+Dialogue: 0,0:00:34.30,0:00:35.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ядерную {\c&H45C1FF&}войну{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.22,0:00:36.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пятью ракетами?
+Dialogue: 0,0:00:36.22,0:00:36.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Их были бы
+Dialogue: 0,0:00:36.87,0:00:37.40,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}сотни{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.56,0:00:38.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Петров{\c&HFFFFFF&} берёт
+Dialogue: 0,0:00:38.26,0:00:39.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}трубку и докладывает
+Dialogue: 0,0:00:39.64,0:00:40.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тревога {\c&H45C1FF&}ложная{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.74,0:00:41.59,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Теперь остаётся
+Dialogue: 0,0:00:41.59,0:00:42.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}только {\c&H45C1FF&}ждать{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.60,0:00:43.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Минута
+Dialogue: 0,0:00:43.49,0:00:44.32,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ещё одна
+Dialogue: 0,0:00:44.52,0:00:45.62,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Радары {\c&H45C1FF&}молчат{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.71,0:00:47.25,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Никаких ракет не было
+Dialogue: 0,0:00:47.38,0:00:48.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Что же увидел
+Dialogue: 0,0:00:48.39,0:00:48.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}спутник?{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.14,0:00:50.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Солнечный {\c&H45C1FF&}свет{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.11,0:00:51.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}который отразился
+Dialogue: 0,0:00:51.10,0:00:51.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}от {\c&H45C1FF&}облаков{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.97,0:00:52.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Машина увидела
+Dialogue: 0,0:00:52.94,0:00:53.51,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}войну{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.63,0:00:54.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А человек просто
+Dialogue: 0,0:00:54.64,0:00:55.83,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}посчитал до {\c&H45C1FF&}пяти{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:03.20,S,,0,0,0,,{\pos(540,230)\fs104\fad(0,150)}{\c&H45C1FF&}Тревога:\N{\c&HFFFFFF&}летит ракета
+Dialogue: 1,0:00:05.23,0:00:08.07,S,,0,0,0,,{\pos(540,230)\fs120\fad(150,150)}{\c&H45C1FF&}1983
+Dialogue: 1,0:00:55.97,0:00:57.40,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись

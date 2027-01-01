@@ -1,0 +1,71 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:01.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Солдаты с пулемётами
+Dialogue: 0,0:00:01.42,0:00:02.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}проиграли{\c&HFFFFFF&} {\c&H45C1FF&}птицам{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.87,0:00:03.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И это не шутка
+Dialogue: 0,0:00:04.08,0:00:04.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Австралия{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.93,0:00:05.76,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тысяча девятьсот
+Dialogue: 0,0:00:05.76,0:00:06.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тридцать второй
+Dialogue: 0,0:00:06.55,0:00:06.91,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}год
+Dialogue: 0,0:00:07.02,0:00:08.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}На поля фермеров
+Dialogue: 0,0:00:08.11,0:00:09.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}приходят страусы
+Dialogue: 0,0:00:09.19,0:00:09.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}эму{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.73,0:00:10.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Их двадцать
+Dialogue: 0,0:00:10.68,0:00:11.35,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}тысяч{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.47,0:00:12.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Птицы топчут
+Dialogue: 0,0:00:12.31,0:00:13.41,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пшеницу и {\c&H45C1FF&}ломают{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.41,0:00:14.05,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}заборы
+Dialogue: 0,0:00:14.12,0:00:15.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Фермеры просят о
+Dialogue: 0,0:00:15.10,0:00:15.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}помощи
+Dialogue: 0,0:00:15.65,0:00:16.12,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и к ним
+Dialogue: 0,0:00:16.12,0:00:17.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}приезжает {\c&H45C1FF&}армия{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.34,0:00:17.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Майор
+Dialogue: 0,0:00:17.88,0:00:18.81,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}два солдата
+Dialogue: 0,0:00:18.81,0:00:20.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}два {\c&H45C1FF&}пулемёта{\c&HFFFFFF&} и десять
+Dialogue: 0,0:00:20.22,0:00:21.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}тысяч{\c&HFFFFFF&} {\c&H45C1FF&}патронов{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.51,0:00:22.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Впереди огромная
+Dialogue: 0,0:00:22.74,0:00:23.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}стая{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.44,0:00:24.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Солдаты ждут
+Dialogue: 0,0:00:24.59,0:00:25.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Подпускают ближе
+Dialogue: 0,0:00:25.88,0:00:26.48,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Огонь!{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.72,0:00:27.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И пулемёт
+Dialogue: 0,0:00:27.34,0:00:28.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}заклинивает{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.37,0:00:29.61,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Эму{\c&HFFFFFF&} {\c&H45C1FF&}разбегаются{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.74,0:00:30.51,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тогда пулемёт
+Dialogue: 0,0:00:30.51,0:00:31.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ставят на {\c&H45C1FF&}грузовик{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.76,0:00:32.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Но птиц не догнать
+Dialogue: 0,0:00:32.99,0:00:33.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а машину так
+Dialogue: 0,0:00:33.74,0:00:34.28,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}трясёт
+Dialogue: 0,0:00:34.28,0:00:35.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}что прицелиться
+Dialogue: 0,0:00:35.20,0:00:36.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}невозможно{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.16,0:00:36.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}В чём же
+Dialogue: 0,0:00:36.84,0:00:37.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}секрет{\c&HFFFFFF&} {\c&H45C1FF&}эму?{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.81,0:00:39.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Они разбились на маленькие
+Dialogue: 0,0:00:39.31,0:00:39.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}группы{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.90,0:00:40.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И в каждой
+Dialogue: 0,0:00:40.64,0:00:41.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}как рассказывали
+Dialogue: 0,0:00:41.57,0:00:42.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}очевидцы
+Dialogue: 0,0:00:42.20,0:00:43.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}был свой {\c&H45C1FF&}часовой{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.45,0:00:44.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Все едят
+Dialogue: 0,0:00:44.22,0:00:45.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а одна птица
+Dialogue: 0,0:00:45.10,0:00:45.76,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}следит{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.83,0:00:46.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Заметила{\c&HFFFFFF&} людей
+Dialogue: 0,0:00:46.92,0:00:47.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и вся группа
+Dialogue: 0,0:00:47.74,0:00:48.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}убегает{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.55,0:00:49.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}В итоге {\c&H45C1FF&}армия{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.49,0:00:50.15,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}уехала
+Dialogue: 0,0:00:50.24,0:00:51.41,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А {\c&H45C1FF&}эму{\c&HFFFFFF&} {\c&H45C1FF&}остались{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.55,0:00:52.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Пулемёты
+Dialogue: 0,0:00:52.11,0:00:53.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}проиграли{\c&HFFFFFF&} одной
+Dialogue: 0,0:00:53.11,0:00:53.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}внимательной{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.92,0:00:54.48,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}птице
+Dialogue: 1,0:00:00.00,0:00:02.70,S,,0,0,0,,{\pos(540,230)\fs104\fad(0,150)}Армия{\c&H45C1FF&} против птиц
+Dialogue: 1,0:00:04.08,0:00:06.79,S,,0,0,0,,{\pos(540,230)\fs110\fad(150,150)}{\c&H45C1FF&}Австралия\N{\c&HFFFFFF&}1932
+Dialogue: 1,0:00:54.63,0:00:56.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись
