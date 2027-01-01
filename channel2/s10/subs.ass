@@ -1,0 +1,79 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.05,0:00:01.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Космонавт вышел в открытый
+Dialogue: 0,0:00:01.69,0:00:02.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}космос{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.39,0:00:03.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А обратно в корабль
+Dialogue: 0,0:00:03.64,0:00:04.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}не {\c&H45C1FF&}помещается{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.98,0:00:05.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тысяча девятьсот
+Dialogue: 0,0:00:05.93,0:00:06.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}шестьдесят пятый
+Dialogue: 0,0:00:06.89,0:00:07.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}год
+Dialogue: 0,0:00:07.20,0:00:08.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Алексей {\c&H45C1FF&}Леонов{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.08,0:00:09.03,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}первым{\c&HFFFFFF&} из людей
+Dialogue: 0,0:00:09.03,0:00:10.15,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}выходит в открытый
+Dialogue: 0,0:00:10.15,0:00:10.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}космос{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.70,0:00:11.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Под ним плывёт
+Dialogue: 0,0:00:11.63,0:00:12.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Земля{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.26,0:00:13.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Его держит только тонкий
+Dialogue: 0,0:00:13.87,0:00:14.38,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}трос{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.50,0:00:14.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Проходит
+Dialogue: 0,0:00:14.99,0:00:16.05,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}несколько минут
+Dialogue: 0,0:00:15.97,0:00:17.02,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Пора {\c&H45C1FF&}назад{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.93,0:00:18.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И тут он понимает
+Dialogue: 0,0:00:18.37,0:00:19.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}что-то не так
+Dialogue: 0,0:00:19.55,0:00:20.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Воздуха снаружи
+Dialogue: 0,0:00:20.64,0:00:20.97,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}нет
+Dialogue: 0,0:00:20.87,0:00:21.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и скафандр
+Dialogue: 0,0:00:21.66,0:00:22.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}раздулся{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.49,0:00:23.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}как {\c&H45C1FF&}мяч{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.29,0:00:23.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Пальцы{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.68,0:00:25.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}выскользнули из перчаток
+Dialogue: 0,0:00:25.20,0:00:26.18,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Ноги{\c&HFFFFFF&} не достают
+Dialogue: 0,0:00:26.18,0:00:27.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}до ботинок
+Dialogue: 0,0:00:26.97,0:00:27.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А {\c&H45C1FF&}люк{\c&HFFFFFF&} совсем
+Dialogue: 0,0:00:27.87,0:00:28.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}узкий{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.57,0:00:29.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Кислород{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.11,0:00:30.13,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}заканчивается
+Dialogue: 0,0:00:30.28,0:00:31.21,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Что делать?
+Dialogue: 0,0:00:31.28,0:00:32.23,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}На скафандре есть
+Dialogue: 0,0:00:32.23,0:00:33.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}маленький {\c&H45C1FF&}клапан{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.34,0:00:34.10,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он выпускает
+Dialogue: 0,0:00:34.10,0:00:34.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}воздух{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.76,0:00:35.85,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тот самый {\c&H45C1FF&}воздух{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.85,0:00:36.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}которым {\c&H45C1FF&}Леонов{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.69,0:00:37.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}дышит{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.29,0:00:38.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Выпустишь {\c&H45C1FF&}мало{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.51,0:00:39.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}не {\c&H45C1FF&}пролезешь{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.49,0:00:40.74,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Выпустишь {\c&H45C1FF&}много{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.78,0:00:41.35,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}потеряешь
+Dialogue: 0,0:00:41.35,0:00:42.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}сознание{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.15,0:00:43.12,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Земле он {\c&H45C1FF&}ничего{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.12,0:00:43.96,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}не говорит
+Dialogue: 0,0:00:44.06,0:00:44.77,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И открывает
+Dialogue: 0,0:00:44.77,0:00:45.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}клапан{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.51,0:00:46.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Скафандр
+Dialogue: 0,0:00:46.07,0:00:47.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}становится {\c&H45C1FF&}мягче{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.40,0:00:48.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Леонов{\c&HFFFFFF&} хватается
+Dialogue: 0,0:00:48.50,0:00:49.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}за край люка
+Dialogue: 0,0:00:49.20,0:00:50.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и лезет внутрь
+Dialogue: 0,0:00:50.39,0:00:51.12,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Не ногами
+Dialogue: 0,0:00:51.12,0:00:51.76,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}как учили
+Dialogue: 0,0:00:51.78,0:00:53.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а {\c&H45C1FF&}головой{\c&HFFFFFF&} вперёд
+Dialogue: 0,0:00:53.19,0:00:54.14,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Получилось!{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.18,0:00:55.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Люк{\c&HFFFFFF&} закрыт
+Dialogue: 0,0:00:55.24,0:00:56.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он пробыл в космосе
+Dialogue: 0,0:00:56.39,0:00:57.38,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}всего {\c&H45C1FF&}двенадцать{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.38,0:00:57.90,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}минут
+Dialogue: 0,0:00:57.91,0:00:59.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А спас его маленький
+Dialogue: 0,0:00:59.29,0:00:59.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}клапан{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.03,0:01:01.02,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Вы бы {\c&H45C1FF&}решились{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.02,0:01:01.77,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}его открыть?
+Dialogue: 1,0:00:00.00,0:00:02.30,S,,0,0,0,,{\pos(540,230)\fs100\fad(0,150)}Почему космонавт\Nне мог {\c&H45C1FF&}вернуться?{\c&HFFFFFF&}
+Dialogue: 1,0:00:04.98,0:00:07.17,S,,0,0,0,,{\pos(540,230)\fs110\fad(150,150)}{\c&H45C1FF&}Космос{\c&HFFFFFF&}\N1965
+Dialogue: 1,0:01:01.80,0:01:03.40,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись{\c&HFFFFFF&}

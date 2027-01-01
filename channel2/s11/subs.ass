@@ -1,0 +1,76 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.05,0:00:01.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Этот небоскрёб
+Dialogue: 0,0:00:01.08,0:00:02.03,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}мог {\c&H45C1FF&}упасть{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.12,0:00:03.38,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Его чинили по {\c&H45C1FF&}ночам{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.38,0:00:04.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и {\c&H45C1FF&}никому{\c&HFFFFFF&} не говорили
+Dialogue: 0,0:00:05.09,0:00:05.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Нью-Йорк
+Dialogue: 0,0:00:05.75,0:00:06.62,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тысяча девятьсот
+Dialogue: 0,0:00:06.62,0:00:07.54,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}семьдесят восьмой
+Dialogue: 0,0:00:07.54,0:00:07.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}год
+Dialogue: 0,0:00:07.96,0:00:09.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Новая {\c&H45C1FF&}башня{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.08,0:00:10.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пятьдесят {\c&H45C1FF&}девять{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.08,0:00:10.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}этажей
+Dialogue: 0,0:00:10.77,0:00:12.00,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И стоит она словно
+Dialogue: 0,0:00:12.00,0:00:12.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}на {\c&H45C1FF&}ходулях{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.96,0:00:13.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Студентка Диана
+Dialogue: 0,0:00:13.88,0:00:14.97,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Хартли пишет о ней
+Dialogue: 0,0:00:14.97,0:00:16.13,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}дипломную работу
+Dialogue: 0,0:00:16.16,0:00:17.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И задаёт простой
+Dialogue: 0,0:00:17.20,0:00:17.81,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}вопрос{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.92,0:00:18.44,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а что
+Dialogue: 0,0:00:18.44,0:00:19.54,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}если ветер подует
+Dialogue: 0,0:00:19.54,0:00:19.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в {\c&H45C1FF&}угол?{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.05,0:00:20.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Главный инженер
+Dialogue: 0,0:00:20.98,0:00:21.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}проверяет
+Dialogue: 0,0:00:21.56,0:00:22.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}расчёты
+Dialogue: 0,0:00:22.20,0:00:23.05,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И узнаёт одну
+Dialogue: 0,0:00:23.05,0:00:23.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}деталь{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.74,0:00:24.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Стальные балки
+Dialogue: 0,0:00:24.60,0:00:25.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}должны были
+Dialogue: 0,0:00:25.29,0:00:25.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}сварить{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.06,0:00:26.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А их скрепили
+Dialogue: 0,0:00:26.89,0:00:27.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}болтами{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.67,0:00:28.76,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Так было {\c&H45C1FF&}дешевле{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.88,0:00:30.11,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он считает снова
+Dialogue: 0,0:00:30.22,0:00:30.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Выходит
+Dialogue: 0,0:00:30.86,0:00:31.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сильная {\c&H45C1FF&}буря{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.66,0:00:32.51,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}может {\c&H45C1FF&}сломать{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.51,0:00:33.06,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}башню
+Dialogue: 0,0:00:33.09,0:00:33.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А скоро сезон
+Dialogue: 0,0:00:33.99,0:00:34.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}ураганов{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.77,0:00:35.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Что делать?
+Dialogue: 0,0:00:35.71,0:00:37.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Рассказать всем и начать
+Dialogue: 0,0:00:37.24,0:00:37.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}панику?{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.78,0:00:38.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Решают чинить
+Dialogue: 0,0:00:38.71,0:00:39.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}тайно{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.39,0:00:40.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Днём{\c&HFFFFFF&} в офисах
+Dialogue: 0,0:00:40.27,0:00:41.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}работают люди
+Dialogue: 0,0:00:41.34,0:00:42.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А {\c&H45C1FF&}ночью{\c&HFFFFFF&} приходят
+Dialogue: 0,0:00:42.39,0:00:43.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сварщики и закрывают
+Dialogue: 0,0:00:43.68,0:00:44.55,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}болты{\c&HFFFFFF&} толстой
+Dialogue: 0,0:00:44.55,0:00:45.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}сталью{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.25,0:00:46.25,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И вдруг к городу
+Dialogue: 0,0:00:46.25,0:00:47.13,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}идёт {\c&H45C1FF&}ураган{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.25,0:00:48.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А готова только {\c&H45C1FF&}половина!{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.00,0:00:49.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Все {\c&H45C1FF&}ждут{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.01,0:00:50.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И {\c&H45C1FF&}ураган{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.57,0:00:51.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сворачивает в {\c&H45C1FF&}океан{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.13,0:00:53.36,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Башню {\c&H45C1FF&}укрепили{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.42,0:00:54.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Она стоит до сих пор
+Dialogue: 0,0:00:54.92,0:00:55.69,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А город узнал
+Dialogue: 0,0:00:55.69,0:00:57.40,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}правду только через {\c&H45C1FF&}семнадцать{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.40,0:00:57.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}лет
+Dialogue: 0,0:00:57.81,0:00:58.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И всё началось
+Dialogue: 0,0:00:58.66,0:00:59.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}с одного вопроса
+Dialogue: 0,0:00:59.63,0:01:00.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}студентки{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.00,S,,0,0,0,,{\pos(540,230)\fs100\fad(0,150)}Почему небоскрёб\Nчинили {\c&H45C1FF&}по ночам?{\c&HFFFFFF&}
+Dialogue: 1,0:00:05.05,0:00:07.85,S,,0,0,0,,{\pos(540,230)\fs110\fad(150,150)}{\c&H45C1FF&}Нью-Йорк{\c&HFFFFFF&}\N1978
+Dialogue: 1,0:01:00.48,0:01:02.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись{\c&HFFFFFF&}

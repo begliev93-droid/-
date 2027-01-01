@@ -1,0 +1,74 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.04,0:00:00.73,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Эта лягушка
+Dialogue: 0,0:00:00.73,0:00:01.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}замёрзла{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.39,0:00:02.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}как {\c&H45C1FF&}камень{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.43,0:00:03.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Сердце{\c&HFFFFFF&} не бьётся
+Dialogue: 0,0:00:03.91,0:00:05.13,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Но она не {\c&H45C1FF&}умерла{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.41,0:00:06.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Аляска
+Dialogue: 0,0:00:06.30,0:00:07.46,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Наступает {\c&H45C1FF&}зима{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.58,0:00:08.49,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Другие лягушки
+Dialogue: 0,0:00:08.49,0:00:09.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}прячутся на дне
+Dialogue: 0,0:00:09.47,0:00:09.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}озёр{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.99,0:00:10.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А лесная лягушка
+Dialogue: 0,0:00:10.98,0:00:11.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}просто ложится
+Dialogue: 0,0:00:11.86,0:00:12.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}под {\c&H45C1FF&}листья{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.72,0:00:13.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Мороз{\c&HFFFFFF&} добирается
+Dialogue: 0,0:00:13.72,0:00:14.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}до неё
+Dialogue: 0,0:00:14.37,0:00:15.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Сначала холодеют
+Dialogue: 0,0:00:15.52,0:00:16.12,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}лапки{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.26,0:00:16.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Потом {\c&H45C1FF&}лёд{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.84,0:00:17.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}появляется под
+Dialogue: 0,0:00:17.70,0:00:18.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}кожей
+Dialogue: 0,0:00:18.30,0:00:19.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Она больше не {\c&H45C1FF&}дышит{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.83,0:00:21.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Сердце{\c&HFFFFFF&} бьётся всё {\c&H45C1FF&}реже{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.71,0:00:22.97,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и {\c&H45C1FF&}останавливается{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.05,0:00:24.05,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Больше {\c&H45C1FF&}половины{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.05,0:00:25.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}воды в её теле превратилось
+Dialogue: 0,0:00:25.80,0:00:26.36,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}в {\c&H45C1FF&}лёд{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.42,0:00:27.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Постучи по ней
+Dialogue: 0,0:00:27.45,0:00:28.58,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}и услышишь {\c&H45C1FF&}стук{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.62,0:00:29.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Обычное животное
+Dialogue: 0,0:00:29.64,0:00:30.48,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}погибло{\c&HFFFFFF&} бы
+Dialogue: 0,0:00:30.67,0:00:31.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Почему же она {\c&H45C1FF&}жива?{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.04,0:00:33.33,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Секрет в {\c&H45C1FF&}сахаре{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.36,0:00:34.68,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Когда приходит {\c&H45C1FF&}мороз{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.68,0:00:35.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}печень{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.08,0:00:36.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}выбрасывает в кровь
+Dialogue: 0,0:00:36.20,0:00:36.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}очень много
+Dialogue: 0,0:00:36.88,0:00:37.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}сахара{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.49,0:00:38.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Он заполняет
+Dialogue: 0,0:00:38.22,0:00:39.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}клетки{\c&HFFFFFF&} и не даёт
+Dialogue: 0,0:00:39.16,0:00:40.12,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}им {\c&H45C1FF&}замёрзнуть{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.16,0:00:41.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Лёд{\c&HFFFFFF&} остаётся
+Dialogue: 0,0:00:41.01,0:00:41.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}снаружи
+Dialogue: 0,0:00:41.70,0:00:42.76,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а {\c&H45C1FF&}клетки{\c&HFFFFFF&} внутри
+Dialogue: 0,0:00:42.76,0:00:43.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}целы{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.36,0:00:44.24,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Так она лежит
+Dialogue: 0,0:00:44.24,0:00:45.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}больше {\c&H45C1FF&}полугода{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.55,0:00:46.62,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Приходит {\c&H45C1FF&}весна{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.72,0:00:47.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Лёд{\c&HFFFFFF&} {\c&H45C1FF&}тает{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.74,0:00:48.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И {\c&H45C1FF&}вдруг{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.74,0:00:49.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Тук{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.56,0:00:50.01,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Тук{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.34,0:00:50.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Тук{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.95,0:00:51.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Сердце{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.50,0:00:52.76,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}запускается {\c&H45C1FF&}само!{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.83,0:00:53.83,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Лягушка делает
+Dialogue: 0,0:00:53.83,0:00:54.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}вдох{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.14,0:00:55.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}шевелит лапкой
+Dialogue: 0,0:00:55.58,0:00:56.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И {\c&H45C1FF&}прыгает{\c&HFFFFFF&} искать
+Dialogue: 0,0:00:56.64,0:00:57.13,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пару
+Dialogue: 0,0:00:57.25,0:00:59.05,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Зиму она не пережидает
+Dialogue: 0,0:00:59.12,0:01:00.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Она её просто
+Dialogue: 0,0:01:00.04,0:01:00.88,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}выключает{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.25,S,,0,0,0,,{\pos(540,230)\fs100\fad(0,150)}Как лягушка\N{\c&H45C1FF&}оживает{\c&HFFFFFF&} после льда?
+Dialogue: 1,0:00:05.35,0:00:07.40,S,,0,0,0,,{\pos(540,230)\fs110\fad(150,150)}{\c&H45C1FF&}Аляска{\c&HFFFFFF&}
+Dialogue: 1,0:01:00.95,0:01:02.60,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись{\c&HFFFFFF&}
