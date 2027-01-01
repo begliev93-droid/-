@@ -1,0 +1,75 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:01.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Девушка {\c&H45C1FF&}падает{\c&HFFFFFF&} с высоты
+Dialogue: 0,0:00:01.56,0:00:02.60,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}три {\c&H45C1FF&}километра{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.80,0:00:03.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Без {\c&H45C1FF&}парашюта{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.96,0:00:05.40,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Пристёгнутая к {\c&H45C1FF&}креслу{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.56,0:00:05.99,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Перу
+Dialogue: 0,0:00:05.99,0:00:06.95,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тысяча девятьсот
+Dialogue: 0,0:00:06.95,0:00:07.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}семьдесят первый
+Dialogue: 0,0:00:07.92,0:00:08.32,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}год
+Dialogue: 0,0:00:08.41,0:00:09.32,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Юлиане Кёпке
+Dialogue: 0,0:00:09.32,0:00:10.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}семнадцать{\c&HFFFFFF&} лет
+Dialogue: 0,0:00:10.65,0:00:11.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Она летит с {\c&H45C1FF&}мамой{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.84,0:00:12.31,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}впереди
+Dialogue: 0,0:00:12.31,0:00:13.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Рождество{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.13,0:00:14.82,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Самолёт входит в {\c&H45C1FF&}грозу{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.89,0:00:15.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Вспышка{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.77,0:00:16.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И он {\c&H45C1FF&}разваливается{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.89,0:00:18.02,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}прямо в воздухе
+Dialogue: 0,0:00:18.13,0:00:19.50,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Юлиана приходит в себя
+Dialogue: 0,0:00:19.50,0:00:20.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}на земле
+Dialogue: 0,0:00:20.37,0:00:21.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Вокруг {\c&H45C1FF&}джунгли{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.57,0:00:22.41,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Она ранена
+Dialogue: 0,0:00:22.41,0:00:23.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}но может идти
+Dialogue: 0,0:00:23.53,0:00:24.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Из всего самолёта
+Dialogue: 0,0:00:24.63,0:00:25.92,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}выжила{\c&HFFFFFF&} только она
+Dialogue: 0,0:00:26.01,0:00:26.89,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Самолёты{\c&HFFFFFF&} ищут
+Dialogue: 0,0:00:26.89,0:00:27.48,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}сверху
+Dialogue: 0,0:00:27.48,0:00:28.61,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}но густые деревья
+Dialogue: 0,0:00:28.61,0:00:29.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}закрывают{\c&HFFFFFF&} всё
+Dialogue: 0,0:00:29.69,0:00:30.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Из еды у неё
+Dialogue: 0,0:00:30.47,0:00:31.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}только пакетик
+Dialogue: 0,0:00:31.37,0:00:31.97,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}конфет{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.09,0:00:33.33,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И тут она слышит
+Dialogue: 0,0:00:33.33,0:00:34.32,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}тихий {\c&H45C1FF&}звук{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.45,0:00:35.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Это {\c&H45C1FF&}вода{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.41,0:00:36.47,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Маленький {\c&H45C1FF&}ручей{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.59,0:00:37.30,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Её {\c&H45C1FF&}отец{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.30,0:00:37.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}биолог{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.94,0:00:39.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}когда-то учил
+Dialogue: 0,0:00:39.03,0:00:40.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}заблудилась найди
+Dialogue: 0,0:00:40.39,0:00:41.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}воду и иди
+Dialogue: 0,0:00:41.22,0:00:42.62,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}вниз по течению
+Dialogue: 0,0:00:42.67,0:00:44.32,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Ручей{\c&HFFFFFF&} приведёт к {\c&H45C1FF&}реке{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.32,0:00:45.52,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}а река к {\c&H45C1FF&}людям{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.61,0:00:46.66,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И она идёт
+Dialogue: 0,0:00:46.66,0:00:47.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}День{\c&HFFFFFF&} за днём
+Dialogue: 0,0:00:47.73,0:00:48.78,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Ручей{\c&HFFFFFF&} становится
+Dialogue: 0,0:00:48.78,0:00:49.27,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}шире{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.29,0:00:49.84,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Конфеты
+Dialogue: 0,0:00:49.84,0:00:50.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}кончаются{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.77,0:00:52.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Сил почти нет
+Dialogue: 0,0:00:52.05,0:00:53.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Примерно на десятый
+Dialogue: 0,0:00:53.22,0:00:54.09,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}день{\c&HFFFFFF&} она видит
+Dialogue: 0,0:00:54.09,0:00:54.62,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}лодку{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.65,0:00:56.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}А рядом {\c&H45C1FF&}хижина{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.08,0:00:57.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Там её и находят
+Dialogue: 0,0:00:57.19,0:00:57.97,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}лесорубы{\c&HFFFFFF&}
+Dialogue: 0,0:00:58.04,0:00:58.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Её не нашли
+Dialogue: 0,0:00:58.86,0:00:59.67,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}самолёты{\c&HFFFFFF&}
+Dialogue: 0,0:00:59.68,0:01:00.71,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Её вывел {\c&H45C1FF&}ручей{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.71,0:01:01.54,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}который легко
+Dialogue: 0,0:01:01.54,0:01:02.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}было не заметить
+Dialogue: 0,0:01:02.88,0:01:03.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Всё решила
+Dialogue: 0,0:01:03.70,0:01:04.42,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}мелочь{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.75,S,,0,0,0,,{\pos(540,230)\fs98\fad(0,150)}Упала с неба\N{\c&H45C1FF&}и выжила
+Dialogue: 1,0:00:05.56,0:00:08.31,S,,0,0,0,,{\pos(540,300)\fs110\fad(150,150)}{\c&H45C1FF&}Перу\N{\c&HFFFFFF&}1971
+Dialogue: 1,0:01:04.51,0:01:06.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись

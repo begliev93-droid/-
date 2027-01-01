@@ -66,16 +66,17 @@ def plant(kind,seed):
 class World:
     def __init__(s):
         s.W=bpy.context.scene.world.node_tree.nodes['Background'];s.sun=light('SUN',(0,0,5),(0,0,0),3,'#FFE2B8',.05);s.key=light('AREA',(0,-3,3),(0,0,1),100,'#FFFFFF',1.6);s.rim=light('AREA',(0,3,3),(0,0,1),100,'#A7DCEA',1.6)
+        s.key.visible_glossy=s.rim.visible_glossy=False
         R=random.Random(5)
         # люди
         def girl(h=1.):
-            P=Person(skin='light',hair='#D9B36A',eye='#3F7FA0',cloth=DR,style='side',short_sleeve=True,pants='#EBB795',knit=False,nose=.8,jaw=.38,width=.86,brow=.8,face=(.95,1,.98),h=h);P.hr=Hair(P,'#D9B36A');m=mat(DR,.85,bump=('noise',14,.25));P.sk=loft([(-.34,.215,.185),(-.18,.185,.16),(-.02,.145,.118),(.06,.135,.104)],m,par=P.tor,cap=False);P.lap=ball((.17,.27,.095),m,28,par=P.tor,loc=(0,-.20,-.035),rot=(.06,0,0))
+            P=Person(skin='light',hair='#D9B36A',eye='#3F7FA0',cloth=DR,style='side',short_sleeve=True,pants='#35657E',knit=False,nose=.8,jaw=.38,width=.86,brow=.8,face=(.95,1,.98),h=h);P.hr=Hair(P,'#D9B36A');m=mat(DR,.85,bump=('noise',14,.25));P.sk=loft([(-.17,.195,.160),(-.08,.178,.148),(.0,.160,.128),(.07,.148,.114)],m,par=P.tor,cap=False);P.lap=ball((.178,.135,.10),m,28,par=P.tor,loc=(0,-.035,.0))
             for z in(.34,.22,.10):ball((.010,.006,.010),mat('#3E7F83',.4),10,par=P.tor,loc=(0,-.113,z))
             return P
         s.J=grp('J',girl);s.kid=grp('kid',lambda:girl(.70))
-        def mom():P=Person(skin='light',hair='#7A4B2E',eye='#4A6A4C',cloth='#2F6F78',style='side',pants='#33454C',knit=True,nose=.9,jaw=.25,width=.92,brow=.9,face=(1,1,.98));P.hr=Hair(P,'#7A4B2E',.16);P.lap=ball((.18,.27,.10),mat('#33454C',.85),28,par=P.tor,loc=(0,-.20,-.035));return P
+        def mom():P=Person(skin='light',hair='#7A4B2E',eye='#4A6A4C',cloth='#2F6F78',style='side',pants='#33454C',knit=True,nose=.9,jaw=.25,width=.92,brow=.9,face=(1,1,.98));P.hr=Hair(P,'#7A4B2E',.16);P.lap=ball((.178,.135,.10),mat('#2F6F78',.85),28,par=P.tor,loc=(0,-.035,.0));return P
         s.mom=grp('mom',mom)
-        def dad():P=Person(skin='warm',hair='#5A3E28',eye='#3F7F5B',cloth='#A79A6B',beard='#5A3E28',style='side',pants='#6B6148',knit=False,nose=1.15,jaw=.3,glasses=True,h=1.05);return P
+        def dad():P=Person(skin='light',hair='#5A3E28',eye='#3F7F5B',cloth='#A79A6B',beard='#5A3E28',style='side',pants='#6B6148',knit=False,nose=1.15,jaw=.3,glasses=True,h=1.05);return P
         s.dad=grp('dad',dad)
         def hat(P,c):e=empty(P.head,(0,.01,.088),(-.08,0,0));m=mat(c,.9,bump=('wave',60,.5,'X'));loft([(0,.235,.25),(.012,.24,.255),(.02,.23,.245),(.02,.145,.155)],m,par=e);ball((.140,.152,.115),m,30,shape=lambda p:(p.x,p.y,max(0,p.z)),par=e,loc=(0,0,.012));return e
         s.lg=[]
@@ -84,6 +85,7 @@ class World:
             s.lg.append(grp('lg%d'%i,f))
         PEO.update(J=s.J,kid=s.kid,mom=s.mom,dad=s.dad,lg0=s.lg[0],lg1=s.lg[1],lg2=s.lg[2])
         for P in PEO.values():P.face=(lambda P,f0:lambda **k:f0(**k) if P.on else None)(P,P.face)
+        for P in PEO.values():P.on=True;P.pose()
         # кресла
         def seat(par,x):
             f=mat('#2F6F78',.85,bump=('noise',30,.3));g=mat('#8E9AA0',.35,.7);e=empty(par,(x,0,0));box((.46,.46,.13),f,par=e,loc=(0,-.05,.43),bev=.05);box((.45,.12,.72),f,par=e,loc=(0,.22,.82),rot=(-.14,0,0),bev=.05);box((.30,.05,.17),mat('#E9E2CF',.8),par=e,loc=(0,.185,1.10),rot=(-.14,0,0),bev=.02)
@@ -97,8 +99,8 @@ class World:
         cm=[]
         for k in range(4):
             bm=bmesh.new()
-            for i in range(13):
-                q=V((R.gauss(0,1),R.gauss(0,.7),R.gauss(0,.32)));r_=R.uniform(.45,.85)*(1.15-.25*abs(q.x));bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=16,radius=max(.3,r_),matrix=M.Translation(q))
+            for i in range(30):
+                q=V((clamp(R.gauss(0,.85),-1.7,1.7),clamp(R.gauss(0,.55),-1,1),0));q.z=R.uniform(-.15,.55)*(1-abs(q.x)/1.8);r_=R.uniform(.34,.72)*(1.15-.35*abs(q.x));bmesh.ops.create_uvsphere(bm,u_segments=24,v_segments=16,radius=max(.3,r_),matrix=M.Translation(q))
             me=bpy.data.meshes.new('cl');bm.to_mesh(me);bm.free();me.materials.append(mat('#EEF2F4',.95))
             for p in me.polygons:p.use_smooth=True
             cm.append(me)
@@ -138,7 +140,9 @@ class World:
         s.JB=[empty(),empty()];g1=mat('#4B4A2C',.95,bump=('noise',7,.9),var=.35);gr=[mat(c,.6,var=.12) for c in('#3E7A3C','#2F6B45','#5C8F3A','#27583F')];tr=mat('#6B5138',.9,bump=('noise',9,1.),var=.25);rk=mat('#6F7770',.8,bump=('noise',6,.5),var=.15)
         ms=[]
         for i,(k,c) in enumerate((('broad',0),('broad',2),('fern',2),('fern',0),('palm',1),('palm',0),('clump',0),('clump',1),('clump',3))):me=plant(k,i);me.materials.append(gr[c]);ms.append((k,me))
-        s.gz=lambda x,y:.16*ease(x/.55)-.28+.10*math.sin(x*1.3+y*.9)*ease((x-.5)/1.5)+.05*math.sin(x*3.1-y*2.3)*ease((x-.3)/1)+.12
+        fm=[]
+        for i,c in enumerate(('#6FA882','#5B9575','#86B88C')):me=plant('clump',20+i);me.materials.append(mat(c,.9,emit=.30));fm.append(me)
+        s.gz=lambda x,y:.16*ease(x/.55)-.28+.10*math.sin(x*1.3+y*.9)*ease((x-.5)/1.5)+.05*math.sin(x*3.1-y*2.3)*ease((x-.3)/1)+.12+.10*ease((x-.9)/.8)
         def put(me,sd,x,y,z,sc,rz=None,tilt=0):o=link(bpy.data.objects.new('p',me),par=s.JB[(sd+1)//2],loc=(sd*x,y,z),rot=(tilt,0,R.random()*6.3 if rz is None else rz),scale=(sc,)*3);return o
         def jungle(part):
             for sd in(-1,1):
@@ -161,13 +165,14 @@ class World:
                         for j in range(5):a=j*1.26+R.random();capsule((math.cos(a)*r_*.8,math.sin(a)*r_*.8,.7*r_*3),(math.cos(a)*r_*2.6,math.sin(a)*r_*2.6,-.05),r_*.30,tr,r_*.16,par=e)
                         if i%3==0:tube([(r_*1.1,0,8),(r_*1.5,.1,5),(r_*2.5,.3,2.6),(r_*1.4,.2,1.2)],.022,mat('#4F6B35',.8),par=e)
                         if sd>0 and 0<y<7.5 and x<5.5:G.setdefault('clr',[]).extend([o for o in bpy.data.objects if o not in a0]+[e])
+                if part=='far':
+                    for i in range(46):put(fm[i%3],sd,R.uniform(0,7),R.uniform(12.5,15),R.uniform(.3,7.5),R.uniform(1.6,2.4),None,R.uniform(-.5,.5))
                 if part=='canopy':
                     for _ in range(70):x=R.uniform(.7,8);put(ms[R.choice((6,7,8))][1],sd,x,R.uniform(-13,13),R.uniform(5.2,8.5)-.15*x,R.uniform(1.2,1.9),None,R.uniform(-.3,.3))
         for p in('base','near','far','trees','canopy'):
             c0=set(G.get('clr',[]));grp(p,lambda:jungle(p));c1=set(G.get('clr',[]));G[p]=[o for o in G[p] if o not in c1]
         wt=mat('#2F7C7E',.06,bump=('noise',5,.35),var=.1);s.water=grp('water',lambda:box((24,80,.02),wt,bev=0,loc=(0,0,-.10)))
-        s.foam=grp('foam',lambda:[ball((.035,.10,.004),mat('#CFE9E6',.4),12) for _ in range(40)]);s.fr=[(R.uniform(-.95,.95),R.random(),R.uniform(.5,1.2)) for _ in range(40)]
-        s.ray=grp('ray',lambda:[cyl(.18,9,mat('#FFF1C2',.5,emit=.9,alpha=.045),.75,loc=l,rot=(.28,a,0)) for l,a in(((-1.2,3,3.6),.35),((.7,5,3.6),.30),((1.9,2.2,3.6),.33))])
+        s.foam=grp('foam',lambda:[ball((.010,.05,.003),mat('#CFE9E6',.4),12) for _ in range(40)]);s.fr=[(R.uniform(-.95,.95),R.random(),R.uniform(.5,1.2)) for _ in range(40)]
         def paper():
             e=empty();bm=bmesh.new();v=[bm.verts.new(c) for c in((0,-.5,.22),(.17,0,.20),(0,.5,.22),(-.17,0,.20),(0,-.20,0),(0,.20,0),(0,0,.46),(0,-.27,.10),(0,.27,.10))]
             for f in((0,4,1),(1,4,5),(1,5,2),(2,5,3),(3,5,4),(3,4,0)):bm.faces.new([v[i] for i in f])
@@ -244,27 +249,31 @@ class World:
     def stand(s,P,*a,**k):
         if P.on and hasattr(P,'sk'):P.lap.hide_render=True;P.sk.hide_render=False
         PP(P,*a,**k)
+    def clear(s,cam,tg):
+        a=V(cam.location);d=V(tg)-a
+        for o in s.cl:
+            q=V(o.location)-a;f=clamp(q.dot(d)/d.length_squared);h=(q-d*f).length;z=o.scale[0];o.scale=(max(.001,z*clamp((h-1.5*z)/(1.1*z))),)*3
     def boat(s,p,t,sc=.17,rz=0):s.pb.matrix_basis=M.Translation(p)@Rz(rz+.12*math.sin(t*2.1))@Euler((.06*math.sin(t*3.1),.10*math.sin(t*2.6),0)).to_matrix().to_4x4()@M.Scale(sc,4)
     def bagat(s,P,i=0,off=(0,0,0)):s.bag.location=(P.hand[i].e.matrix_basis@V((0,.05,-.08)))+V(off)
     def frame(s,sh,t,d,cam):
-        u=t/d;J=s.J;bl=lambda *a:max([0]+[max(0,1-abs(t-x)/.10) for x in a]);JN=('base','near','far','trees','canopy','clr');day=lambda tg,k=(1.6,-2.2,2.6),e=70,r=(-1.6,2.2,2.8),**q:s.mood('#9CC7A8',.42,(.45,-.35,1),3.4,'#FFE6A8',k,e,'#FFF0D0',r,70,'#BFE8C8',tg,**q)
+        u=t/d;J=s.J;bl=lambda *a:max([0]+[max(0,1-abs(t-x)/.10) for x in a]);JN=('base','near','far','trees','canopy','clr');day=lambda tg,k=(1.6,-2.2,2.6),e=70,r=(-1.6,2.2,2.8),**q:s.mood('#BFE0C4',.95,(.45,-.35,1),5.,'#FFE6A8',k,e*2.,'#FFF0D0',r,170,'#BFE8C8',tg,**q)
         if sh in('a01','a02'):
             vis('J','seat','belt','cl');s.mood('#7FA9BD',.9,(.5,-.6,1),2.6,'#FFE9CF',(2.2,-2.6,2.2),150,'#FFF2DE',(-2,2.4,.3),160,'#9AD4F0',(0,0,1));sk=.012*math.sin(t*31)
             a=(.66+.03*math.sin(t*13),-.05,.66)
             s.seat.location=(0,0,0);s.sit(J,(0,0,0),0,t,lean=-.04+.02*math.sin(t*9),head=(.10+.05*math.sin(t*5),.15*math.sin(t*2.3),.08*math.sin(t*3)),L=((.25,-.16,.72),(0,-.9,-.35),(0,0,-1),dict(curl=1.1,thumb=.8)),R=((-.25,-.16,.72),(0,-.9,-.35),(0,0,-1),dict(curl=1.1,thumb=.8)),F=((-.13,-.55+.05*math.sin(t*7),.20),(.14,-.50+.05*math.sin(t*8+1),.24)),breath=math.sin(t*6))
-            J.hr.pose((.12*math.sin(t*6),.25,1),t,.035,.05)
+            J.hr.pose((.12*math.sin(t*6),.25,1),t,.035,-.035)
             if sh=='a01':J.face(up=1,brow=.9,sad=.6,open=.55,smile=-.3,blink=0,gaze=(0,-3,-1));s.clouds((-9,9,-6,9,-13,9),(0,0,7.5),t,1.25,2.9);aim(cam,mix((1.5,-3.5,4.7),(.5,-3.1,2.3),ease(u)),mix((0,-.1,.75),(0,-.1,.95),u),roll=mix(-.55,.25,ease(u)),lens=33)
             else:J.face(up=.8,brow=.8,sad=.8,open=.15,smile=-.4,blink=max(bl(.5),ease((t-1.2)/.15)*(1-ease((t-1.9)/.2))),gaze=(.3,-3,.4));s.clouds((-9,9,-5,10,-13,9),(0,0,7.5),t+3,1.25,2.9);aim(cam,mix((.45,-1.75,1.42),(-.35,-2.15,1.05),ease(u)),mix((0,-.05,1.15),(0,-.10,.80),ease(u)),roll=mix(.2,-.12,u),lens=44)
         elif sh in('a03','a06','a07','a08'):
             vis('plane','cl',*(['bolt'] if sh=='a07' and (.05<t<.22 or .34<t<.55) else []),*(['seat'] if sh=='a08' else []));[setattr(p,'rotation_euler',(0,t*40+i,0)) for i,p in enumerate(s.prop)]
             for o in(s.pF,s.pB):o.matrix_basis=M.Identity(4)
             if sh=='a03':s.mood('#8CC4DC',1.,(.8,-.5,.7),3.2,'#FFDFA8');s.clouds((-14,14,-16,18,-7,3),(0,5,0),t,1.6,2.6);b=Euler((.02,.05*math.sin(t),0)).to_matrix().to_4x4();s.pF.matrix_basis=s.pB.matrix_basis=b;aim(cam,mix((5.2,-7.4,2.6),(3.4,-8.6,1.5),ease(u)),(0,-.2,.05),lens=33)
-            elif sh=='a06':s.mood('#39505E',.55,(.3,-.5,1),.8,'#AFC6D8',(3,-6,4),260,'#9FC4D8',(-4,3,3),300,'#6FA0C8',(0,0,0));s.clouds((-9,9,-14,14,-6,6),(0,8,0),t+2,1.9,2.9);k=.05*math.sin(t*17);s.pF.matrix_basis=s.pB.matrix_basis=M.Translation((0,0,k))@Euler((.05*math.sin(t*5),.16*math.sin(t*4),0)).to_matrix().to_4x4();aim(cam,mix((-3.4,-7.2,.6),(-2.6,-6.2,-.4),u),(0,-.6,.0),roll=.1*math.sin(t*3),lens=32)
+            elif sh=='a06':s.mood('#39505E',.55,(.3,-.5,1),.8,'#AFC6D8',(3,-6,4),260,'#9FC4D8',(-4,3,3),300,'#6FA0C8',(0,0,0));s.clouds((-9,9,-14,14,-6,6),(0,8,0),t+2,1.9,2.9);k=.05*math.sin(t*17);s.pF.matrix_basis=s.pB.matrix_basis=M.Translation((0,0,k))@Euler((.05*math.sin(t*5),.16*math.sin(t*4),0)).to_matrix().to_4x4();aim(cam,mix((-4.6,-8.6,.9),(-3.8,-7.6,-.5),u),(0,-.4,.0),roll=.1*math.sin(t*3),lens=32)
             elif sh=='a07':f=1 if (.05<t<.22 or .34<t<.55) else 0;s.mood('#DDF0FF' if f else '#2A3B47',1.3 if f else .5,(.1,.2,1),3.5 if f else .6,'#D8EEFF',(2,-6,4),420 if f else 150,'#CFE8FF');s.clouds((-9,9,-14,14,-6,6),(0,8,0),t+6,1.9,2.9);s.bolt.location=(1.2,-1.35,.05);s.pF.matrix_basis=s.pB.matrix_basis=Euler((.0,-.2+.1*math.sin(t*20)*f,0)).to_matrix().to_4x4();aim(cam,(4.8,-7.0,2.4),(.3,-.5,.8),lens=31)
             else:
                 f=ease(t/1.9)*1.;s.mood('#4F6B7B',.7,(.3,-.5,1),1.3,'#DCE8F0',(3,-5,5),420,'#E4F0F6',(-4,3,1),300,'#7FB4D8',(0,0,-1));s.clouds((-9,9,-9,12,-12,7),(0,0,5),t,1.7,3.4)
                 s.pF.matrix_basis=M.Translation((-.5*f,-1.7*f,-1.3*f*f))@Euler((.55*f,-.5*f,-.2*f)).to_matrix().to_4x4();s.pB.matrix_basis=M.Translation((.6*f,1.5*f,-.5*f))@Euler((-.75*f,.6*f,.3*f)).to_matrix().to_4x4();s.seat.matrix_basis=M.Translation((.1+.4*t,-.1-.25*t,-.3-1.0*t*t*.55))@Euler((t*1.9,t*1.2,.4)).to_matrix().to_4x4()@M.Scale(.42,4)
-                aim(cam,mix((5.6,-4.2,2.4),(4.9,-3.9,1.5),u),mix((0,-.1,.1),(.3,-.2,-1.1),ease(u)),roll=.08*math.sin(t*6),lens=32)
+                aim(cam,mix((5.6,-4.2,2.4),(4.9,-3.9,1.5),u),mix((0,.1,.0),(.3,.2,-.9),ease(u)),roll=.08*math.sin(t*6),lens=23)
         elif sh in('a04','a05'):
             vis('J','mom','seat','rows','cabin',*(['gift'] if sh=='a05' else []));s.mood('#CFE3E8',.55,(-1,-.3,.5),1.5,'#FFE9C8',(1.5,-2.2,1.9),38,'#FFF0DC',(-.45,-.4,1.3),9,'#BFE6FF',(.2,0,1));s.seat.location=(.27,0,0);Jx=(-.27,0,0);q=ease((t-.9)/.5)
             hs=lambda y:dict(L=((.10,-.30,.66),(-.3,-.9,-.1),(0,0,-1),dict(curl=.5)),R=((-.10,-.30,.66),(.3,-.9,-.1),(0,0,-1),dict(curl=.5)))
@@ -280,16 +289,16 @@ class World:
             vis('J','litter');s.mood('#8FB79A',.5,(-.4,-1,.7),1.8,'#FFEBB8',(1.0,-1.8,2.6),30,'#FFF3D6',(-1.2,-.6,.8),22,'#A8E0C0',(0,0,1.5));q=ease((t-.45)/.35)*(1-.8*bl(1.0))
             s.stand(J,(0,0,0),0,head=(0,mix(.35,-.05,ease((t-.6)/.9)),.05),breath=math.sin(t*3),L=((.30,-.10,1.32),(.2,-.2,1),(0,-1,0),dict(curl=.5)));J.hr.pose((.0,.25,-.35),t,0,.16);J.face(blink=1-q,up=.3*q,sad=.7,brow=.3,smile=-.2,open=.13*q,gaze=(.05,-3,1.9) if q>.3 else None);aim(cam,mix((.10,-1.05,1.56),(.0,-1.45,1.50),ease(u)),(0,0,1.47),roll=mix(1.25,1.02,ease(u)),lens=46)
         elif sh in('a10','a11','a12'):
-            vis('J','seat','ray',*JN);s.banks(-.55,t);day((0,0,1));s.seat.matrix_basis=M.Translation((.15,1.0,.0))@Euler((.10,.12,.5)).to_matrix().to_4x4()
+            vis('J','seat',*JN);s.banks(-.55,t);day((0,0,1));s.seat.matrix_basis=M.Translation((.15,1.0,.0))@Euler((.10,.12,.5)).to_matrix().to_4x4()
             if sh=='a10':s.stand(J,(-.1,-.1,-.02),0,head=(-.25,.5*math.sin(t*2.2),0),breath=math.sin(t*3));J.hr.pose(t=t);J.face(up=.7,brow=.6,sad=.5,gaze=(1,-3,4));aim(cam,mix((.2,-4.6,.75),(.1,-5.2,1.15),ease(u)),mix((0,0,2.5),(0,0,1.85),ease(u)),lens=26)
             elif sh=='a11':
                 y=mix(.15,-.55,ease(t/d));r=(.0,y,-.02);s.stand(J,r,0,lean=.10,side=.06*math.sin(t*4),head=(.10,.08*math.sin(t*3),.08),feet=walkfeet(r,0,t*4.2,.13),R=((-.06,-.18,1.12),(.9,-.15,.35),(0,1,0),dict(curl=.5)),L=((.10,-.20,1.06),(-.95,-.1,.15),(0,1,0),dict(curl=.55)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.006);J.face(sad=.9,frown=.3,smile=-.4,blink=bl(.5,1.4),gaze=(0,-3,1.0));aim(cam,mix((.45,-3.6,1.35),(.25,-3.2,1.38),u),(0,y*.8,1.18),lens=40)
             else:s.stand(J,(-.25,-.35,-.02),0,head=(0,.9*math.sin(t*1.9),0),breath=math.sin(t*3));J.hr.pose(t=t,fl=.004);J.face(up=.5,sad=.8,smile=-.3);aim(cam,mix((1.0,-3.4,2.3),(1.5,-5.2,4.4),ease(u)),(-.05,.2,.9),lens=32)
         elif sh in('a13','a28'):
-            vis('plane','cv');b=sh=='a28';s.mood('#A9D0DC',.8,(.5,-.4,.9),3.,'#FFE9BE');y=mix(4.5,-5,u) if not b else mix(-2,9,u);[setattr(p,'rotation_euler',(0,t*40+i,0)) for i,p in enumerate(s.prop)];m=M.Translation((.3 if not b else .6,y,3.3+(1.2*u if b else 0)))@Rz(0 if not b else pi)@Euler((0,.12*math.sin(t*2),0)).to_matrix().to_4x4()@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
+            vis('plane','cv');b=sh=='a28';s.mood('#A9D0DC',.8,(.5,-.4,.9),3.,'#FFE9BE');y=mix(4.5,-5,u) if not b else mix(-1.5,5,u);[setattr(p,'rotation_euler',(0,t*40+i,0)) for i,p in enumerate(s.prop)];m=M.Translation((.3 if not b else .6,y,3.3+(1.2*u if b else 0)))@Rz(0 if not b else pi)@Euler((0,.12*math.sin(t*2),0)).to_matrix().to_4x4()@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
             aim(cam,(2.6,-6.5,7.2) if not b else (-1.8,-7.2,5.6),(0,mix(.5,-1.2,u),1.2) if not b else (.2,mix(0,4,u),2.2),lens=31)
         elif sh=='a14':
-            vis('J','plane','ray',*JN);s.banks(-.55,t);s.mood('#C4E6E2',1.,(.3,-.5,1),3.,'#FFE9B0',(1.4,-2.4,1.2),75,'#FFF0D0',None,0,tgt=(0,0,1.6));wv=math.sin(t*9)*.16
+            vis('J','plane',*JN);s.banks(-.55,t);s.mood('#C4E6E2',1.,(.3,-.5,1),3.,'#FFE9B0',(1.6,-2.2,.9),330,'#FFF0D0',None,0,tgt=(0,0,1.6));wv=math.sin(t*9)*.16
             m=M.Translation((mix(-3.5,3.5,u),1.6,10.5))@Rz(pi/2)@M.Scale(.42,4);s.pF.matrix_basis=s.pB.matrix_basis=m
             s.stand(J,(0,0,-.02),pi*.92,lean=-.10,head=(-.45,.1*math.sin(t*2),0),L=((.30,-.05,1.78),(.2+wv,0,1),(0,-1,0),dict(curl=.1,spread=.2)),R=((-.30,-.05,1.78),(-.2+wv,0,1),(0,-1,0),dict(curl=.1,spread=.2)));J.hr.pose(t=t,fl=.006);J.face();aim(cam,mix((.5,-2.2,.55),(.25,-2.0,.45),u),(0,.35,2.35),lens=25)
         elif sh in('a15','a23'):
@@ -304,28 +313,28 @@ class World:
                 else:o.location=(0,0,-9)
             aim(cam,mix((.20,-1.70,1.62),(.10,-1.30,1.58),ease(u)),(0,-.16,1.28+z0),lens=46)
         elif sh=='a16':
-            vis('J','ray',*JN);s.banks(-.55,t);day((0,0,1.4),(-1.0,-2.2,2.2),55);q=ease((t-.75)/.3);s.stand(J,(0,0,0),0,head=(.05-.05*q,mix(-.25,.62,q),.10*q),L=(mix((.24,-.05,.9),(.235,-.10,1.50),q),mix((0,-.2,-1),(-.1,.15,1),q),mix((-1,0,0),(-.5,-.8,.1),q),dict(curl=.25,thumb=.2)),breath=math.sin(t*2)*(1-q));J.hr.pose(t=t,fl=.004);J.face(up=.9*q,brow=.7*q,blink=bl(.72,1.7),smile=.25*q,gaze=(2.5,-2.2,1.0) if q>.3 else (-1,-3,1));aim(cam,mix((.0,-1.95,1.50),(.12,-1.45,1.50),ease(u)),(.02,0,1.46),lens=46)
+            vis('J',*JN);s.banks(-.55,t);day((0,0,1.4),(-1.0,-2.2,2.2),55);q=ease((t-.75)/.3);s.stand(J,(0,0,0),0,head=(.05-.05*q,mix(-.25,.62,q),.10*q),L=(mix((.24,-.05,.9),(.215,-.01,1.40),q),mix((0,-.2,-1),(-.05,.25,1),q),mix((-1,0,0),(-.55,-.75,.1),q),dict(curl=.25,thumb=.2)),breath=math.sin(t*2)*(1-q));J.hr.pose(t=t,fl=.004);J.face(up=.9*q,brow=.7*q,blink=bl(.72,1.7),smile=.25*q,gaze=(2.5,-2.2,1.0) if q>.3 else (-1,-3,1));aim(cam,mix((.0,-1.95,1.50),(.12,-1.45,1.50),ease(u)),(.02,0,1.46),lens=46)
         elif sh in('a17','a29'):
-            b=sh=='a29';w=.02 if not b else .16;vis('pb','water','foam','ray',*JN);s.banks(w,t,.5);day((0,0,.2),(1.0,-1.6,1.6),45);y=mix(1.3,-.35,ease(u*.9+.1)) if not b else mix(1.6,-1.9,u);x=.03*math.sin(t*1.6);s.boat((x,y,-.095),t,.20,.1)
-            if not b:aim(cam,mix((.55,-1.35,.62),(.28,-1.25,.42),ease(u)),mix((0,.9,.12),(0,-.1,0),ease(u)),lens=32)
+            b=sh=='a29';w=.02 if not b else .16;vis('pb','water','foam',*JN);s.banks(w,t,.5);day((0,0,.2),(1.0,-1.6,1.6),45);y=mix(1.3,-.35,ease(u*.9+.1)) if not b else mix(1.6,-1.9,u);x=.03*math.sin(t*1.6);s.boat((x,y,-.095),t,.30,.1)
+            if not b:aim(cam,mix((.50,-1.15,.55),(.24,-1.15,.36),ease(u)),mix((0,.9,.12),(0,-.1,0),ease(u)),lens=32)
             else:aim(cam,mix((.42,.55,.42),(.10,-3.9,1.15),ease(u)),(x*.5,mix(1.6,-1.3,u),mix(-.02,.35,ease(u))),lens=34)
         elif sh in('a18','a19'):
-            vis('dad','kid','water','foam','ray','pb',*JN);s.banks(.12,t,.5);s.mood('#FFE2B0',.55,(.5,-.5,.9),3.2,'#FFD28A',(1.4,-2.8,2.4),90,'#FFE3B0',(-1.6,2.2,2.6),90,'#FFF0C0',(0,0,.8));D_,K_=s.dad,s.kid;br=math.sin(t*2)
+            vis('dad','kid','water','foam','pb',*JN);s.banks(.12,t,.5);s.mood('#FFE2B0',.55,(.5,-.5,.9),3.2,'#FFD28A',(1.4,-2.8,2.4),90,'#FFE3B0',(-1.6,2.2,2.6),90,'#FFF0C0',(0,0,.8));D_,K_=s.dad,s.kid;br=math.sin(t*2)
             if sh=='a18':
                 g=.5+.5*math.sin(t*2.6);s.stand(D_,(-.52,.1,.0),.35,lean=.12,head=(.20,.25,.05),L=((.13,-.36,1.16+.02*g),(.4,-.9,.25),(-.3,.2,1),dict(curl=.15+.1*g,thumb=.2)),breath=br);D_.face(smile=.8,brow=.3*g,blink=bl(1.2),open=.14+.18*g*(t<2.2),gaze=K_.Mh.translation)
-                s.stand(K_,(.50,.0,.0),-.45,head=(-.28,-.18,.06),breath=br);K_.face(smile=.9,up=.5,brow=.5,blink=bl(.7,2.0),gaze=D_.Mh.translation);s.boat((.0,1.2-.25*t,-.095),t,.17);aim(cam,mix((.15,-3.7,1.40),(.05,-3.2,1.34),ease(u)),(-.02,0,.98),lens=36)
+                s.stand(K_,(.50,.0,.0),-.45,head=(-.28,-.18,.06),breath=br);K_.face(smile=.9,up=.5,brow=.5,blink=bl(.7,2.0),gaze=D_.Mh.translation);s.boat((.0,1.2-.25*t,-.095),t,.28);aim(cam,mix((.15,-3.7,1.40),(.05,-3.2,1.34),ease(u)),(-.02,0,.98),lens=36)
             else:
                 q=ease((t-.9)/.5);p=ease((t-1.7)/.5);s.stand(D_,(-.50,.1,.0),.25,lean=.30+.05*q,head=(.25,.15,0),L=(mix((.14,-.34,1.10),(.30,-.44,.74),q),mix((.4,-.9,.1),(.55,-.65,-.55),q),(-.3,.1,1),dict(curl=1.2,index=.02,thumb=.9)),breath=br);D_.face(smile=.6,open=.14+.2*abs(math.sin(t*6)),blink=bl(1.5),gaze=(0,mix(.2,-1.5,p),0))
-                s.stand(K_,(.50,.05,.0),-.35,lean=.15*q,head=(.25*q,-.15-.15*q,0),breath=br);K_.face(smile=.9,up=.5,blink=bl(1.1,2.6),gaze=(0,mix(.2,-1.5,p),0));s.boat((.0,mix(.9,-1.9,ease(clamp((t-.3)/3.2))),-.095),t,.19);aim(cam,mix((.45,-3.3,1.70),(.25,-3.9,1.55),ease(u)),mix((0,-.1,.80),(0,-.6,.60),ease(u)),lens=35)
+                s.stand(K_,(.50,.05,.0),-.35,lean=.15*q,head=(.25*q,-.15-.15*q,0),breath=br);K_.face(smile=.9,up=.5,blink=bl(1.1,2.6),gaze=(0,mix(.2,-1.5,p),0));s.boat((.0,mix(.9,-1.9,ease(clamp((t-.3)/3.2))),-.095),t,.30);aim(cam,mix((.45,-3.3,1.70),(.25,-3.9,1.55),ease(u)),mix((0,-.1,.80),(0,-.6,.60),ease(u)),lens=35)
         elif sh=='a20':
             vis('model','pb');s.mood('#BFD9D2',.6,(.6,-.4,.9),2.8,'#FFE3B0',(1.2,-1.8,2.2),45,'#FFF0D8');f=ease(clamp((t-.1)/2.55))*.93*8;i=min(7,int(f));p=s.path[i].lerp(s.path[i+1],f-i);dr=s.path[i+1]-s.path[i];s.pb.matrix_basis=M.Translation((p.x,p.y,.02+.005*math.sin(t*6)))@Rz(math.atan2(dr.x,-dr.y))@M.Scale(.17,4);aim(cam,mix((.1,.15,2.1),(.25,-2.35,1.75),ease(u)),mix((-.08,.55,0),(.08,-.55,0),ease(u)),lens=38)
         elif sh in('a21','a22','a24'):
-            w=.28 if sh=='a21' else mix(.45,2.1,ease(u)) if sh=='a22' else 1.1;vis('J','water','foam','pb',*(['ray'] if sh!='a24' else []),*JN);s.banks(w,t,.6)
+            w=.28 if sh=='a21' else mix(.45,2.1,ease(u)) if sh=='a22' else 1.1;vis('J','water','foam','pb',*JN);s.banks(w,t,.6)
             sp=.75 if sh!='a24' else .38;y=1.2-sp*t;x=.05*math.sin(t*2);r=(x,y,-.24);st=sh=='a24'
             s.stand(J,r,0,lean=.07+.16*st,side=.05*math.sin(t*4.5)*(1+st),head=(.10+.25*st,.06*math.sin(t*2),.05*math.sin(t*3)*(1+st)),feet=walkfeet(r,0,t*(5.2 if not st else 3.4),.19 if not st else .12),L=((.34,-.10+.08*math.sin(t*5),.98),(.5,-.3,-.7),(-.5,0,-1),dict(curl=.25)),R=((-.34,-.10-.08*math.sin(t*5),.98),(-.5,-.3,-.7),(.5,0,-1),dict(curl=.25)) if not st else ((-.10,-.20,1.05),(.9,-.1,.2),(0,1,0),dict(curl=.5)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.01)
             if not st:J.face(up=.3,brow=.2,smile=.1,blink=bl(.8,1.9),gaze=(0,y-1.6,0));day((0,y,1.1),(1.4,y-2.6,2.2),65,(-1.5,y+2,2.6))
             else:J.face(sad=.9,smile=-.4,blink=.45+.5*bl(.7),gaze=(0,y-1.5,.3));s.mood('#4F7F96',.40,(-.4,.5,1),1.6,'#9CC8F0',(1.2,y-2.2,2.2),40,'#BFDCF4',(-1.4,y+1.8,2.4),90,'#7FC0F0',(0,y,1.1))
-            s.boat((.02+.06*math.sin(t*1.3),y-1.05-(.0 if sh!='a22' else .3),-.095),t,.19)
+            s.boat((.02+.06*math.sin(t*1.3),y-1.05-(.0 if sh!='a22' else .3),-.095),t,.30)
             if sh=='a21':aim(cam,(.35,y-3.5,1.20),(0,y-.35,.78),lens=35)
             elif sh=='a22':aim(cam,mix((.3,y-4.4,2.0),(.2,y-5.6,4.6),ease(u)),(0,y-.2,.55),lens=32)
             else:aim(cam,mix((.25,y-2.5,1.35),(.15,y-2.2,1.32),u),(0,y,1.10),lens=42)
@@ -333,18 +342,19 @@ class World:
             w=2.4;jn=('base','near','far','trees','canopy');s.can.matrix_basis=M.Translation((w-.35,2.2 if sh=='a25' else 2.2,-.16+.01*math.sin(t*2)))@Rz(.18)@Euler((0,.03*math.sin(t*1.7),0)).to_matrix().to_4x4()
             s.banks(w,t,.6);Hm=M.Translation((w+2.6,3.9,.05))@Rz(-pi/2+.25);hx=lambda p:Hm@V(p)
             if sh=='a25':
-                vis('J','water','foam','canoe','hut','pb',*jn);y=mix(-1.1,-.75,ease(u));r=(.75,y,-.26);q=ease((t-1.0)/.3);s.stand(J,r,pi*.93-.12,lean=.05,head=(mix(.25,-.05,q),-.1,0),feet=walkfeet(r,pi,t*3.4,.10*(1-q)),R=((.26,-.05,.95),(0,-.3,-1),(-1,0,0),dict(curl=.3)) if 0 else None,L=(mix((.26,-.05,.90),(.20,-.45,1.28),q),mix((0,-.3,-1),(-.05,-1,.2),q),mix((-1,0,0),(-.2,0,-1),q),dict(curl=.25)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.006);J.face(up=q);s.boat((1.25,.6+.15*t,-.095),t,.19);day((1.5,1.5,.8),(0,-2.6,3),110,(3.5,6,3.5));aim(cam,mix((-.35,-4.1,1.75),(.35,-3.2,1.60),ease(u)),mix((1.2,1.0,.75),(1.7,1.8,.50),ease(u)),lens=36)
+                vis('J','water','foam','canoe','hut','pb',*jn);y=mix(-1.1,-.75,ease(u));r=(.45,y,-.26);q=ease((t-1.0)/.3);s.stand(J,r,pi*.93-.12,lean=.05,head=(mix(.25,-.05,q),-.1,0),feet=walkfeet(r,pi,t*3.4,.10*(1-q)),R=((.26,-.05,.95),(0,-.3,-1),(-1,0,0),dict(curl=.3)) if 0 else None,L=(mix((.26,-.05,.90),(.20,-.45,1.28),q),mix((0,-.3,-1),(-.05,-1,.2),q),mix((-1,0,0),(-.2,0,-1),q),dict(curl=.25)),breath=math.sin(t*4));J.hr.pose(t=t,fl=.006);J.face(up=q);s.boat((1.25,.6+.15*t,-.095),t,.30);day((1.5,1.5,.8),(0,-2.6,3),110,(3.5,6,3.5));aim(cam,mix((-.35,-4.1,1.75),(.35,-3.2,1.60),ease(u)),mix((1.25,1.0,.85),(1.75,1.8,.65),ease(u)),lens=30)
             elif sh=='a26':vis('water','foam','canoe','hut',*jn);day((w+2,3.5,1),(.5,1,3.4),150,(4.5,7.5,4));aim(cam,mix((.1,-.4,1.1),(.1,1.2,1.5),ease(u)),mix((w-.2,2.6,.4),(w+1.8,3.7,1.25),ease(u*1.3)),lens=32)
             else:
                 vis('J','hut','lg0','lg1','lg2',*jn);day((w+1.4,3.5,1),(1.6,1.6,2.4),85,(2.5,6.5,3.2));Y=-pi/2+.25;b=hx((.25,-.62,0));b.z=.05;s.sit(J,b+V((0,0,.02)),Y,t,head=(-.18,mix(-.1,-.55,ease((t-.3)/.5)),0),K=((-.095,-.36,.50),(.095,-.36,.50)),F=((-.10,-.52,.13),(.10,-.50,.13)),L=((.12,-.32,.66),(-.3,-.9,-.1),(0,0,-1),dict(curl=.4)),R=((-.12,-.32,.66),(.3,-.9,-.1),(0,0,-1),dict(curl=.4)),breath=math.sin(t*3));J.hr.pose(t=t);J.face(up=.6,brow=.8,sad=.5,smile=.6*ease((t-.8)/.5),gaze=s.lg[0].Mh.translation)
                 for i,(P,p0,p1) in enumerate(zip(s.lg,((-1.9,-3.0),(-1.0,-3.9),(-2.6,-2.2)),((-.62,-1.45),(.25,-2.9) if 0 else (-.95,-2.15),(-1.55,-1.25)))):
                     q=ease(t/(1.15+.15*i));l=hx((*mix(p0,p1,q),0));l.z=.02;dv=V(J.Mh.translation)-l;ya=math.atan2(dv.x,-dv.y);k=1-q;s.stand(P,l,ya,lean=.10+.12*(1-k)*(i==0),head=(.10,0,.04),feet=walkfeet(l,ya,t*7+i,.22*min(1,k*3),.05),L=(mix((.24,-.1,.95),(.16,-.45,1.10),q),mix((0,-.3,-1),(0,-1,.1),q),(-.3,0,1) if q>.5 else (-1,0,0),dict(curl=.25)) if i==0 else None);P.face(up=.7,brow=.8,sad=.3,open=.3*(i==0)*(t>.6),gaze=J.Mh.translation)
-                aim(cam,mix(hx((1.9,-4.0,1.55)),hx((1.5,-3.5,1.45)),ease(u)),hx((-.35,-1.1,.95)),lens=34)
+                aim(cam,mix(hx((1.9,-4.0,1.55)),hx((1.5,-3.5,1.45)),ease(u)),hx((-.30,-1.1,1.0)),lens=27)
         elif sh in('a30','a31'):
-            vis('J','pb','water','foam','ray',*JN);s.banks(.25,t,.5);day((0,0,1.3),(1.1,-2.4,2.2),60,(-1.4,1.8,2.5));e=sh=='a31';q=1 if e else ease((t-.1)/.6);wv=math.sin(t*10)*.18
+            vis('J','pb','water','foam',*JN);s.banks(.25,t,.5);day((0,0,1.3),(1.1,-2.4,2.2),60,(-1.4,1.8,2.5));e=sh=='a31';q=1 if e else ease((t-.1)/.6);wv=math.sin(t*10)*.18
             s.stand(J,(0,0,-.2),0,lean=.02,head=(.12 if not e else .0,.05*math.sin(t*2),.06+.04*math.sin(t*2.2)),L=((.07,-.40,1.10+.10*q),(-.55,-.75,.12),(0,-.1,1),dict(curl=.22,thumb=.2)),R=((-.13,-.38,1.08+.10*q),(.75,-.5,.10),(0,-.1,1),dict(curl=.25,thumb=.2)) if not e else ((-.30,-.16,1.42),(-.15+wv,-.1,1),(.1,-1,.1),dict(curl=.1,thumb=.1,spread=.2)),breath=math.sin(t*2));J.hr.pose(t=t,fl=.006)
             b=(J.hand[1].e.matrix_basis@V((0,0,-.09)));s.pb.matrix_basis=M.Translation((b.x,b.y,b.z+.035))@Rz(1.15+.1*math.sin(t*2))@M.Scale(.19,4);J.face(smile=1,brow=.4,blink=bl(.5,1.3) if not e else bl(1.1),gaze=b if not e and t<1.1 else (0,-3,1.3),sad=.15)
             aim(cam,mix((.08,-1.75,1.34),(.05,-1.45,1.33),ease(u)) if not e else mix((.05,-1.9,1.32),(.0,-2.2,1.30),ease(u)),(0,-.12,1.15),lens=44 if not e else 40)
+        if sh in('a01','a02','a03','a06','a07','a08'):s.clear(cam,(0,0,.7) if sh<'a03' else (0,0,0))
 if __name__=='__main__':
     mode,out=sys.argv[1:3];want=sys.argv[3:] or [x[0] for x in S];os.makedirs(out,exist_ok=True);W=int(os.environ.get('W','324' if mode=='still' else '648'))
     sc=reset(W,W*16//9,int(os.environ.get('SPP','8' if mode=='still' else '6')),world='#A8D0D6',strength=.55);sc.cycles.use_adaptive_sampling=False;cam=camera();cs=World()
@@ -355,5 +365,5 @@ if __name__=='__main__':
         for f in F:
             p=f'{out}/{n}_{f:05d}.jpg' if mode=='still' else f'{out}/{f:05d}.jpg'
             if mode!='still' and (f%int(os.environ.get('STEP','1')) or os.path.exists(p)):continue
-            cs.frame(n,f/FPS-b,e-b,cam);sc.render.filepath=p+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(p+'.tmp.jpg',p)
+            [cs.frame(n,f/FPS-b,e-b,cam) for _ in (0,1)];sc.render.filepath=p+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(p+'.tmp.jpg',p)
         print('SHOT',n,len(F),round(time.time()-t0,1),flush=True)
