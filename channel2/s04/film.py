@@ -238,7 +238,7 @@ class World:
             else:PP(C[1],(0,-.60,0),0,head=(.10,.38*math.sin(t*9),.0),R=((-.20,-.20,1.0),(-.3,-.8,0),(0,0,1),fl),L=((.20,-.20,1.0),(.3,-.8,0),(0,0,1),fl));PP(C[0],(-.80,-.3,0),.3,head=(.45,.1,0));PP(C[2],(.80,-.3,0),-.3,head=(.40,-.1,0));s.plan.location=(.3,-1.2,.91);s.plan.rotation_euler=(-pi/2,0,.3);[P.face(sad=.9,smile=-.7,brow=.2,blink=.35) for P in C];aim(cam,mix((.1,-2.9,1.62),(.05,-2.4,1.58),u),(0,-.5,1.42),lens=38)
         elif sh=='b21':
             vis('cab','A','pen');cab(52);q=ease((t-.05)/.7);w=ease((t-1.75)/.35);PP(A,(-.25,-.05,0),.0,lean=.02,head=(.10,-.12,.05),R=(mix((-.16,-.28,.92),(-.13,-.40,1.13),q),mix((.45,-.1,-.9),(.25,-.25,1),q),mix((0,1,0),(.3,.9,.1),q),dict(curl=.85,index=.55,thumb=.9)),L=((.24,-.12,.95),(.1,-.4,-.9),(-1,0,0),fl),breath=br)
-            h=A.hand[0].e.matrix_basis;tr=h@V((.01,.035,-.125));s.pen.matrix_basis=M.Translation(tr)@Rz(.0)@M.Rotation(-.55+.2*math.sin(t*2)*w,4,'Y')@M.Rotation(-pi/2,4,'X')@M.Scale(1.45,4);A.face(up=.6,brow=.7,smile=.7,blink=bl(1.3,2.5),gaze=tr);aim(cam,mix((-.05,-1.75,1.36),(-.12,-1.22,1.40),ease(u)),mix((-.24,0,1.26),(-.22,-.1,1.34),ease(u)),lens=40)
+            h=A.hand[0].e.matrix_basis;tr=h@V((.01,.035,-.125));s.pen.matrix_basis=M.Translation(tr)@Rz(.0)@M.Rotation(-.55+.2*math.sin(t*2)*w,4,'Y')@M.Rotation(-pi/2,4,'X')@M.Scale(1.45,4);A.face(up=.6,brow=.7,smile=.7,blink=bl(1.3,2.5),gaze=tr);aim(cam,mix((-.10,-1.80,1.36),(-.22,-1.42,1.38),ease(u)),mix((-.27,0,1.26),(-.33,-.1,1.32),ease(u)),lens=40)
         elif sh in('b25','b26'):
             vis(*MO,'jet') if sh=='b25' else vis('stars','earth','moonb','lm','jet')
             if sh=='b25':
