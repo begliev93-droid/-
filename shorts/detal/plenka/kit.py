@@ -5,8 +5,9 @@ C=dict(teal=(.03,.17,.2),wall=(.07,.27,.3),cream=(.8,.7,.52),sand=(.78,.5,.2),so
  film=(.02,.42,.85),water=(.01,.2,.9),orange=(.9,.2,.02),yellow=(.95,.5,.03),skin=(.78,.42,.25),brown=(.2,.075,.03),denim=(.04,.13,.28),
  white=(.85,.82,.75),dark=(.02,.02,.025),card=(.5,.27,.11),red=(.75,.05,.03),green=(.1,.3,.06),grey=(.45,.46,.47),pink=(.6,.18,.12),tea=(.3,.07,.01))
 M={}
+THREADS=1
 def reset():
-    bpy.ops.wm.read_factory_settings(use_empty=True); M.clear(); random.seed(7)
+    bpy.ops.wm.read_factory_settings(use_empty=True); M.clear(); random.seed(7); LABELS.clear()
 def mat(n,rough=.75,bump=.12,scale=9,alpha=1,emit=0,var=.12):
     k=(n,rough,bump,scale,alpha,emit,var)
     if k in M: return M[k]
@@ -14,21 +15,21 @@ def mat(n,rough=.75,bump=.12,scale=9,alpha=1,emit=0,var=.12):
     b.inputs['Roughness'].default_value=rough; b.inputs['Alpha'].default_value=alpha; b.inputs['Base Color'].default_value=(*c,1)
     if emit: b.inputs['Emission Color'].default_value=(*c,1); b.inputs['Emission Strength'].default_value=emit
     if bump:
-        g=t.nodes.new('ShaderNodeNewGeometry'); N=t.nodes.new('ShaderNodeTexNoise'); N.inputs['Scale'].default_value=scale; N.inputs['Detail'].default_value=4
-        t.links.new(g.outputs['Position'],N.inputs['Vector']); B=t.nodes.new('ShaderNodeBump'); B.inputs['Strength'].default_value=bump; B.inputs['Distance'].default_value=.05
+        g=t.nodes.new('ShaderNodeTexCoord'); N=t.nodes.new('ShaderNodeTexNoise'); N.inputs['Scale'].default_value=scale; N.inputs['Detail'].default_value=4
+        t.links.new(g.outputs['Object'],N.inputs['Vector']); B=t.nodes.new('ShaderNodeBump'); B.inputs['Strength'].default_value=bump; B.inputs['Distance'].default_value=.05
         t.links.new(N.outputs[0],B.inputs['Height']); t.links.new(B.outputs[0],b.inputs['Normal'])
         r=t.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.3; r.color_ramp.elements[1].position=.7
         r.color_ramp.elements[0].color=(*[x*(1-var*2) for x in c],1); r.color_ramp.elements[1].color=(*[min(1,x*(1+var)) for x in c],1)
         t.links.new(N.outputs[0],r.inputs[0]); t.links.new(r.outputs[0],b.inputs['Base Color'])
     M[k]=m; return m
-def wetmat(base,z,soft=.12,scale=22,wet=(.02,.075,.16)):
+def wetmat(base,z,soft=.12,scale=22,wet=(.02,.075,.16),inv=False):
     """Материал, который темнеет от воды ниже высоты z (мировая ось Z)"""
     m=mat(base,.85,.25,scale).copy(); t=m.node_tree; b=t.nodes['Principled BSDF']; col=b.inputs['Base Color'].links[0].from_socket
     g=t.nodes.new('ShaderNodeNewGeometry'); s=t.nodes.new('ShaderNodeSeparateXYZ'); n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=2.4
     t.links.new(g.outputs['Position'],s.inputs[0]); t.links.new(g.outputs['Position'],n.inputs['Vector'])
     a=t.nodes.new('ShaderNodeMath'); a.operation='MULTIPLY_ADD'; a.inputs[1].default_value=.55; a.inputs[2].default_value=-.27; t.links.new(n.outputs[0],a.inputs[0])
     d=t.nodes.new('ShaderNodeMath'); t.links.new(a.outputs[0],d.inputs[0]); t.links.new(s.outputs[2],d.inputs[1])
-    r=t.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=z-soft; r.inputs[2].default_value=z+soft; r.inputs[3].default_value=1; r.inputs[4].default_value=0; t.links.new(d.outputs[0],r.inputs[0])
+    r=t.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=z-soft; r.inputs[2].default_value=z+soft; r.inputs[3].default_value=0 if inv else 1; r.inputs[4].default_value=1 if inv else 0; t.links.new(d.outputs[0],r.inputs[0])
     x=t.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; t.links.new(r.outputs[0],x.inputs[0]); t.links.new(col,x.inputs[6]); x.inputs[7].default_value=(*wet,1); t.links.new(x.outputs[2],b.inputs['Base Color'])
     return m
 def fin(o,m,smooth=True):
@@ -52,8 +53,9 @@ def tube(ps,r,m,cyc=False):
     """Гладкая трубка через точки; r — число или список радиусов"""
     c=bpy.data.curves.new('c','CURVE'); c.dimensions='3D'; c.bevel_depth=1; c.bevel_resolution=6; c.resolution_u=10; s=c.splines.new('BEZIER'); s.bezier_points.add(len(ps)-1); s.use_cyclic_u=cyc
     R=r if hasattr(r,'__len__') else [r]*len(ps)
-    for p,q,w in zip(s.bezier_points,ps,R): p.co=q; p.handle_left_type=p.handle_right_type='AUTO'; p.radius=w
-    o=bpy.data.objects.new('c',c); bpy.context.collection.objects.link(o); c.materials.append(mat(m) if isinstance(m,(str,tuple)) else m)
+    O=V(ps[0])
+    for p,q,w in zip(s.bezier_points,ps,R): p.co=V(q)-O; p.handle_left_type=p.handle_right_type='AUTO'; p.radius=w
+    o=bpy.data.objects.new('c',c); o.location=O; bpy.context.collection.objects.link(o); c.materials.append(mat(m) if isinstance(m,(str,tuple)) else m)
     if not cyc: sph(ps[0],R[0],m,seg=20); sph(ps[-1],R[-1],m,seg=20)
     return o
 def drop(l,s=.1,up=False):
@@ -77,14 +79,17 @@ def sheet(l,sx,sy,m,amp=.03,nz=1.4,f=None,n=90):
 film=lambda a=.62: mat('film',.16,0,alpha=a,emit=.12)
 def area(l,t,e,s,c=(1,1,1)):
     d=bpy.data.lights.new('a','AREA'); d.energy=e; d.size=s; d.color=c; o=bpy.data.objects.new('a',d); o.location=l; o.rotation_euler=(V(t)-V(l)).to_track_quat('-Z','Y').to_euler(); bpy.context.collection.objects.link(o)
+LABELS=[]
+def project(p):
+    s=bpy.context.scene; o=s.camera; bpy.context.view_layer.update(); q=o.matrix_world.inverted()@V(p); k=o.data.lens/36; return .5+k*q.x/-q.z*16/9,.5-k*q.y/-q.z
 def setup(cam,tgt,lens=45,bg=(.05,.2,.24),amb=.75,key=900,fill=250,ld=(-4,-6,8),dof=None):
     s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; n=w.node_tree.nodes['Background']; n.inputs[0].default_value=(*bg,1); n.inputs[1].default_value=amb
     T=V(tgt); area(T+V(ld),T,key,2.5,(1,.86,.7)); area(T+V((6,-5,3)),T,fill,5,(.55,.8,1)); area(T+V((2,6,6)),T,key*.5,3,(1,.75,.5))
     d=bpy.data.cameras.new('c'); d.lens=lens; d.sensor_fit='VERTICAL'; d.sensor_height=36; o=bpy.data.objects.new('c',d); o.location=cam; o.rotation_euler=(T-V(cam)).to_track_quat('-Z','Y').to_euler(); bpy.context.collection.objects.link(o); s.camera=o
     if dof: d.dof.use_dof=True; d.dof.focus_distance=(T-V(cam)).length; d.dof.aperture_fstop=dof
 def render(path,w=540,h=960,spp=24):
-    s=bpy.context.scene; r=s.render; r.engine='CYCLES'; r.resolution_x=w; r.resolution_y=h; c=s.cycles; c.samples=spp; c.use_denoising=True; c.max_bounces=4; c.transparent_max_bounces=6; c.use_adaptive_sampling=True
-    s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.35; r.filepath=path; r.threads_mode='FIXED'; r.threads=2; bpy.ops.render.render(write_still=True)
+    s=bpy.context.scene; r=s.render; r.engine='CYCLES'; r.resolution_x=w; r.resolution_y=h; c=s.cycles; c.samples=spp; c.use_denoising=True; c.max_bounces=c.diffuse_bounces=c.glossy_bounces=2; c.denoising_quality='BALANCED'; c.adaptive_threshold=.1; c.adaptive_min_samples=0; c.use_light_tree=False; c.caustics_reflective=c.caustics_refractive=False; c.transparent_max_bounces=6; c.use_adaptive_sampling=True
+    s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.35; c.seed=3; s.render.image_settings.compression=15; r.filepath=path; r.threads_mode='FIXED'; r.threads=THREADS; bpy.ops.render.render(write_still=True)
 # ---------- разрез пола ----------
 def slab(x,w,d,top,h,m='conc',pebbles=38,wet=None):
     """Бетон с камешками на срезе; верх на top, передний срез y=-d/2"""
@@ -107,18 +112,18 @@ def carton(l,s=.6,m=None,wet=False,rot=0,open_=False):
 # ---------- строитель ----------
 def ik(a,b,l1,l2,pole):
     a,b=V(a),V(b); d=b-a; L=min(d.length,(l1+l2)*.995); d.normalize(); x=(l1*l1-l2*l2+L*L)/(2*L); h=math.sqrt(max(0,l1*l1-x*x)); p=V(pole)-d*V(pole).dot(d); p.normalize(); return a+d*x+p*h,a+d*L
-def worker(o=(0,0,0),hands=((-.5,-.7,1.2),(.5,-.7,1.2)),look=(0,0),mood='calm',shirt='yellow',lean=0,head_tilt=0,legs=True):
+def worker(o=(0,0,0),hands=((-.5,-.7,1.2),(.5,-.7,1.2)),look=(0,0),mood='calm',shirt='yellow',lean=0,head_tilt=0,legs=True,crouch=0,feet=((0,0),(0,0)),blink=0):
     """Бригадир: каска, усы, комбинезон, перчатки. Лицом к −Y. look: сдвиг зрачков"""
-    O=V(o); hip=O+V((0,0,.95)); ch=hip+V((0,-math.sin(lean)*.75,math.cos(lean)*.75)); 
+    O=V(o); hip=O+V((0,crouch*.5,.95-crouch)); ch=hip+V((0,-math.sin(lean)*.75,math.cos(lean)*.75)); 
     mix=lambda k:hip.lerp(ch,k)
     tube([mix(-.05),mix(.4),mix(.85)],[.37,.42,.37],shirt); tube([mix(-.12),mix(.18),mix(.5)],[.385,.435,.425],'denim')
     for s in(-1,1):
         a=mix(.45)+V((s*.2,-.39,0)); b=mix(.98)+V((s*.24,-.24,.04)); e=mix(1.08)+V((s*.24,.05,.05)); tube([a,(a+b)/2+V((0,-.05,0)),b,e],.055,'denim'); sph(a+V((0,-.06,0)),(.05,.03,.05),'cream',seg=16)
     box(mix(.3)+V((0,-.44,0)),(.3,.05,.2),'denim',.03)
     if legs:
-        for s in(-1,1): f=O+V((s*.2,0,.12)); tube([hip+V((s*.17,0,-.05)),hip.lerp(f,.5)+V((s*.02,-.04,0)),f],[.2,.17,.16],'denim'); sph(f+V((0,-.1,-.01)),(.17,.28,.12),'brown')
+        for s,ft in zip((-1,1),feet): f=O+V((s*.2,ft[0],.12+ft[1])); tube([hip+V((s*.17,0,-.05)),hip.lerp(f,.5)+V((s*.02,-.04-crouch*.9,0)),f],[.2,.17,.16],'denim'); sph(f+V((0,-.1,-.01)),(.17,.28,.12),'brown')
     for s,h in zip((-1,1),hands):
-        sh=mix(.86)+V((s*.34,0,0)); H=O+V(h); e,H=ik(sh,H,.43,.43,(s*.8,.3,-1)); tube([sh,sh.lerp(e,.55),e],[.165,.15,.13],shirt); tube([e,e.lerp(H,.5),H],[.13,.115,.1],'skin' if False else shirt)
+        sh=mix(.86)+V((s*.34,0,0)); H=O+V(h); e,H=ik(sh,H,.43,.43,(s*.8,.3,-1)); tube([sh,sh.lerp(e,.55),e],[.165,.15,.13],shirt); tube([e,e.lerp(H,.5),H],[.121,.112,.1],'skin' if False else shirt)
         d=(H-e).normalized(); q=d.to_track_quat('Z','Y').to_euler(); tor(H+d*.0,.105,.035,'cream',q); sph(H+d*.11,(.12,.1,.13),'cream',q)
         side=V((-s,0,.25)).normalized()
         for k in range(4): z=H+d*.19+V((0,0,.085-.055*k)); tube([z,z+d*.06+side*.02,z+d*.09+side*.06],[.042,.04,.034],'cream')
@@ -131,7 +136,7 @@ def worker(o=(0,0,0),hands=((-.5,-.7,1.2),(.5,-.7,1.2)),look=(0,0),mood='calm',s
         sph((s*.36,.02,-.02),(.06,.09,.11),sk); ec=V((s*.135,-.285,.06)); sph(ec,(.095,.075,.105),mat('white',.25,0)); g=ec+V((look[0]*.05,-.062,look[1]*.05)); sph(g,(.046,.022,.05),mat((.06,.2,.11),.2,0)); sph(g+V((0,-.012,0)),(.025,.018,.028),mat('dark',.1,0)); sph(g+V((.015,-.03,.02)),.008,mat('white',.1,0,emit=1),seg=10)
         up={'calm':(.0,.0),'wow':(.05,.02),'sad':(.02,.05),'smile':(.03,.0)}[mood]
         tube([(s*.055,-.35,.165+up[0]*.6+up[1]),(s*.14,-.35,.19+up[0]*.6),(s*.225,-.305,.165+up[0]*.6-up[1])],[.022,.032,.02],'brown')
-        sph(ec+V((0,-.004,.058 if mood!='wow' else .085)),(.103,.08,.055),sk)
+        sph(ec+V((0,-.004-.012*blink,(.058 if mood!='wow' else .085)*(1-blink))),(.103,.08+.012*blink,.055+.055*blink),sk)
         tube([(s*.02,-.375,-.125),(s*.1,-.37,-.145),(s*.2,-.315,-.185 if mood!='smile' else -.15)],[.05,.055,.02],'brown')
     sph((0,-.37,-.035),(.075,.085,.08),mat((.8,.36,.22),.55,.05,7))
     if mood=='wow': sph((0,-.325,-.235),(.055,.03,.06),mat((.15,.02,.02),.5,0))
@@ -143,4 +148,4 @@ def worker(o=(0,0,0),hands=((-.5,-.7,1.2),(.5,-.7,1.2)),look=(0,0),mood='calm',s
     tube([(0,-.36,.4),(0,-.15,.57),(0,.1,.6),(0,.35,.45)],.045,mat('orange',.35,.04))
     bpy.ops.object.empty_add(location=(0,0,0)); E=bpy.context.object
     for x in set(bpy.data.objects)-before-{E}: x.parent=E
-    E.location=hc; E.rotation_euler=(lean*.35-head_tilt*0+(-.12 if look[1]<-.3 else 0)*-1,head_tilt,look[0]*.35)
+    E.location=hc; E.rotation_euler=(lean*.35-look[1]*(.16 if look[1]<0 else .42),head_tilt,look[0]*.45)

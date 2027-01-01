@@ -4,3 +4,5 @@ out/
 *.wav
 video/node_modules/
 video/out/
+shorts/detal/plenka/out/
+shorts/detal/**/__pycache__/
