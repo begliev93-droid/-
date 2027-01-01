@@ -1,0 +1,76 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Rubik Black,100,&H00FFFFFF,&H00FFFFFF,&H00251B0D,&H64000000,0,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.08,0:00:00.64,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Ночь{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.82,0:00:01.43,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Одиннадцать
+Dialogue: 0,0:00:01.43,0:00:02.20,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}километров{\c&HFFFFFF&} над
+Dialogue: 0,0:00:02.20,0:00:02.78,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}океаном
+Dialogue: 0,0:00:03.00,0:00:03.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И вдруг стекло
+Dialogue: 0,0:00:03.94,0:00:04.94,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}кабины начинает
+Dialogue: 0,0:00:04.94,0:00:05.75,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}светиться{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.03,0:00:06.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Тысяча девятьсот
+Dialogue: 0,0:00:06.93,0:00:07.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}восемьдесят
+Dialogue: 0,0:00:07.57,0:00:08.33,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}второй год
+Dialogue: 0,0:00:08.40,0:00:09.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}На борту двести
+Dialogue: 0,0:00:09.34,0:00:10.22,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}шестьдесят три
+Dialogue: 0,0:00:10.22,0:00:10.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}человека{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.07,0:00:11.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Глохнет{\c&HFFFFFF&} первый
+Dialogue: 0,0:00:11.86,0:00:12.56,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}двигатель
+Dialogue: 0,0:00:12.67,0:00:13.51,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Потом второй
+Dialogue: 0,0:00:13.82,0:00:14.38,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Третий
+Dialogue: 0,0:00:14.63,0:00:15.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Четвёртый
+Dialogue: 0,0:00:15.79,0:00:16.45,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Тишина{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.71,0:00:17.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Огромный самолёт
+Dialogue: 0,0:00:17.65,0:00:18.39,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}летит вниз
+Dialogue: 0,0:00:18.39,0:00:19.17,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}как {\c&H45C1FF&}планер{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.32,0:00:20.33,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Капитан Эрик Муди
+Dialogue: 0,0:00:20.33,0:00:21.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}спокойно говорит
+Dialogue: 0,0:00:21.29,0:00:22.08,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}пассажирам
+Dialogue: 0,0:00:22.25,0:00:23.19,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}«У нас небольшая
+Dialogue: 0,0:00:23.19,0:00:23.87,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}проблема{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.85,0:00:24.78,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Остановились все
+Dialogue: 0,0:00:24.78,0:00:25.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}четыре{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.16,0:00:25.93,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}двигателя»
+Dialogue: 0,0:00:26.09,0:00:27.00,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Экипаж пробует
+Dialogue: 0,0:00:27.00,0:00:27.96,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}запустить их
+Dialogue: 0,0:00:28.00,0:00:29.37,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Снова{\c&HFFFFFF&} и {\c&H45C1FF&}снова{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.65,0:00:30.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Ничего{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.51,0:00:31.79,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}До воды всё {\c&H45C1FF&}ближе{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.04,0:00:33.34,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И вдруг двигатель
+Dialogue: 0,0:00:33.34,0:00:33.86,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}оживает!{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.95,0:00:34.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}За ним второй
+Dialogue: 0,0:00:34.98,0:00:35.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}третий
+Dialogue: 0,0:00:35.57,0:00:36.38,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}четвёртый
+Dialogue: 0,0:00:36.56,0:00:37.29,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Спасены?{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.50,0:00:38.41,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ещё {\c&H45C1FF&}нет{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.55,0:00:39.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Впереди аэропорт
+Dialogue: 0,0:00:39.70,0:00:40.65,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}но пилоты почти
+Dialogue: 0,0:00:40.65,0:00:41.72,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}не видят {\c&H45C1FF&}огней{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.85,0:00:42.59,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Стекло стало
+Dialogue: 0,0:00:42.59,0:00:43.12,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}мутным{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.12,0:00:44.26,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}как будто его тёрли
+Dialogue: 0,0:00:44.26,0:00:45.00,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}наждачкой{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.11,0:00:46.04,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Чистой осталась
+Dialogue: 0,0:00:46.04,0:00:46.80,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}только узкая
+Dialogue: 0,0:00:46.80,0:00:47.85,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}полоска{\c&HFFFFFF&} с краю
+Dialogue: 0,0:00:47.87,0:00:49.00,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Сантиметров {\c&H45C1FF&}пять{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.12,0:00:50.09,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}И капитан сажает
+Dialogue: 0,0:00:50.09,0:00:50.70,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}самолёт
+Dialogue: 0,0:00:50.70,0:00:51.38,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}глядя в эту
+Dialogue: 0,0:00:51.38,0:00:52.02,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}полоску{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.20,0:00:52.98,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Все {\c&H45C1FF&}живы{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.25,0:00:54.16,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Что это было?
+Dialogue: 0,0:00:54.35,0:00:55.07,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}Вулкан{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.23,0:00:56.63,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ночью пилоты не увидели
+Dialogue: 0,0:00:56.63,0:00:57.57,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}облако {\c&H45C1FF&}пепла{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.78,0:00:58.62,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Всё решила
+Dialogue: 0,0:00:58.62,0:00:59.35,S,,0,0,0,,{\pos(540,1330)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H45C1FF&}мелочь{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.70,S,,0,0,0,,{\pos(540,230)\fs98\fad(0,150)}{\c&H45C1FF&}Рейс 9\N{\c&HFFFFFF&}11 км над океаном
+Dialogue: 1,0:00:06.03,0:00:08.35,S,,0,0,0,,{\pos(540,230)\fs120\fad(150,150)}{\c&H45C1FF&}1982
+Dialogue: 1,0:00:59.50,0:01:01.00,S,,0,0,0,,{\pos(540,330)\fs150\fad(120,150)}{\c&H45C1FF&}Подпишись
