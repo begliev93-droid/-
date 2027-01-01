@@ -202,7 +202,7 @@ class World:
     def rig(s,sink=0,lvl_u=.8,lvl_l=0,pull=0,rec=0,end=None,sway=0):
         """механизм: sink — опускание нижней банки, end — куда идёт верёвка вместо крючка"""
         s.rf.location=(0,-rec,0);s.trg.rotation_euler=(-.45*pull,0,0);s.up.matrix_basis=M.Translation((0,-.177,1.265));lo=V((sway,-.115,1.02-sink));s.lo.matrix_basis=M.Translation(lo)@M.Rotation(-sway*1.5,4,'Y')
-        s.wu.location=(0,0,.008+.085*lvl_u);s.wl.location=(0,0,.006+.085*lvl_l);tr=V((0,-.004-.014*pull-rec,1.466)) if end is None else V(end);settube(s.str,[tr,V((0,-.108,1.456)),V((0,-.1225,1.449)),V((0,-.1155,1.438)),lo+V((0,0,.165))]);s.knot.matrix_basis=M.Translation(tr)@M.Rotation(pi/2,4,'X')
+        s.wu.location=(0,0,.008+.085*lvl_u);s.wl.location=(0,0,.006+.085*lvl_l);tr=V((0,-.004-.014*pull-rec,1.466)) if end is None else V(end);settube(s.str,[tr,V((0,-.108,1.456)),V((0,-.1225,1.449)),V((0,-.1155,1.438)),lo+V((0,0,.152))]);s.knot.matrix_basis=M.Translation(tr)@M.Rotation(pi/2,4,'X')
     def shot(s,t,t0):
         """вспышка/отдача/дым выстрела в момент t0"""
         q=t-t0;on=0<=q<.085;s.fl.matrix_basis=M.Translation((0,.83,1.56))@M.Rotation(2.1*(q>.04),4,'Y')@M.Scale(1.3 if q<.045 else .8,4);r=random.Random(3)
@@ -226,7 +226,7 @@ class World:
         elif sh in('c02','c20'):
             t0=.82 if sh=='c02' else .14;on,rc=s.shot(t,t0);vis(*TR,*RG,*(['fl'] if on else []),*(['smk'] if t>t0 else []),*(['wl'] if sh=='c20' else []));p=ease((t-t0+.12)/.12);s.rig(sink=.012+.014*p,lvl_u=.5,lvl_l=.7,pull=p,rec=rc,sway=.003*math.sin(t*5));s.night((0,0,1.4),(1.1,-.9,2.2),17,(-1.6,.5,2.5),22);k=.012*max(0,1-(t-t0)/.25)*math.sin(t*90)*(t>t0)
             if sh=='c02':aim(cam,mix((1.55,-.75,1.62),(1.30,-.55,1.52),ease(u)),(0,.12,1.36+k),lens=30)
-            else:aim(cam,mix((1.25,1.00,2.02),(1.18,.95,1.98),u),(0,.52,1.50+k),lens=32)
+            else:aim(cam,mix((-1.42,-.62,1.80),(-1.32,-.58,1.77),u),(0,.30,1.47+k),lens=27)
         elif sh in('c03','c05'):
             vis('coast','far','boats',*SKY);s.night((0,6,2),None,0,None,0,ws=.95,sun=(-.45,-.55,.6),se=2.3)
             if sh=='c03':
@@ -244,14 +244,14 @@ class World:
             e=sh=='c23';vis(*TR,'T1','T2',*(['fls'] if e else []));s.night((0,9.4,1.6),(1.6,7.4,2.9),42,(-1.6,10.6,3.),60,ws=.8,sun=(-.4,-.7,.6),se=1.3);z=.36
             if not e:
                 q=ease((t-.45)/.35);w=ease((t-1.95)/.3);PP(T1,(-.10,9.42,z),0,lean=.10*q,side=.05*q,head=(.02,mix(0,-.45,q)*(1-w),.10*q*(1-w)),R=(mix((-.26,-.26,1.10),(-.185,-.03,1.50),q),mix((.2,-1,.2),(.12,.05,1),q),mix((0,0,-1),(.5,-1,0),q),dict(curl=.25,spread=.1,thumb=.3)),L=((.22,-.30,1.14),(-.2,-1,0),(0,0,-1),fl),breath=br);T1.face(frown=.6*(1-w),brow=.2+.7*w,up=.3+.5*w,open=.12*w,smile=-.1,blink=bl(.4,1.9),gaze=(-.9+.9*w,2,1.7))
-                PP(T2,(.78,9.55,z-.02),-.12,head=(.03,-.55*ease((t-1.2)/.3),0),breath=-br,L=((.24,-.26,1.10),(0,-1,0),(0,0,-1),fl),R=((-.20,-.28,1.10),(.2,-1,0),(0,0,-1),fl));T2.face(frown=.3,brow=.3,blink=bl(.9,2.3),gaze=T1.Mh.translation if t>1.2 else (0,0,1.5));aim(cam,mix((.55,6.5,1.95),(.25,7.25,1.92),ease(u)),(.16,9.4,1.80),lens=38)
+                PP(T2,(.60,9.55,z-.02),-.12,head=(.03,-.55*ease((t-1.2)/.3),0),breath=-br,L=((.24,-.26,1.10),(0,-1,0),(0,0,-1),fl),R=((-.20,-.28,1.10),(.2,-1,0),(0,0,-1),fl));T2.face(frown=.3,brow=.3,blink=bl(.9,2.3),gaze=T1.Mh.translation if t>1.2 else (0,0,1.5));aim(cam,mix((.55,6.5,1.95),(.25,7.25,1.92),ease(u)),(.22,9.4,1.80),lens=36)
             else:
                 X=(.35,1.25,2.25);a=sum(max(0,1-abs(t-x-.18)/.28) for x in X)
                 for i,(o,x) in enumerate(zip(s.fls,X)):on=0<=t-x<.09;o.location=((-1.6,.9,-.5)[i],.75,1.62 if on else -50);o.scale=(1,)*3
                 PP(T1,(-.25,9.42,z-.13*a),pi*.80 if 0 else .32,lean=.06+.12*a,head=(.05,-.2,0),breath=br,R=((-.2,-.30,1.14+.10*a),(.2,-1,.1),(0,0,-1),fl),L=((.22,-.30,1.14+.10*a),(-.2,-1,.1),(0,0,-1),fl));T1.face(frown=.5,brow=.3,up=.5*a,smile=-.3,blink=max(bl(1.8),.8*a*(a>.8)),gaze=(.4,1,1.6));q=ease((t-1.5)/.3)
                 PP(T2,(.62,9.50,z-.02-.13*a),-.30+.15*q,lean=.05+.10*a,head=(.03,mix(.15,-.55,q),0),breath=-br,R=((-.25,-.30,1.14),(.2,-1,.1),(0,0,-1),fl),L=(mix((.22,-.30,1.14),(.16,-.42,1.42),q),mix((-.2,-1,.1),(-.25,-1,.25),q),(0,0,-1),dict(curl=mix(.35,.9,q),index=.05)));T2.face(frown=.4,brow=.4,open=.25*max(0,math.sin(t*10))*(1.6<t<2.9),blink=bl(.9,2.6),gaze=(0,1,1.6) if q<.5 else T1.Mh.translation)
-                if u<.42:k=u/.42;aim(cam,mix((1.15,11.0,2.35),(.95,10.75,2.25),k),(-.1,3.5,1.55),lens=30)
-                else:k=(u-.42)/.58;aim(cam,mix((.45,6.9,1.98),(.25,7.2,1.92),ease(k)),(.16,9.4,1.76),lens=38)
+                if u<.42:k=u/.42;aim(cam,mix((.9,8.0,2.05),(.7,7.6,2.0),k),(-.3,.8,1.62),lens=44)
+                else:k=(u-.42)/.58;aim(cam,mix((.45,6.9,1.98),(.25,7.2,1.92),ease(k)),(.18,9.4,1.76),lens=35)
         elif sh=='c08':
             vis(*TR);s.night((0,0,1),(.5,-.9,2.8),30,(-4,.2,2.8),40,ws=.8);aim(cam,mix((3.0,-1.5,3.3),(1.8,-1.3,2.9),ease(u)),mix((-.8,-.2,.5),(-1.4,-.2,.5),u),lens=28)
         elif sh=='c09':
@@ -268,11 +268,11 @@ class World:
         elif sh=='c12':
             vis(*TR,'tins','H');s.night((0,.7,1.6),(1.2,-.3,2.5),16,(-1,1.4,2.3),16);q=ease(t/.75);bk=ease((t-1.0)/.5);a=V((.085,.62,1.512));c0=a+V((0,.08,.16))*(1-q);s.up.matrix_basis=M.Translation((-.085,.61,1.512));s.lo.matrix_basis=M.Translation(c0);w=c0+V((.10,-.17,.052))+V((.18,-.16,.05))*bk;s.hand(w,(-.75,.65,0),(.65,.75,0),w+V((.42,-.32,-.12)),curl=mix(.55,.2,bk),thumb=mix(.5,.1,bk));aim(cam,mix((.16,-.30,1.90),(.02,.08,1.80),ease(u)),(0,.62,1.56),lens=40)
         elif sh in('c13','c14','c15','c17','c18','c19'):
-            on={'c13':('rifle','rig','tins','wu','can','H',*(['stm'] if t>.42 else [])),'c14':('rifle','rig','tins','wu','str','H'),'c15':(*RG,'H','nail',*(['drop'] if t>2.5 else [])),'c17':(*RG,'wl','drop'),'c18':(*RG,'wl','drop'),'c19':(*RG,'wl')}[sh];vis('field','lamp',*SKY,*on);s.night((0,-.12,1.25),(.95,-.75,1.95),8.5,(-.7,.3,1.8),7,ws=.8)
+            on={'c13':('tins','wu','can','H',*(['stm'] if t>.42 else [])),'c14':('rifle','rig','tins','wu','str','H'),'c15':(*RG,'H','nail',*(['drop'] if t>2.5 else [])),'c17':(*RG,'wl','drop'),'c18':(*RG,'wl','drop'),'c19':(*RG,'wl')}[sh];vis('field','lamp',*SKY,*on);s.night((0,-.12,1.25),(.95,-.75,1.95),8.5,(-.7,.3,1.8),7,ws=.8)
             hole=V((0,-.1455,1.262))
             if sh=='c13':
-                s.rig(lvl_u=.05+.78*ease((t-.5)/1.3));s.lo.location=(0,0,-50);q=ease(t/.45);tl=mix(.3,1.95,q);mouth=V((.015,-.255,1.455));e=M.Translation(mouth)@M.Rotation(-tl,4,'X')@M.Translation((0,0,-.13))
-                s.can.matrix_basis=e;c=e.translation;w=c+V((.115,.08,-.005));s.hand(w,(-.35,1,.10),(-1,-.25,0),w+V((.22,-.55,-.18)),curl=.8,thumb=.5);b=V((.0,-.185,1.27+.085*s.wu.location.z/.1));settube(s.stm,[mouth,mouth+V((-.004,.030,-.004)),mix(mouth,b,.5)+V((0,.022,.015)),mix(mouth,b,.8)+V((0,.008,0)),b],[.9,1,.9,.8,.9]);aim(cam,mix((.66,-.02,1.66),(.50,-.04,1.58),ease(u)),(0,-.20,1.35),lens=36)
+                s.night((-.05,.6,1.6),(.9,-.3,2.5),15,(-1,1.4,2.3),15);s.up.matrix_basis=M.Translation((-.02,.60,1.512));s.lo.matrix_basis=M.Translation((.17,.64,1.512));lv=.05+.78*ease((t-.5)/1.3);s.wu.location=(0,0,.008+.085*lv);q=ease(t/.45);tl=mix(.3,1.95,q);mouth=V((-.125,.59,1.715));dr=V((math.sin(tl),0,math.cos(tl)));c=mouth-dr*.13;s.can.matrix_basis=M.Translation(c)@M.Rotation(tl,4,'Y')
+                w=c+V((-.095,-.088,-.055));s.hand(w,(.86,.12,.48),(0,1,0),w+V((-.30,-.34,-.36)),curl=.45,thumb=.3);b=V((-.02,.595,1.52+.085*lv));settube(s.stm,[mouth,mouth+V((.034,0,-.004)),mix(mouth,b,.5)+V((.026,0,.022)),mix(mouth,b,.8)+V((.010,0,0)),b],[.9,1,.9,.8,.9]);aim(cam,mix((.12,-.16,2.02),(.02,.0,1.96),ease(u)),(-.05,.60,1.61),lens=37)
             elif sh=='c14':
                 q=ease((t-.3)/1.3);bk=ease((t-2.2)/.5);tug=.010*math.sin(t*9)*(1.6<t<2.2);p=mix((.02,-.30,1.20),(.006,-.008+tug,1.466),q) if t<1.62 else V((.004,-.008+tug,1.466));s.rig(end=p if t<2.2 else None,sway=.006*math.sin(t*6)*(1-bk));w=p+V((.085,.120,-.055))+V((.10,.16,-.12))*bk;s.hand(w,(-.55,-.78,.36),(-.5,.3,-.8),w+V((.30,.26,-.40)),curl=.75,index=.62,thumb=.95);aim(cam,mix((.80,-.32,1.42),(.58,-.20,1.44),ease(u)),mix((0,-.13,1.26),(0,-.07,1.38),ease(u)),lens=38)
             elif sh=='c15':
