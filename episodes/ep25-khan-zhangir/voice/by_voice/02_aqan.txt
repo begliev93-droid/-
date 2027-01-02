@@ -1,0 +1,31 @@
+[playful, witty, light chuckle] Әке, жаңа хан бойы менен аласа екен ғой!
+
+[playful chuckle] Хе-хе!
+
+[playful, witty, light chuckle] Әке, мынау садақтан да алысқа жетеді! Бірақ оқтау үшін бір күн керек қой!
+
+[frustrated puff] Уф!
+
+[gentle, tender, affectionate] Ержан, бұл ойыншық емес, балам. Өскенде өзім үйретемін, жарай ма?
+
+[concerned, slightly tense, uneasy] Хан ием! Жау Жоңғар Алатауы арқылы келе жатыр! Қарасы көз жетпейді!
+
+[breathless panting] Һах... һах...
+
+[curious, intriguing, slight pause before question] Әке, біз неге жер қазып жатырмыз? Батыр деген атпен шабады емес пе?
+
+[tired sigh] Уһ!
+
+[playful, witty, light chuckle] Онда бұл тұзақты тереңірек қазайын. Әйтпесе Толғанай «үйдің астын да қазып бер» деп жүрер!
+
+[sharp exhale] Ух!
+
+[gentle, tender, affectionate] Толғанай, біз күзетте тұрмасақ, Ержан бейбіт күнді мүлде көрмейді.
+
+[concerned, slightly tense, uneasy] Жасына қарама, балам. Жасты менсінген батыр ең бірінші жарақат алады.
+
+[despairing gasp] Аһ!
+
+[sacred, deeply moved, solemn whisper-weight] Әке, Орбұлақта сіз «асықпа» дедіңіз. Сол сөзіңізді де осы қанжармен бірге сақтаймын.
+
+[moved sob] Ох...
