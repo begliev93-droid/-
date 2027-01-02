@@ -1,0 +1,28 @@
+# звуки ролика 6
+def clang(f=310,d=1.3): t=T(d); return sum(np.sin(2*np.pi*f*m*t)*np.exp(-t*k)*a for m,k,a in((1,4,1),(2.32,6,.6),(3.87,8,.45),(5.3,12,.3)))/2+.3*band(rng.normal(size=len(t)),800,5000)*np.exp(-t*45)
+def wob(d=.9): # крышка дозванивает
+    y=np.zeros(int(d*SR)+SR); t=0; g=.2
+    while t<d: k=clang(420,.25); p=int(t*SR); y[p:p+len(k)]+=k*(1-t/d); t+=g; g*=.86; g=max(g,.05)
+    return y
+def grind(d): x=rng.normal(size=int(d*SR)); return band(x,250,2400)*(.6+.4*np.sin(2*np.pi*6*T(d)))*env(d,.1,.2)
+for i in range(5): put(.3+i*.68,clang(260,.5),.07)
+put(o(3.7),grind(1.9),.05); put(o(6.0),clang(),.15); put(o(6.15),wob(.8),.05)
+put(o(7.95),whoosh(.7),.07); put(o(8.9),ding(700),.05); put(o(10.42),clang(),.15); put(o(10.6),wob(.5),.04)
+for i in range(3): put(o(13.1)+i*.3,brushy(.25),.04)
+put(o(14.5),grind(1.0),.07); put(o(15.9),grind(1.3),.06); put(o(18.5),whoosh(1.6),.09); put(o(20.3),whoosh(.8),.05)
+for t in (21.3,21.9): put(o(t),plip(500),.08)
+put(o(22.45),whoosh(.45),.1); put(o(22.93),clang(210,1.6),.24); put(o(22.95),stream(.7),.10); put(o(22.94),thud(70),.3)
+put(o(27.3),rise(.9),.04); put(o(28.2),ding(880),.05); put(o(30.2),rise(.7),.03); put(o(32.1),grind(.9),.05); put(o(33.6),whoosh(.8),.10); put(o(34.35),clang(200,.9),.07)
+put(o(36),rise(4.4),.022); put(o(39.1),ding(880),.06); put(o(41.3),clang(300,.8),.16); put(o(41.55),clang(330,.5),.07); put(o(41.9),ding(760),.05)
+put(o(45.3),grind(.7),.06); put(o(46.3),creak(.9),.04); put(o(48.5),creak(.8),.035); put(o(49.6),grind(3.0),.07)
+for i in range(8): put(o(49.8)+i*.38,knock(),.05)
+put(o(52.8),whoosh(1.6),.04); put(o(55.2),clang(),.17); put(o(55.35),wob(.7),.05)
+for i in range(4): put(o(56.9)+i*.63,clang(360,.3),.08)
+put(o(59.9),whoosh(1.2),.05); put(o(60.2),wind(2.2),.04)
+for i in range(10): put(o(62.9+i*.1),thud(110),.06)
+put(o(65.9),ding(700),.06); put(o(69.9),pour(4.2),.05); put(o(72.4),ding(820),.05)
+for i in range(3): put(o(74.9)+i*.63,clang(430,.3),.07)
+put(o(76.85),clang(380),.13); put(o(77.2),ding(520),.05)
+put(o(78.5),ding(440),.06); put(o(79.6),thud(160),.08); put(o(82.35),thud(90),.16); put(o(82.5),grind(.7),.10); put(o(83.2),clang(220,1.0),.17)
+put(o(86.3),plip(1100),.06); put(o(86.6),ding(988),.05); put(o(86.9),ding(988),.05)
+put(o(88.35),grind(1.0),.08); put(o(89.6),clang(),.18); put(o(89.75),wob(.9),.06); put(o(90.4),whoosh(1.8),.04); put(o(93.5),ding(660),.07); put(o(93.5)+.16,ding(990),.06)

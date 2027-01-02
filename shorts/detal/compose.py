@@ -4,7 +4,7 @@ import sys,json,re,subprocess,os; sys.path[:0]=[os.getcwd()]; sys.path.append(os
 from PIL import Image,ImageDraw
 from caption import text,width
 from timing import *
-from cfg import KEY,LOW
+from cfg import KEY,LOW; import cfg; POST=getattr(cfg,'POST',None)
 cl=lambda w: re.sub(r'[^\w]','',w.lower())
 CH=[]
 for p in J['par']:
@@ -27,7 +27,7 @@ def capimg(k):
         P=CAP[k][2]; s=86; w=sum(width(t,s) for t,_ in P); s=int(s*min(1,960/w)); im=Image.new('RGBA',(Wd,200)); text(ImageDraw.Draw(im),Wd/2,130,P,s,11); cache[k]=im
     return cache[k]
 def frame(f,d):
-    im=Image.open(f'{d}/f{f:05}.png').convert('RGB').resize((Wd,Hd),Image.LANCZOS); D=ImageDraw.Draw(im); t=f/FPS
+    im=Image.open(f'{d}/f{f:05}.png').convert('RGB'); im=(POST(im,f) if POST else im).resize((Wd,Hd),Image.LANCZOS); D=ImageDraw.Draw(im); t=f/FPS
     for tx,c,x,y in json.load(open(f'{d}/f{f:05}.json')): h=width(tx,60)/2+34; text(D,max(h,min(Wd-h,x*Wd)),max(150,y*Hd),[(tx,c)],60,9)
     for k,(a,e,_) in enumerate(CAP):
         if a<=t<e:
