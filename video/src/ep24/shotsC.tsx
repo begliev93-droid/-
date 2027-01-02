@@ -60,7 +60,7 @@ export const shotsC: ShotDef[] = [
       T3d(-260, 500, 1.3 * (0.6 + 0.4 * sm(k * 2)), '#2A7AB8', 700), ...army3({X: 0, Z: 1300, rows: 3, cols: 8, dx: 280, dz: 360, hd: 180, gait: 0, f, flagEvery: 8, seed: 45})]} />; } },
   // E13 3D (түн): Есім «Һа-а-ай!» — шаба жөнеледі
   {s: 'E13', r: () => { const k = kk(); const f = F(); const c = cam(k, {ang: [80, 60], dist: 900, h: 200, cz: -f * 30});
-    return <Sc id="e13" t="night" g="night" mount="snow" sun={false} c={c} objs={[...scatter(200, 3000, 46, 'night'), R3d(Esim60, 0, 300 - f * 36, 180, 'gallop', EH, {emo: 'angry', voice: 'ЕСІМ', A: {sh: 150, el: 10, hand: 'fist'}}, 1, 'esE13'),
+    return <Sc id="e13" t="night" g="night" mount="snow" sun={false} c={c} objs={[...scatter(200, 3000, 46, 'night'), R3d(Esim60, 0, 300 - f * 36, 180, 'gallop', EH, {emo: 'angry', voice: 'ЕСІМ', A: {sh: 105, el: 25, hand: 'fist'}}, 1, 'esE13'),
       ...army3({X: -300, Z: 800, rows: 2, cols: 4, dx: 300, dz: 400, hd: 180, gait: 2, vz: -36, f, flagEvery: 4, seed: 47})]} />; } },
   // 046 ТӨБЕДЕН: Сайрам маңы — екі әскер беттеседі
   {s: '046', r: () => { const k = kk(); const f = F(); return <><g transform={`translate(960,540) scale(${1.25 - k * 0.2}) rotate(${-4 + 6 * k})`}><AerialField id="a46" g="dry" road="M -3000 200 Q -800 120 0 60 Q 900 0 3000 -60" />
