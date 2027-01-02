@@ -1,0 +1,110 @@
+{
+ "E01": {
+  "after": "005",
+  "voice": "АҚАН",
+  "text": "Хе-хе!",
+  "tag": "playful chuckle"
+ },
+ "E02": {
+  "after": "011",
+  "voice": "БАТЫР ҚОНТАЙШЫ",
+  "text": "Ха-ха-ха!",
+  "tag": "menacing laugh"
+ },
+ "E03": {
+  "after": "014",
+  "voice": "ДӘУЛЕТ",
+  "text": "Апырай!",
+  "tag": "amazed gasp"
+ },
+ "E04": {
+  "after": "015",
+  "voice": "ЖӘҢГІР",
+  "text": "Һмм...",
+  "tag": "thoughtful hum"
+ },
+ "E05": {
+  "after": "018",
+  "voice": "ЖАЛАҢТӨС",
+  "text": "Һе-һе!",
+  "tag": "warm chuckle"
+ },
+ "E06": {
+  "after": "023",
+  "voice": "АҚАН",
+  "text": "Уф!",
+  "tag": "frustrated puff"
+ },
+ "E07": {
+  "after": "025",
+  "voice": "ТОЛҒАНАЙ",
+  "text": "Ой-бай!",
+  "tag": "alarmed cry"
+ },
+ "E08": {
+  "after": "029",
+  "voice": "АҚАН",
+  "text": "Һах... һах...",
+  "tag": "breathless panting"
+ },
+ "E09": {
+  "after": "032",
+  "voice": "ЖӘҢГІР",
+  "text": "Һм.",
+  "tag": "confident hum"
+ },
+ "E10": {
+  "after": "035",
+  "voice": "АҚАН",
+  "text": "Уһ!",
+  "tag": "tired sigh"
+ },
+ "E11": {
+  "after": "041",
+  "voice": "ЖӘҢГІР",
+  "text": "Һа-а-ай!",
+  "tag": "battle cry"
+ },
+ "E12": {
+  "after": "043",
+  "voice": "АҚАН",
+  "text": "Ух!",
+  "tag": "sharp exhale"
+ },
+ "E13": {
+  "after": "047",
+  "voice": "ЖАЛАҢТӨС",
+  "text": "Ха-ха-ха!",
+  "tag": "hearty joyful laugh"
+ },
+ "E14": {
+  "after": "051",
+  "voice": "ТОЛҒАНАЙ",
+  "text": "Ех...",
+  "tag": "sad sigh"
+ },
+ "E15": {
+  "after": "055",
+  "voice": "ЕРЖАН",
+  "text": "Ой!",
+  "tag": "surprised gasp"
+ },
+ "E16": {
+  "after": "058",
+  "voice": "АҚАН",
+  "text": "Аһ!",
+  "tag": "despairing gasp"
+ },
+ "E17": {
+  "after": "062",
+  "voice": "АҚАН",
+  "text": "Ох...",
+  "tag": "moved sob"
+ },
+ "E18": {
+  "after": "064",
+  "voice": "ЕРЖАН",
+  "text": "Па-шіркін!",
+  "tag": "admiring exclamation"
+ }
+}

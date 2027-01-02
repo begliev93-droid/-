@@ -1,0 +1,42 @@
+# 01_narrator: 41 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+001	   0.00–  13.35	13.35 с	[curious, intriguing, slight pause before question] Ойлап кө
+002	  13.35–  22.88	 9.53 с	[majestic, dignified, epic documentary tone] Бір мың алты жү	кесу 13.35: -68 дБ
+003	  22.88–  30.38	 7.50 с	[warm, steady storytelling, clear pace] Бүгін біз отыз жыл б	кесу 22.88: -72 дБ
+004	  30.38–  42.42	12.04 с	[majestic, dignified, epic documentary tone] Бір мың бес жүз	кесу 30.38: -70 дБ
+008	  42.42–  48.72	 6.30 с	[warm, steady storytelling, clear pace] Самарқан Бұхараға өт	кесу 42.42: -70 дБ
+009	  48.72–  55.64	 6.92 с	[reflective, thoughtful, quiet emphasis] Бәрін ұстаймын деп 	кесу 48.72: -71 дБ
+010	  55.64–  67.90	12.26 с	[majestic, dignified, epic documentary tone] Есім хан ордасы	кесу 55.64: -59 дБ
+013	  67.90–  75.17	 7.27 с	[somber, quiet grief, slow pace] Көп ұзамай қарт Жомарт дүни	кесу 67.90: -60 дБ
+014	  75.17–  82.16	 6.99 с	[reflective, thoughtful, quiet emphasis] Ел мықты болу үшін 	кесу 75.17: -58 дБ
+015	  82.16–  90.52	 8.36 с	[majestic, dignified, epic documentary tone] Бір мың алты жү	кесу 82.16: -64 дБ
+016	  90.52– 101.60	11.08 с	[warm, steady storytelling, clear pace] Келісім бойынша Ташк	кесу 90.52: -62 дБ
+020	 101.60– 113.68	12.08 с	[majestic, dignified, epic documentary tone] Бір мың алты жү	кесу 101.60: -162 дБ
+021	 113.68– 120.76	 7.08 с	[concerned, slightly tense, uneasy] Бірақ бұл тыныштық ұзаққ	кесу 113.68: -71 дБ
+023	 120.76– 128.03	 7.27 с	[concerned, slightly tense, uneasy] Қазақ хандығында екі хан	кесу 120.76: -39 дБ
+025	 128.03– 140.27	12.24 с	[warm, steady storytelling, clear pace] Есім хан асығыс соғы	кесу 128.03: -69 дБ
+026	 140.27– 147.10	 6.83 с	[amazed, breathless wonder, inspired] Қырғыз руларымен де до	кесу 140.27: -71 дБ
+029	 147.10– 152.44	 5.34 с	[reflective, thoughtful, quiet emphasis] Қиын кезде сабыр са	кесу 147.10: -70 дБ
+030	 152.44– 158.46	 6.02 с	[reflective, thoughtful, quiet emphasis] Бір досқа ғана сүйе	кесу 152.44: -162 дБ
+031	 158.46– 167.99	 9.53 с	[majestic, dignified, epic documentary tone] Бір мың алты жү	кесу 158.46: -71 дБ
+034	 167.99– 177.91	 9.92 с	[warm, steady storytelling, clear pace] Келесі жылы Түркіста	кесу 167.99: -71 дБ
+037	 177.91– 186.09	 8.18 с	[concerned, slightly tense, uneasy] Әбілғазының өзі жазғанда	кесу 177.91: -71 дБ
+038	 186.09– 193.12	 7.03 с	[reflective, thoughtful, quiet emphasis] Ортақ іс үшін қарсы	кесу 186.09: -70 дБ
+039	 193.12– 203.45	10.33 с	[majestic, dignified, epic documentary tone] Бір мың алты жү	кесу 193.12: -72 дБ
+040	 203.45– 211.54	 8.09 с	[concerned, slightly tense, uneasy] Шежіре мен аңыздар бойын	кесу 203.45: -162 дБ
+043	 211.54– 218.63	 7.09 с	[somber, quiet grief, slow pace] Сәуле мен Ақан аман қалды. 	кесу 211.54: -72 дБ
+046	 218.63– 226.52	 7.89 с	[majestic, dignified, epic documentary tone] Сол жылы Сайрам	кесу 218.63: -70 дБ
+047	 226.52– 234.13	 7.61 с	[somber, quiet grief, slow pace] Деректерге қарағанда, жеңіл	кесу 226.52: -69 дБ
+050	 234.13– 241.13	 7.00 с	[reflective, thoughtful, quiet emphasis] Өз отбасың мен елің	кесу 234.13: -69 дБ
+051	 241.13– 249.97	 8.84 с	[somber, quiet grief, slow pace] Аңыз бойынша, Тұрсынды қолд	кесу 241.13: -71 дБ
+054	 249.97– 262.74	12.77 с	[somber, quiet grief, slow pace] Аңыз бойынша, қатағанның әй	кесу 249.97: -162 дБ
+055	 262.74– 269.92	 7.18 с	[reflective, thoughtful, quiet emphasis] Кінәлі жауап беруі 	кесу 262.74: -71 дБ
+056	 269.92– 278.45	 8.53 с	[majestic, dignified, epic documentary tone] Ішкі бүлік басы	кесу 269.92: -71 дБ
+057	 278.45– 288.45	10.00 с	[warm, steady storytelling, clear pace] Ол Қасым ханның қасқ	кесу 278.45: -70 дБ
+060	 288.45– 296.85	 8.40 с	[warm, steady storytelling, clear pace] Зерттеушілер Есім ха	кесу 288.45: -71 дБ
+061	 296.85– 305.01	 8.16 с	[reflective, thoughtful, quiet emphasis] Ел мен ұжымды тек к	кесу 296.85: -70 дБ
+062	 305.01– 311.10	 6.09 с	[reflective, thoughtful, quiet emphasis] Ескінің жақсысын ла	кесу 305.01: -162 дБ
+063	 311.10– 323.10	12.00 с	[somber, quiet grief, slow pace] Бір мың алты жүз жиырма сег	кесу 311.10: -70 дБ
+064	 323.10– 331.90	 8.80 с	[warm, steady storytelling, clear pace] Оның ұлдарының бірі 	кесу 323.10: -72 дБ
+069	 331.90– 341.63	 9.73 с	[reflective, thoughtful, quiet emphasis] Есім хан отыз жыл б	кесу 331.90: -71 дБ
+070	 341.63– 352.65	11.02 с	[uplifting, friendly, energetic call-to-action] Ал сен ше? Ж	кесу 341.63: -162 дБ
+071	 352.65– 358.45	 5.80 с	[uplifting, friendly, energetic call-to-action] Әңгіме ұнаса	кесу 352.65: -71 дБ

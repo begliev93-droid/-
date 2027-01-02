@@ -1,0 +1,6 @@
+# 11_aqan: 5 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+042	   0.00–   3.38	 3.38 с	[pouty, hurt, childish complaint] Әже, ал сіз ше? Мен сізді 
+E11	   3.38–   4.45	 1.07 с	[frightened gasp] Ой!	кесу 3.38: -36 дБ
+049	   4.45–   6.75	 2.30 с	[cheerful, bright, smiling energy] Әке, мен әжемді тастамады	кесу 4.45: -68 дБ
+067	   6.75–   9.44	 2.69 с	[curious, intriguing, slight pause before question] Ата, мен	кесу 6.75: -69 дБ
+E18	   9.44–  10.11	 0.67 с	[happy giggle] Хи-хи!	кесу 9.44: -74 дБ

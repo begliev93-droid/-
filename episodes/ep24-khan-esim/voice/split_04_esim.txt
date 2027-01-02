@@ -1,0 +1,12 @@
+# 04_esim: 11 бөлік — ҚОЛМЕН шекаралар (recut_voice.py)
+007	   0.00–   8.21	 8.21 с	[firm, authoritative, fair and composed] Самарқанды ұстап тұ
+028	   8.21–  17.39	 9.18 с	[wise, calm, measured elder voice] Ашумен шапқан қол екі жақ	кесу 8.21: -75 дБ
+E08	  17.39–  18.70	 1.31 с	[thoughtful hum] Һмм...	кесу 17.39: -75 дБ
+033	  18.70–  22.90	 4.20 с	[respectful, polite, diplomatic warmth] Бір туда болсақ, жау	кесу 18.70: -60 дБ
+E09	  22.90–  23.84	 0.94 с	[hearty laugh] Ха-ха!	кесу 22.90: -72 дБ
+036	  23.84–  31.00	 7.16 с	[wise, calm, measured elder voice] Қонағым, ел екіге бөлінге	кесу 23.84: -74 дБ
+045	  31.00–  37.01	 6.01 с	[firm, authoritative, fair and composed] Аттан! Бүгін түнде 	кесу 31.00: -75 дБ
+E13	  37.01–  38.37	 1.36 с	[battle cry] Һа-а-ай!	кесу 37.01: -76 дБ
+053	  38.37–  43.90	 5.53 с	[humble, apologetic, sincere reconciliation] Ербол би... Сат	кесу 38.37: -76 дБ
+E15	  43.90–  45.42	 1.52 с	[heavy sigh] Ех...	кесу 43.90: -75 дБ
+058	  45.42–  55.72	10.30 с	[firm, authoritative, fair and composed] Билер, жер дауын, ж	кесу 45.42: -76 дБ

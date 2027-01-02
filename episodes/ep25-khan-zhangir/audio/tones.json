@@ -1,0 +1,20 @@
+{
+  "E01": { "kk": "Жылы баяндау", "tts": "warm, steady storytelling, clear pace" },
+  "E02": { "kk": "Интрига, сұрақ", "tts": "curious, intriguing, slight pause before question" },
+  "E03": { "kk": "Салтанатты, маңғаз", "tts": "majestic, dignified, epic documentary tone" },
+  "E04": { "kk": "Дана, байсалды", "tts": "wise, calm, measured elder voice" },
+  "E05": { "kk": "Салмақты, әділ үкім", "tts": "firm, authoritative, fair and composed" },
+  "E06": { "kk": "Қуаныш, шаттық", "tts": "cheerful, bright, smiling energy" },
+  "E07": { "kk": "Әзіл, жеңіл қалжың", "tts": "playful, witty, light chuckle" },
+  "E08": { "kk": "Таңданыс, шабыт", "tts": "amazed, breathless wonder, inspired" },
+  "E09": { "kk": "Алаңдау, қобалжу", "tts": "concerned, slightly tense, uneasy" },
+  "E10": { "kk": "Реніш, өкпе", "tts": "pouty, hurt, childish complaint" },
+  "E11": { "kk": "Ашу, дауласу", "tts": "defensive, heated, arguing tone" },
+  "E12": { "kk": "Құрмет, дипломатия", "tts": "respectful, polite, diplomatic warmth" },
+  "E13": { "kk": "Мейірім, қамқорлық", "tts": "gentle, tender, affectionate" },
+  "E14": { "kk": "Өсиет, түйін", "tts": "reflective, thoughtful, quiet emphasis" },
+  "E15": { "kk": "Қайғы, мұң", "tts": "somber, quiet grief, slow pace" },
+  "E16": { "kk": "Тебіреніс, аманат", "tts": "sacred, deeply moved, solemn whisper-weight" },
+  "E17": { "kk": "Кешірім, татуласу", "tts": "humble, apologetic, sincere reconciliation" },
+  "E18": { "kk": "Үндеу, серпінді аяқтау", "tts": "uplifting, friendly, energetic call-to-action" }
+}
