@@ -10,7 +10,10 @@ def illuminator(): # бригадир показывает на дырочку (
 def most(): # машина едет к щели, бригадир её останавливает
     base.now=1.; reset(); a.near(.5,cam=(.35,-6.6,2.9),tgt=(-.1,0,1.62),lens=42,y0=-1.2); a.car(-1.2,.08,'red',1.15,y=-.5,dz=.03)
     worker((.62,-.1,.07),((-.6,-.5,1.55),(.55,-.5,1.5)),(-.7,-.7),'wow',lean=.05,head_tilt=-.08)
-TXT=dict(illuminator=[('ДЫРКА','#ffffff',175),('В САМОЛЁТЕ?','#ffc233',130)],most=[('ЩЕЛЬ','#ffffff',185),('В МОСТУ?','#ffc233',175)])
+def kanavka(): # капля повисла на канавке, бригадир смотрит на неё снизу
+    base.now=1.; reset(); a.sect(0,right=4,wet=0); a.street((.25,.5,.72)); a.film_(0,a.PG,0,a.S_G,.035); a.dropshape(0,a.GA-.02,-.44,.165)
+    worker((-1.55,-.35,-3.2),((-.45,-.55,1.25),(.62,-.45,1.75)),(.9,.7),'wow',head_tilt=.14); setup((-1.5,-6.2,-.8),(-.85,0,-.74),44,key=1050,fill=420,ld=(-5,-6,4),bg=(.25,.3,.33))
+TXT=dict(illuminator=[('ДЫРКА','#ffffff',175),('В САМОЛЁТЕ?','#ffc233',130)],most=[('ЩЕЛЬ','#ffffff',185),('В МОСТУ?','#ffc233',175)],kanavka=[('ЗАЧЕМ','#ffffff',165),('КАНАВКА?','#ffc233',160)])
 if not os.path.exists(A[0]): globals()[v](); w,h=map(int,A[1].split('x')); kit.render(A[0],w,h,int(A[2]))
 from PIL import Image,ImageDraw; from caption import text
 im=Image.open(A[0]).convert('RGB').resize((1080,1920),Image.LANCZOS); d=ImageDraw.Draw(im); y=300
